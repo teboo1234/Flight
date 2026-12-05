@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v165 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v166 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -720,7 +720,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v165</div>
+  <div id="versionBadge">v166</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -851,6 +851,10 @@ body{ font-weight:500; }
     <div class="savedFlightTopBtns" style="margin-top:10px">
       <input type="text" id="taskNewInput" class="promptInput" placeholder="Add a task&hellip;" style="flex:1;margin:0"/>
       <button type="button" id="taskAddBtn" class="grCodeAddBtn" style="flex:0 0 auto;padding:0 16px">Add</button>
+    </div>
+    <div class="savedFlightTopBtns" style="margin-top:8px">
+      <a href="SRG2128.html" class="grCodeAddBtn" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">+ Skill Test items</a>
+      <a href="emergencies.html" class="grCodeAddBtn" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">+ GA Emergencies</a>
     </div>
     <div class="confirmBtns">
       <button type="button" id="tasksModalCloseBtn" class="confirmOk" style="background:#0369a1;flex:1">Done</button>
@@ -7410,6 +7414,42 @@ function setMode(mode){
 setMode('calc');
 updateCountdown();
 showHome();
+
+// ---- Tasks sent from the tick-box forms (SRG2128 Skill Test items, GA Emergencies) ----
+// The forms queue {op:'add'|'remove', text} in localStorage; the Flight app applies them
+// to the current flight's Tasks whenever it opens or comes back into view. If there is
+// no current flight (live flight not linked to a Flight History entry), one is created.
+var TASK_INBOX_KEY = 'checkdeck_task_inbox';
+function localDateStr(){ var d = new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function drainTaskInbox(){
+  var q = [];
+  try{ q = JSON.parse(localStorage.getItem(TASK_INBOX_KEY) || '[]') || []; }catch(e){ q = []; }
+  if(!q.length) return;
+  try{ localStorage.removeItem(TASK_INBOX_KEY); }catch(e){}
+  if(!STATE.manualTasks) STATE.manualTasks = [];
+  var added = 0;
+  q.forEach(function(op){
+    var text = String(op && op.text || '').trim(); if(!text) return;
+    var idx = -1;
+    for(var i = 0; i < STATE.manualTasks.length; i++){ if(STATE.manualTasks[i].text === text){ idx = i; break; } }
+    if(op.op === 'add'){ if(idx === -1){ STATE.manualTasks.push({ text:text, done:false }); added++; } }
+    else if(op.op === 'remove'){ if(idx !== -1 && !STATE.manualTasks[idx].done) STATE.manualTasks.splice(idx, 1); }
+  });
+  var linked = STATE.currentHistoryId && (STATE.flightHistory || []).some(function(h){ return h.id === STATE.currentHistoryId; });
+  if(!linked && added){
+    if(!STATE.flightDetails.date) STATE.flightDetails.date = localDateStr();
+    archiveCurrentFlightToHistory(false);   // creates the flight and links the live app to it
+  }
+  try{ syncStudentTasks(STATE.flightDetails.student); }catch(e){}
+  saveState(); flushSave();
+  try{ renderHeadingRow(); if(homeOpen) renderHome(); if(curMode === 'calc') renderCalculations(); }catch(e){}
+  var tm = document.getElementById('tasksModal'); if(tm && tm.style.display === 'flex') renderTasksModalList();
+}
+drainTaskInbox();
+window.addEventListener('storage', function(e){ if(e.key === TASK_INBOX_KEY) drainTaskInbox(); });
+window.addEventListener('pageshow', drainTaskInbox);
+window.addEventListener('focus', drainTaskInbox);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) drainTaskInbox(); });
 
 // Registers the service worker (sw.js, in the same folder as this file)
 // so the app has a genuine offline copy available, not just whatever

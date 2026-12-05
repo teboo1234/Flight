@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck IFR v3 — IFR Flight Planning</title>
+<title>CheckDeck IFR v4 — IFR Flight Planning</title>
 <link rel="manifest" href="ifr-manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -637,7 +637,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v3</div>
+  <div id="versionBadge">v4</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -1525,28 +1525,6 @@ var CHECKLIST_DATA = [
  },
  {
   "phase": "Weather",
-  "id": "dapa",
-  "title": "DA / PA",
-  "items": [
-   {
-    "id": "dapagrp",
-    "text": "DA / PA",
-    "type": "group",
-    "children": [
-     {
-      "text": "Pressure Altitude checked",
-      "note": "Pressure Altitude = (1013 − QNH) × 30 + Elevation"
-     },
-     {
-      "text": "Density Altitude checked",
-      "note": "Density Altitude ≈ PA + 120 × (OAT − ISA temp at PA) · ISA temp at PA = 15 − 2 × (PA / 1000) °C"
-     }
-    ]
-   }
-  ]
- },
- {
-  "phase": "Weather",
   "id": "wxtaf",
   "title": "TAFs & METARs",
   "items": [
@@ -1630,9 +1608,6 @@ var CHECKLIST_DATA = [
       "lawKey": "general2"
      },
      {
-      "text": "GAR / GENDEC / passport"
-     },
-     {
       "text": "AUGUR check (RAIM / GNSS availability)",
       "note": "Predicted loss of fault detection > 5 min → revise the plan",
       "hasLaw": true,
@@ -1660,11 +1635,6 @@ var CHECKLIST_DATA = [
      },
      {
       "text": "UK Minimum Altitude Chart"
-     },
-     {
-      "text": "Fuel plan",
-      "hasLaw": true,
-      "lawKey": "general10"
      },
      {
       "text": "Sunrise / sunset vs ETD and latest ETA (incl. diversion)",
@@ -1771,9 +1741,6 @@ var CHECKLIST_DATA = [
       "type": "text"
      },
      {
-      "text": "Book out"
-     },
-     {
       "text": "SID or omnidirectional departure · plate",
       "hasLaw": true,
       "lawKey": "departure2"
@@ -1811,24 +1778,6 @@ var CHECKLIST_DATA = [
       "text": "Take-off performance / runway length (wet / contaminated)",
       "hasLaw": true,
       "lawKey": "departure8"
-     }
-    ]
-   }
-  ]
- },
- {
-  "phase": "Planning",
-  "id": "etob",
-  "title": "ETOB / CTOT",
-  "items": [
-   {
-    "id": "etobgrp",
-    "text": "ETOB / CTOT",
-    "type": "group",
-    "children": [
-     {
-      "text": "ETOB / CTOT (UTC)",
-      "type": "etobctot"
      }
     ]
    }
@@ -2042,91 +1991,6 @@ var CHECKLIST_DATA = [
   ]
  },
  {
-  "phase": "Aircraft",
-  "id": "aircraft",
-  "title": "Aircraft",
-  "items": [
-   {
-    "id": "aircraftgrp",
-    "text": "Aircraft",
-    "type": "group",
-    "children": [
-     {
-      "text": "A-Check"
-     },
-     {
-      "text": "› Defects — Flying Order Book",
-      "type": "text"
-     },
-     {
-      "text": "› Tech log"
-     },
-     {
-      "text": "› Hours remaining",
-      "type": "text"
-     },
-     {
-      "text": "Equipment required and checks: day / night / nav / IFR",
-      "hasLaw": true,
-      "lawKey": "aircraft1"
-     },
-     {
-      "text": "› Pitot heat, alternate static, standby instruments, Mode S / 8.33 radios",
-      "hasLaw": true,
-      "lawKey": "aircraft1k0"
-     },
-     {
-      "text": "Safety equipment"
-     },
-     {
-      "text": "› PLB",
-      "hasLaw": true,
-      "lawKey": "aircraft2k0"
-     },
-     {
-      "text": "› Life jackets / dinghy",
-      "hasLaw": true,
-      "lawKey": "aircraft2k1"
-     },
-     {
-      "text": "GNSS specific (AFM supplements)",
-      "note": "RNAV LOI contingency"
-     },
-     {
-      "text": "› PBN approvals in AFM match planned procedures (RNAV 5 / RNP APCH)",
-      "hasLaw": true,
-      "lawKey": "aircraft3k0"
-     },
-     {
-      "text": "Oxygen",
-      "hasLaw": true,
-      "lawKey": "aircraft4"
-     },
-     {
-      "text": "De-ice / anti-ice (not cleared for known icing?)",
-      "hasLaw": true,
-      "lawKey": "aircraft5"
-     },
-     {
-      "text": "Mass & balance",
-      "hasLaw": true,
-      "lawKey": "aircraft6"
-     },
-     {
-      "text": "Performance",
-      "hasLaw": true,
-      "lawKey": "aircraft7"
-     },
-     {
-      "text": "Required documents",
-      "hasLaw": true,
-      "lawKey": "aircraft8"
-     }
-    ]
-   }
-  ]
- },
- {
   "phase": "TEM",
   "id": "tem",
   "title": "Threat & Error Management",
@@ -2136,10 +2000,6 @@ var CHECKLIST_DATA = [
     "text": "Threat & Error Management",
     "type": "group",
     "children": [
-     "Terrain",
-     "CFIT",
-     "MSA",
-     "Emergency options",
      {
       "text": "Threats & escape plans by phase",
       "type": "divider"
@@ -2163,18 +2023,6 @@ var CHECKLIST_DATA = [
     ],
     "allowAddItems": true,
     "note": "Consider: OCAS segments · traffic · situational awareness · workload · terrain / high ground · icing · weather deterioration · ATC / comms · equipment failure"
-   }
-  ]
- },
- {
-  "phase": "Fuel",
-  "id": "fuelplan",
-  "title": "Fuel Plan",
-  "items": [
-   {
-    "id": "fuelplangrp",
-    "text": "Fuel Plan",
-    "type": "fuelplan"
    }
   ]
  },
@@ -2690,14 +2538,13 @@ var CHECKLIST_DATA = [
   ]
  }
 ];
-var PHASES = ['Pilot','Weather','Planning','Fuel','Aircraft','TEM','Reference'];
+var PHASES = ['Pilot','Weather','Planning','Fuel','TEM','Reference'];
 // Four top-level headings group the phases (and, for Post Flight, the
 // Calculations/Results views) so the header stays at a handful of big
 // choices instead of a flat row of phase buttons.
 var HEADINGS = [
   { key:'PilotWxH', label:'PILOT & WX', phases:['Pilot','Weather'] },
-  { key:'PlanH', label:'PLANNING', phases:['Planning','Fuel'] },
-  { key:'AcTemH', label:'AIRCRAFT & TEM', phases:['Aircraft','TEM'] },
+  { key:'PlanH', label:'PLANNING', phases:['Planning','Fuel','TEM'] },
   { key:'RefH', label:'REFERENCE', phases:['Reference'] },
   { key:'PostFlight', label:'SUMMARY', phases:[] }
 ];
@@ -3131,15 +2978,13 @@ var HOME_GROUPS = [
   { label:'Weather', phase:'Weather' },
   { label:'Planning', phase:'Planning' },
   { label:'Fuel', phase:'Fuel' },
-  { label:'Aircraft', phase:'Aircraft' },
   { label:'TEM', phase:'TEM' },
   { label:'Reference', phase:'Reference' }
 ];
 // Three bands on the home screen: before, during and after the flight.
 var HOME_BANDS = [
   { label:'Pilot & Weather', cls:'b0', phases:['Pilot','Weather'] },
-  { label:'Planning & Fuel', cls:'b1', phases:['Planning','Fuel'] },
-  { label:'Aircraft & TEM', cls:'b3', phases:['Aircraft','TEM'] },
+  { label:'Planning, Fuel & TEM', cls:'b1', phases:['Planning','Fuel','TEM'] },
   { label:'Reference', cls:'b4', phases:['Reference'] },
   { label:'Summary', cls:'b2', phases:[] }
 ];
