@@ -206,6 +206,36 @@ document.addEventListener("input", e => { if (e.target.closest && e.target.close
   (st.meta || []).forEach((v, k) => { const i = document.querySelectorAll(".meta input")[k]; if (i) i.value = v; });
 })();
 
+// ---- Mirror the Flight app: a box is ticked only while its task is in the current flight's Tasks
+// (deleting a task in the Flight app clears the tick here). Falls back to this page's own ticks
+// when the Flight app's data isn't on this device/browser.
+function flightTaskSet(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem("checkdeck_state_v1") || "null"); } catch (e) {}
+  if (!st) return null;
+  const set = new Set((st.manualTasks || []).map(t => t.text));
+  let q = [];
+  try { q = JSON.parse(localStorage.getItem(INBOX_KEY) || "[]") || []; } catch (e) {}
+  q.forEach(op => { if (op.op === "add") set.add(op.text); else if (op.op === "remove") set.delete(op.text); });
+  return set;
+}
+function syncFromFlight(){
+  const set = flightTaskSet();
+  if (!set) return;
+  document.querySelectorAll("input.tick").forEach(i => { i.checked = set.has(i.dataset.task); i.classList.remove("mixed"); });
+  document.querySelectorAll("[data-parent]").forEach(p => {
+    if (p.checked) document.querySelectorAll(`[data-child="${p.dataset.parent}"]`).forEach(c => c.checked = true);
+  });
+  if (typeof rollUp === "function") new Set([...document.querySelectorAll("[data-child]")].map(c => c.dataset.child)).forEach(rollUp);
+  saveForm();
+}
+syncFromFlight();
+window.addEventListener("pageshow", syncFromFlight);
+window.addEventListener("focus", syncFromFlight);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromFlight(); });
+window.addEventListener("storage", e => { if (e.key === "checkdeck_state_v1" || e.key === INBOX_KEY) syncFromFlight(); });
+
+
 // Keep the buttons out of the scaled A4 page so they stay finger-sized on a phone
 (function(){ [".toolbar", ".cdHomeFixed"].forEach(sel => { const el = document.querySelector(sel); if (el) document.documentElement.appendChild(el); }); })();
 function fit() {
