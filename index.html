@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v166 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v168 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -715,12 +715,14 @@ body{ font-weight:500; }
 /* v165 Summary: a single scroller (the page itself); cards and columns never scroll on their own */
 #calcMode{ -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
 #calcBody.colsOn{ padding-bottom:24px; }
+/* Home link: same look and place (top-left) in every app */
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v166</div>
+  <div id="versionBadge">v168</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -1847,6 +1849,7 @@ var __saveTimer = null;
 function flushSave(){
   if(__saveTimer){ clearTimeout(__saveTimer); __saveTimer = null; }
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
+  try{ pushSharedDock(); }catch(e){}
 }
 function saveState(){
   if(__saveTimer) return;
@@ -1940,6 +1943,7 @@ var elPhaseRow = document.getElementById('phaseRow');
 function renderHeadingRow(){
   var elHeadingRow = document.getElementById('headingRow');
   elHeadingRow.innerHTML = '';
+  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
   // One large bar instead of tabs: it shows where you are and opens the
   // all-sections menu (the home screen of big tiles).
   var title = 'Menu', cnt = '';
@@ -7414,6 +7418,45 @@ function setMode(mode){
 setMode('calc');
 updateCountdown();
 showHome();
+
+// ---- Shared bottom boxes: altitude limits, winds, drift and QNH are kept in step between
+// the Flight app and the IFR app (same device/browser storage). Last change wins.
+var SHARED_DOCK_KEY = 'checkdeck_shared_dock_v1';
+var __dockLast = null, __dockPulling = false;
+function dockSnapshot(){
+  return { minAlt: STATE.minAlt || '', maxAlt: STATE.maxAlt || '', wind: STATE.wind || '',
+           windAloft: STATE.windAloft || { w1000:'', w2000:'', w5000:'' }, maxDrift: STATE.maxDrift || '',
+           qnh: (function(){ try{ return topQnh().val || ''; }catch(e){ return ''; } })() };
+}
+function pushSharedDock(){
+  if(__dockPulling) return;
+  var str = JSON.stringify(dockSnapshot());
+  if(str === __dockLast) return;
+  __dockLast = str;
+  try{ localStorage.setItem(SHARED_DOCK_KEY, JSON.stringify({ v: JSON.parse(str), at: Date.now() })); }catch(e){}
+}
+function pullSharedDock(){
+  var o = null;
+  try{ o = JSON.parse(localStorage.getItem(SHARED_DOCK_KEY) || 'null'); }catch(e){}
+  if(!o || !o.v){ pushSharedDock(); return; }
+  var v = o.v;
+  if(JSON.stringify(v) === JSON.stringify(dockSnapshot())){ __dockLast = JSON.stringify(v); return; }
+  __dockPulling = true;
+  STATE.minAlt = v.minAlt || ''; STATE.maxAlt = v.maxAlt || ''; STATE.wind = v.wind || '';
+  STATE.windAloft = v.windAloft || { w1000:'', w2000:'', w5000:'' }; STATE.maxDrift = v.maxDrift || '';
+  var cur = ''; try{ cur = topQnh().val || ''; }catch(e){}
+  if(v.qnh && v.qnh !== cur) STATE.values['topbar.qnh'] = { val: v.qnh, n: (STATE.atisEntries || []).length };
+  __dockLast = JSON.stringify(dockSnapshot());
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
+  __dockPulling = false;
+  try{ var el = document.getElementById('minAltBar'); if(el) el.removeAttribute('data-sig'); renderMinAltBar(); }catch(e){}
+  try{ if(typeof curSection === 'function' && curSection() && curSection().id === 'dapa' && ALLCARDS['dapa.dapagrp']) renderCard(ALLCARDS['dapa.dapagrp']); }catch(e){}
+}
+pullSharedDock();
+window.addEventListener('storage', function(e){ if(e.key === SHARED_DOCK_KEY) pullSharedDock(); });
+window.addEventListener('pageshow', pullSharedDock);
+window.addEventListener('focus', pullSharedDock);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) pullSharedDock(); });
 
 // ---- Tasks sent from the tick-box forms (SRG2128 Skill Test items, GA Emergencies) ----
 // The forms queue {op:'add'|'remove', text} in localStorage; the Flight app applies them

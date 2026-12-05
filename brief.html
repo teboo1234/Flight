@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Briefing v20 — Pre-Flight Planning</title>
+<title>CheckDeck Briefing v23 — Pre-Flight Planning</title>
 <link rel="manifest" href="briefing-manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -456,12 +456,14 @@ input,select{ font-family:'JetBrains Mono',monospace; }
   #flightPreviewModal .flightPreviewHead{ display:none; }
   body{ overflow:visible; }
 }
+/* Home link: same look and place (top-left) in every app */
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v20</div>
+  <div id="versionBadge">v23</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="headingRow" id="headingRow2"></div>
@@ -687,10 +689,8 @@ var CHECKLIST_DATA = [
       'Chart — correct chart, VFR amendments current',
       'Route: Anchor points / satellite imagery reviewed',
       'Route: Controlled airspace + VFR holding points — clearance required?',
-      'Route: Danger / Prohibited / Restricted / HIRTA / Gliding / AIAA / Wildlife / Parachute areas checked',
       'Route: Obstacles / Terrain / IAP OCAS / MATZ checked',
-      'Route: NOTAMs marked on chart',
-      'Route: Airspace rules reviewed'
+      'Route: NOTAMs marked on chart'
     ] }
   ]},
   { phase:'Navigation', id:'navAlt', title:'MSA & Safety Altitudes', items: [
@@ -703,7 +703,6 @@ var CHECKLIST_DATA = [
   ]},
   { phase:'Navigation', id:'navATC', title:'RT & ATC Services', items: [
     { id:'navATCgrp', text:'RT & ATC Services', type:'group', children:[
-      'RT: Radio frequencies noted (checked from official source)',
       'ATSU: Radar service available?',
       'ATSU: Service level — Basic / Traffic / Procedural / LARS',
       'ATSU: FMC or transponder codes noted',
@@ -711,29 +710,11 @@ var CHECKLIST_DATA = [
       'ATSU: Hours of operation checked (NOTAM)'
     ] }
   ]},
-  { phase:'Navigation', id:'navDest', title:'Destination & Alternate', items: [
-    { id:'navDestgrp', text:'Destination & Alternate', type:'group', children:[
-      'Destination: Local procedures / approach plates (all runways)',
-      'Destination: Daylight hours checked',
-      'Destination: Weather checked',
-      'Destination: Opening hours checked',
-      'Destination: PPR obtained',
-      'Destination: Arrival brief noted',
-      'Destination: Services availability — fuel, oil etc.',
-      'Alternate(s): as above'
-    ] }
-  ]},
-  { phase:'Navigation', id:'navPrep', title:'Fuel, Performance & Departure Prep', items: [
-    { id:'navPrepgrp', text:'Fuel, Performance & Departure Prep', type:'group', children:[
-      'Performance calculations — departure, destination, alternate',
-      'Fuel & oil requirements noted (endurance and reserves)',
+  { phase:'Navigation', id:'navPrep', title:'Departure Prep', items: [
+    { id:'navPrepgrp2', text:'Departure Prep', type:'group', children:[
       'Equipment — diversion ruler, full batteries, phone charger etc.',
       'Useful phone numbers noted',
-      'Weather checked',
-      'NOTAMs checked',
-      'Departure brief — set heading point, initial heading and altitude',
-      'Booked out and PPR confirmed',
-      'PLOG completed'
+      'Departure brief — set heading point, initial heading and altitude'
     ] }
   ]},
   { phase:'Navigation', id:'navAir', title:'Airborne Technique', items: [
@@ -766,303 +747,23 @@ var CHECKLIST_DATA = [
     ] }
   ]},
   { phase:'Planning', id:'administration', title:'Administration', items: [
-    { id:'1td', text:'Travel Documents', shortTitle:'Pilot', type:'group', children:['Photo ID carried','Correct Passport(s)', {text:'GAR / GENDEC submitted', hasLaw:true, lawKey:'1g'}, 'Customs/immigration informed'] },
-    { id:'1admin', text:'Admin: Charts, Flight Plan & Tech Log', shortTitle:'Aircraft', type:'group', children:[
-      {text:'Charts, Electrics, AIP and AIRAC cycle current', hasLaw:true, lawKey:'1l'},
-      {text:'Flight plan filed', hasLaw:true, lawKey:'1m'},
-      'Operational flight plan prepared',
-      'Tech Log',
-      {text:'Hours Remaining', keypad:'alt', unit:'hrs'},
-      'Defects'
-    ] },
-    { id:'1k', text:'Documents to be carried (NCO.GEN.135)', shortTitle:'Documents', type:'group', hasLaw:true, children:['AFM (or equivalent)','Certificate of Registration (original)','Certificate of Airworthiness (original) & ARC','Noise certificate (if applicable)','List of specific approvals (if applicable)','Aircraft radio licence (if applicable)','Third-party liability insurance certificate(s)','Journey log (or equivalent)','Details of filed ATS flight plan (if applicable)','Current & suitable aeronautical charts (route + diversions)','Interception procedures & visual signals','MEL or CDL (if applicable)','Any other documentation pertinent / required by States'] },
-    { id:'1n', text:'Destination', type:'group', children:['Fees','Fuel availability','PPR','Slots','Opening hours','Phone/Email details',
-      {text:'Sunrise (departure)', timeEntry:true},
-      {text:'Sunset (departure)', timeEntry:true},
-      {text:'Sunrise (destination)', timeEntry:true},
-      {text:'Sunset (destination)', timeEntry:true},
+    { id:'1td', text:'Travel Documents', shortTitle:'Pilot', type:'group', children:['Photo ID carried'] },
+    { id:'1k', text:'Documents to be carried (NCO.GEN.135)', shortTitle:'Documents', type:'group', hasLaw:true, children:['MEL or CDL (if applicable)','Any other documentation pertinent / required by States'], note:'The rest of the NCO.GEN.135 list is in the Flight app (Pre-Flight › Documents Required).' },
+    { id:'1n2', text:'Destination', type:'group', children:['Phone/Email details',
       'Sun position check — low sun/glare on approach, runway direction at ETA'
     ] },
-    { id:'1p', text:'No-go review', shortTitle:'TEM', type:'group', children:['Weather','Recency','Aircraft equipment','Day/night','Complexity','Endurance','Personal limits','External pressure'], note:'Traffic-light check — e.g. cloud base <600ft is a no-fly threshold; consider whether a check flight/safety pilot is needed.' },
   ]},
   { phase:'Planning', id:'flight', title:'Flight', items: [
-    { id:'flightgrp', text:'Flight', type:'group', children:[
-      'Route/altitude selected — MSA/MOCA/grid MORA checked, terrain & obstacles considered',
-      {text:'MSA (Minimum Safe Altitude)', keypad:'alt', unit:'ft'},
-      {text:'Planned cruising level', keypad:'alt', unit:'ft', unitToggle:true},
-      {text:'Alternate(s)', hasLaw:true, lawKey:'2h'},
-      {text:'GNSS/SBAS certification (RNP APCH LNAV/LPV)', hasLaw:true, lawKey:'2c'},
-      'ILS/LOC capability',
-      'RAIM/FDE prediction (AUGUR or equivalent)',
-      'GPS outage NOTAMs',
-      'RT Plan check',
-      'Fuel Plan Complete',
-      {text:'Transition level(s)', type:'text'},
-      'Escape Plan',
-      'Operational flight plan complete',
-      'Destination/Alternate charts briefed',
-      {text:'Charts (1:500,000 / Airways / Min Altitude)'},
-      {text:'Mass and balance calculated and within limits', hasLaw:true, lawKey:'2s'},
-      {text:'Underload', type:'weight', hasLaw:true, lawKey:'2t'},
-      'Performance check: takeoff/landing distance vs. runway available (Hot/High/Heavy/Humid considered)',
-      {text:'ETOB / CTOT (UTC)', type:'etobctot'}
+    { id:'flightgrp3', text:'Flight', type:'group', children:[
+      {text:'Underload', type:'weight', hasLaw:true, lawKey:'2t'}
     ] }
   ]},
   { phase:'Weather', id:'sources', title:'Sources', items: [
-    { id:'srcgrp', text:'Sources', type:'group', children:['Surface Pressure','Airmass Type','F214 — Spot Wind & Temperature','F215 — Significant Weather Chart','GAMET','Radar','Temperature','Skew T'] }
-  ]},
-  { phase:'Weather', id:'weather', title:'Weather Checklist', items: [
-    { id:'2a', text:'Weather calculations', type:'group', hasLaw:true, children:[
-      'Crosswind & upper winds','Max drift','Convective activity','SIGMET','Visibility','Forecast single hold drift',
-      {text:'Freezing level', keypad:'alt', unit:'ft'},
-      {text:'Cloud base', keypad:'alt', unit:'ft'},
-      {text:'Cloud top', keypad:'alt', unit:'ft'},
-      {text:'MSA to freezing level buffer checked', keypad:'alt', unit:'ft'},
-      {text:'Departure minima', hasLaw:true, lawKey:'2k'},
-      {text:'Density Altitude (DA)', keypad:'alt', unit:'ft'},
-      {text:'Pressure Altitude (PA)', keypad:'alt', unit:'ft'}
-    ] }
+    { id:'srcgrp', text:'Sources', type:'group', children:['Airmass Type','Radar','Temperature'] }
   ]},
   { phase:'Weather', id:'wxcalc', title:'Weather Calculations', items: [
     { id:'wxcalcgrp', text:'Weather Calculations', type:'wxcalc' }
   ]},
-  { phase:'SkillTest', id:'skill1', title:'Section 1 · Pre-flight Operations and Departure', items: [
-    { id:'skillgrp1', text:'Section 1 · Pre-flight Operations and Departure', type:'group', children:[
-      'Pre-flight documentation, NOTAM and weather briefing',
-      'Mass, balance and performance calculation',
-      'Aeroplane inspection and servicing',
-      'Engine starting and after starting procedures',
-      'Taxiing and aerodrome procedures, pre-take-off checks',
-      'Take-off and after take-off checks',
-      'Aerodrome departure procedures',
-      'ATC liaison – compliance, R/T procedures'
-    ] }
-  ]},
-  { phase:'SkillTest', id:'skill2', title:'Section 2 · General Airwork', items: [
-    { id:'skillgrp2', text:'Section 2 · General Airwork', type:'group', children:[
-      'ATC liaison – compliance, R/T procedures',
-      'Straight and level flight, with speed changes',
-      'Climbing: best rate of climb, climbing turns, levelling off',
-      'Medium (30° bank) turns, lookout procedure and collision avoidance',
-      'Steep (45° bank) turns, incl. recognition and recovery from spiral dive',
-      'Flight at critically low airspeed, with and without flaps',
-      'Stalling: clean stall, approach to stall (descending turn & landing config)',
-      'Descending: with/without power, descending turns, levelling off'
-    ] }
-  ]},
-  { phase:'SkillTest', id:'skill3', title:'Section 3 · Enroute Procedures', items: [
-    { id:'skillgrp3', text:'Section 3 · Enroute Procedures', type:'group', children:[
-      'Flight plan, dead reckoning, map reading',
-      'Maintenance of altitude, heading and speed',
-      'Orientation, airspace structure, ETA revision, manual flight log',
-      'Diversion to alternate aerodrome (planning and implementation)',
-      'Use of radio navigation aids for tracking and fixing',
-      'Basic instrument flying (180° turn in simulated IMC)',
-      'Flight management – checks, fuel systems, carburettor icing',
-      'ATC compliance and R/T procedures'
-    ] }
-  ]},
-  { phase:'SkillTest', id:'skill4', title:'Section 4 · Approach and Landing Procedures', items: [
-    { id:'skillgrp4', text:'Section 4 · Approach and Landing Procedures', type:'group', children:[
-      'Aerodrome arrival procedures',
-      '*Precision (short field) landing, crosswind if conditions allow',
-      '*Flapless landing',
-      '*Approach to landing with idle power (SE only)',
-      'Touch and go',
-      'Go-around from low height',
-      'ATC compliance and R/T procedures',
-      'Actions after flight'
-    ] }
-  ]},
-  { phase:'SkillTest', id:'skill5', title:'Section 5 · Abnormal and Emergency Procedures', items: [
-    { id:'skillgrp5', text:'Section 5 · Abnormal and Emergency Procedures', type:'group', children:[
-      'Simulated engine failure after take-off (safe altitude) + fire drill (SE only)',
-      '*Forced landing (simulated) (SE only)',
-      'Simulated precautionary landing (SE only)',
-      'Simulated emergencies',
-      'Oral questions'
-    ] }
-  ]},
-  { phase:'SkillTest', id:'skill6', title:'Section 6 · Simulated Asymmetric Flight & Type Items', items: [
-    { id:'skillgrp6', text:'Section 6 · Simulated Asymmetric Flight & Type Items', type:'group', children:[
-      'Simulated engine failure during take-off',
-      'Asymmetric approach and go-around',
-      'Asymmetric approach and full-stop landing',
-      'Engine shutdown and restart',
-      'ATC compliance, R/T procedures or airmanship',
-      'Relevant class/type items (autopilot, pressurisation, de-icing) if applicable',
-      'Oral questions'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground1', title:'1 · Air Law', items: [
-    { id:'groundgrp1', text:'1 · Air Law', type:'group', children:[
-      'International Aviation Law (ICAO, EASA, NAA)',
-      'European Rules of the Air',
-      'Aerodromes (signs, markings, marshalling & light signals)',
-      'VMC minima and Visual Flight Rules (VFR)',
-      'Airspace Classifications (incl. RMZ / TMZ)',
-      'Altimeter Setting Procedures',
-      'Air Traffic Services (ATC / FIS / Alerting)',
-      'Aeronautical Information Service (AIS / AIP / NOTAMs)',
-      'Urgency and Distress Procedures',
-      'Pilot Licensing (medicals, PPL/LAPL privileges, ratings)',
-      'National rules and procedures'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground2', title:'2 · Human Performance', items: [
-    { id:'groundgrp2', text:'2 · Human Performance', type:'group', children:[
-      'Basic Aviation Physiology (hypoxia, hyperventilation, vision, disorientation, fatigue)',
-      'Basic Aviation Psychology (perception, memory, stress, hazardous attitudes)',
-      'Principles of Threat and Error Management (TEM)'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground3', title:'3 · Meteorology', items: [
-    { id:'groundgrp3', text:'3 · Meteorology', type:'group', children:[
-      'The Atmosphere',
-      'Temperature, Pressure and Density',
-      'The International Standard Atmosphere (ISA)',
-      'Altimetry',
-      'Wind',
-      'Clouds and Precipitation',
-      'Visibility',
-      'Air Masses',
-      'Low Pressure Systems',
-      'High Pressure Systems',
-      'Hazardous Weather: Icing',
-      'Hazardous Weather: Thunderstorms',
-      'Other Hazardous Weather (mountain waves, turbulence, wind shear, strong winds)',
-      'Meteorological Information (charts, satellite, radar, TAFs/METARs)',
-      'National procedures'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground4', title:'4 · Communications', items: [
-    { id:'groundgrp4', text:'4 · Communications', type:'group', children:[
-      'VHF Radio Broadcast',
-      'Transmission Technique',
-      'VFR Communications Procedures',
-      'Weather Information (ATIS / VOLMET / FIS)',
-      'Communications Failure',
-      'Distress and Urgency Procedures',
-      'National rules and procedures'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground5', title:'5 · Principles of Flight', items: [
-    { id:'groundgrp5', text:'5 · Principles of Flight', type:'group', children:[
-      'Basic Concepts (static/dynamic pressure, aerofoils)',
-      'The Four Forces',
-      'The Stall',
-      'Stability and Control',
-      'Principles of Flight (straight & level, climb, descend, turn)',
-      'Operating Limitations'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground6', title:'6 · Operational Procedures', items: [
-    { id:'groundgrp6', text:'6 · Operational Procedures', type:'group', children:[
-      'Application of Threat and Error Management',
-      'Operation of Aircraft (PIC responsibility, documents, fuel, equipment)',
-      'Avoidance of Hazards (incl. wake turbulence)',
-      'Search and Rescue Procedures',
-      'Accidents and Incidents',
-      'Care of Passengers',
-      'National rules and procedures'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground7', title:'7 · Flight Performance and Planning', items: [
-    { id:'groundgrp7', text:'7 · Flight Performance and Planning', type:'group', children:[
-      'Mass and Balance',
-      'Performance – Take-Off and Climb',
-      'Performance – Cruise',
-      'Performance – Descent and Landing',
-      'VFR Flight Planning',
-      'Fuel Planning',
-      'ICAO (ATS) Flight Plan',
-      'National rules and procedures'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground8', title:'8 · Aircraft General Knowledge', items: [
-    { id:'groundgrp8', text:'8 · Aircraft General Knowledge', type:'group', children:[
-      'The Airframe',
-      'Flying Controls',
-      'Undercarriage',
-      'Piston Engines',
-      'Piston Engine Systems',
-      'The Propeller',
-      'Engine Handling',
-      'The Electrical System',
-      'Instruments and Systems',
-      'Avionics Systems',
-      'Cockpit Equipment and Systems',
-      'Emergency Equipment',
-      'Aircraft Airworthiness',
-      'Converting Onto Another Aircraft Type',
-      'National rules and procedures'
-    ] }
-  ]},
-  { phase:'GroundSyllabus', id:'ground9', title:'9 · Navigation', items: [
-    { id:'groundgrp9', text:'9 · Navigation', type:'group', children:[
-      'Form of the Earth (latitude / longitude)',
-      'Measurement of Direction',
-      'Measurement of Distance',
-      'Measurement of Airspeed',
-      'Triangle of Velocities',
-      'Dead Reckoning and Map Reading',
-      'Off-track Correction and Diversion',
-      'Vertical Navigation',
-      'Controlled and Notified Airspace procedures',
-      'Time (UTC, time zones, sunrise/sunset)',
-      'VFR Radio Navigation (VDF, ATC radar, ADF, VOR, DME, GNSS)'
-    ] }
-  ]},
-  { phase:'AirSyllabus', id:'air1', title:'Ground & Early Handling', items: [
-    { id:'airgrp1', text:'Ground & Early Handling', type:'group', children:[
-      'Ex 1a – Aeroplane/TMG Familiarisation',
-      'Ex 1e – Emergency and Abnormal Procedures (familiarisation)',
-      'Ex 2 – Preparations for flight and actions after flight',
-      'Ex 3 – The Air Experience Flight',
-      'Ex 4 – Effects of Controls',
-      'Ex 5a – Taxiing',
-      'Ex 5e – Taxiing Emergency and Abnormal Procedures'
-    ] }
-  ]},
-  { phase:'AirSyllabus', id:'air2', title:'Basic Handling', items: [
-    { id:'airgrp2', text:'Basic Handling', type:'group', children:[
-      'Ex 6 – Straight and Level Flight',
-      'Ex 7 – Climbing',
-      'Ex 8 – Descending',
-      'Ex 9 – Turning',
-      'Ex 10a – Slow Flight',
-      'Ex 10b – Stalling',
-      'Ex 11 – Spin Avoidance'
-    ] }
-  ]},
-  { phase:'AirSyllabus', id:'air3', title:'Circuits & Take-off/Landing', items: [
-    { id:'airgrp3', text:'Circuits & Take-off/Landing', type:'group', children:[
-      'Ex 12a – Take-off and Climb',
-      'Ex 12e – Emergency and Abnormal Procedures (take-off)',
-      'Ex 13a – Circuit, Approach and Landing',
-      'Ex 13e – Emergency and Abnormal Procedures (circuit)',
-      'Ex 14 – First Solo and Solo Consolidation'
-    ] }
-  ]},
-  { phase:'AirSyllabus', id:'air4', title:'Advanced & Emergency Handling', items: [
-    { id:'airgrp4', text:'Advanced & Emergency Handling', type:'group', children:[
-      'Ex 15 – Advanced Turning',
-      'Ex 16 – Forced Landing without Power',
-      'Ex 17 – Precautionary Landing'
-    ] }
-  ]},
-  { phase:'AirSyllabus', id:'air5', title:'Navigation & Instrument Flight', items: [
-    { id:'airgrp5', text:'Navigation & Instrument Flight', type:'group', children:[
-      'Ex 18a – VFR Navigation: Flight Planning',
-      'Ex 18a – VFR Navigation: Departure and En-route Procedures',
-      'Ex 18a – VFR Navigation: Arrival Procedures',
-      'Ex 18b – VFR Navigation at Lower Levels / DVE',
-      'Ex 18c – VFR Radio Navigation',
-      'Ex 18e – Emergency and Abnormal Procedures (navigation)',
-      'Ex 19 – Basic Instrument Flight'
-    ] }
-  ]},
-  /* ---- PA28 Cadet checklist (The Pilot Centre v8 12/22) — pages 2 & 3 ---- */
   { phase:'PA28', id:'pa28norm', title:'Start to Hold', items: [
     { id:'befstart', text:'Before Starting Engine', groupTitle:'Before Starting Engine', type:'group', children:[
       'External Check — Completed',
@@ -1265,15 +966,6 @@ var CHECKLIST_DATA = [
       "Aircraft",
       "NOTAMs",
       "Threats"
-    ] },
-    { id:"rgsafe", text:"I AM SAFE", groupTitle:"I AM SAFE", type:'group', children:[
-      "Illness",
-      "Attitude",
-      "Medication",
-      "Stress",
-      "Alcohol",
-      "Fatigue",
-      "Eating"
     ] }
   ]},
   { phase:"RefDeparture", id:"rdep", title:"Departure", items: [
@@ -1684,7 +1376,7 @@ var CHECKLIST_DATA = [
 /* ============================================================
    FLATTEN into one card per checkable thing
    ============================================================ */
-var PHASES = ['Planning','Weather','Navigation','AircraftRef','PA28','RefGround','RefDeparture','RefEnroute','RefCircuit','RefDebrief','SkillTest','GroundSyllabus','AirSyllabus','EmOverview','EmEngine','EmControl','EmSystems','EmOther','EmPOH','Night'];
+var PHASES = ['Planning','Weather','Navigation','AircraftRef','PA28','RefGround','RefDeparture','RefEnroute','RefCircuit','RefDebrief','EmOverview','EmEngine','EmControl','EmSystems','EmOther','EmPOH','Night'];
 // Four headings — everything here is pre-flight planning, so there's no
 // Airbourne/Post Flight distinction the way the Flight app needs.
 // Order follows an actual prep flow: are you legal and current (Planning)
@@ -1699,7 +1391,6 @@ var HEADINGS = [
   // Row 2 (second line): the less-frequent headings, plus Navigation
   // (moved out of Briefing into its own tab).
   { key:'RefresherH', label:'REFRESHER', sub:'GM2 FCL.740.A Revalidation of class and type ratings \u2013 aeroplanes', phases:['RefGround','RefDeparture','RefEnroute','RefCircuit','RefDebrief'] },
-  { key:'ReadinessH', label:'READINESS', phases:['SkillTest','GroundSyllabus','AirSyllabus'] },
   { key:'EmergH', label:'EMERGENCIES', sub:'Common GA emergencies \u2014 UK \u00b7 AAIB reports & CAA Safety Sense', phases:['EmOverview','EmEngine','EmControl','EmSystems','EmOther','EmPOH'] },
   { key:'NavigationH', label:'NAVIGATION', phases:['Navigation'] },
   { key:'NightH', label:'NIGHT', sub:'UK CAA night qualification, syllabus & pre-flight checklist', phases:['Night'] }
@@ -1922,16 +1613,8 @@ function saveAcProfiles(p){
 // MSA buffer, DA, PA, Planned cruise) are asked for in more than one
 // place across the app. Rather than making the person enter each one
 // twice, editing either copy writes through to the other automatically.
-var DUP_FIELD_SYNC = {
-  'weather.2a.6':  { cardKey:'wxcalc.wxcalcgrp', field:'fl' },
-  'weather.2a.7':  { cardKey:'wxcalc.wxcalcgrp', field:'cbase' },
-  'weather.2a.8':  { cardKey:'wxcalc.wxcalcgrp', field:'ctop' },
-  'weather.2a.9':  { cardKey:'wxcalc.wxcalcgrp', field:'msabuf' },
-  'weather.2a.11': { cardKey:'wxcalc.wxcalcgrp', field:'da' },
-  'weather.2a.12': { cardKey:'wxcalc.wxcalcgrp', field:'pa' },
-  'flight.flightgrp.1': { cardKey:'wxcalc.wxcalcgrp', field:'msa' }
-};
-var DUP_FIELD_SYNC_REVERSE = { fl:'weather.2a.6', cbase:'weather.2a.7', ctop:'weather.2a.8', msabuf:'weather.2a.9', da:'weather.2a.11', pa:'weather.2a.12', msa:'flight.flightgrp.1' };
+var DUP_FIELD_SYNC = {};
+var DUP_FIELD_SYNC_REVERSE = {};
 function syncDuplicateFromGrKeypad(key, val){
   var rule = DUP_FIELD_SYNC[key];
   if(!rule) return;
@@ -1942,16 +1625,16 @@ function syncDuplicateFromGrKeypad(key, val){
 function syncDuplicateFromWxCalc(field, val){
   var targetKey = DUP_FIELD_SYNC_REVERSE[field];
   if(targetKey){ STATE.values[targetKey] = { val: val }; return; }
-  if(field === 'cruise'){
+  if(false && field === 'cruise'){
     // "Planned cruising level" (Planning > Flight) can be viewed in ft or
     // FL, but is always stored internally in feet as valFt — so writing
     // the wxcalc side (always feet) straight into valFt keeps whichever
     // display unit was already chosen there.
-    var cv = STATE.values['flight.flightgrp.2'] || {};
+    var cv = STATE.values['flight.flightgrp3.2'] || {};
     cv.unit = cv.unit || 'ft';
     var n = parseFloat(val);
     cv.valFt = isNaN(n) ? '' : n;
-    STATE.values['flight.flightgrp.2'] = cv;
+    STATE.values['flight.flightgrp3.2'] = cv;
   }
 }
 var STORE_KEY = 'checkdeck_briefing_state_v1';
@@ -2119,15 +1802,8 @@ function renderHeadingRow(){
   var elHeadingRow2 = document.getElementById('headingRow2');
   elHeadingRow.innerHTML = '';
   if(elHeadingRow2) elHeadingRow2.innerHTML = '';
-  // Notes lives here, far left, on the first row of heading tabs — one
-  // sticky button, always in the same spot regardless of which heading/tab
-  // is active.
-  var notesBtn = document.createElement('button');
-  notesBtn.className = 'notesBtnHeading';
-  notesBtn.innerHTML = '\u270E'+(STATE.flightDetails.notes?' \u2022':'');
-  notesBtn.title = 'Notes';
-  notesBtn.addEventListener('click', showNotesModal);
-  elHeadingRow.appendChild(notesBtn);
+  // Home link far left (same place in every app). Notes and Tasks were removed.
+  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
   function makeHeadingBtn(h){
     var btn = document.createElement('button');
     btn.className = 'headingBtn' + (h.key===curHeading?' on':'');
@@ -2158,12 +1834,6 @@ function renderHeadingRow(){
   // manual tick-box list independent of the main checklist phases.
   var doneCount = STATE.manualTasks.filter(function(t){ return t.done; }).length;
   var openCount = STATE.manualTasks.length - doneCount;
-  var tasksBtn = document.createElement('button');
-  tasksBtn.className = 'notesBtnHeading tasksBtnHeading';
-  tasksBtn.innerHTML = '\u2611'+(openCount>0?' '+openCount:'');
-  tasksBtn.title = 'Tasks';
-  tasksBtn.addEventListener('click', showTasksModal);
-  elHeadingRow.appendChild(tasksBtn);
   // Global reset  same action as Reset All on the Results screen, but
   // reachable from every heading. Confirms first; keeps app-level config
   // (transponder codes, Hide Completed, aircraft profiles).
@@ -3177,7 +2847,7 @@ function renderCard(card){
         var n = parseFloat(inp.value);
         v.valFt = isNaN(n) ? '' : (v.unit==='FL' ? n*100 : n);
         STATE.values[key] = v;
-        if(key === 'flight.flightgrp.2'){
+        if(key === 'flight.flightgrp3.2'){
           var wc = STATE.values['wxcalc.wxcalcgrp'] || {};
           wc.cruise = v.valFt === '' ? '' : String(v.valFt);
           STATE.values['wxcalc.wxcalcgrp'] = wc;
@@ -4672,10 +4342,9 @@ function updateWxCalcAuto(cardId){
 // DUP_FIELD_SYNC, so reading the canonical pair is always accurate
 // regardless of which copy was just edited.
 function msaFreezeState(){
-  var msaV = STATE.values['flight.flightgrp.1'];
-  var flV = STATE.values['weather.2a.6'];
-  var msa = (msaV && msaV.val !== undefined && msaV.val !== '') ? parseFloat(msaV.val) : NaN;
-  var fl = (flV && flV.val !== undefined && flV.val !== '') ? parseFloat(flV.val) : NaN;
+  var wc = STATE.values['wxcalc.wxcalcgrp'] || {};
+  var msa = (wc.msa !== undefined && wc.msa !== '') ? parseFloat(wc.msa) : NaN;
+  var fl = (wc.fl !== undefined && wc.fl !== '') ? parseFloat(wc.fl) : NaN;
   var danger = !isNaN(msa) && !isNaN(fl) && msa >= fl;
   return { msa:msa, fl:fl, danger:danger };
 }
@@ -4686,7 +4355,7 @@ function msaFreezeState(){
 // one currently on screen.
 function applyMsaFreezeWarnings(){
   var st = msaFreezeState();
-  ['gr-flight.flightgrp.1','gr-weather.2a.6','wxFld-msa','wxFld-fl'].forEach(function(id){
+  ['gr-flight.flightgrp3.1','gr-weather.2a.6','wxFld-msa','wxFld-fl'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.classList.toggle('msaDanger', st.danger);
   });

@@ -88,10 +88,15 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
  .doc{padding:12px 12px 80px}
  .rule,.blk{padding:12px 13px}
 }
+@media (max-width:480px){ .top{gap:5px} .top .ib{padding:7px 7px} .top h1{font-size:14px} .search{min-width:52px} }
+@media (max-width:420px){ .top h1{display:none} }
+/* Home link: same look and place (top-left) in every app */
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
 </style>
 </head>
 <body>
 <div class="top">
+ <a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>
  <button class="ib" id="menuBtn" aria-label="Contents">☰</button>
  <h1><a href="#home" style="color:inherit;text-decoration:none">UK SERA</a><small>Rules of the Air · AMC &amp; GM</small></h1>
  <div class="search"><input id="q" type="search" placeholder="Search all of UK SERA…" autocomplete="off"></div>

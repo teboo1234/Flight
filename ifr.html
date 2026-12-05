@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck IFR v4 — IFR Flight Planning</title>
+<title>CheckDeck IFR v6 — IFR Flight Planning</title>
 <link rel="manifest" href="ifr-manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -632,12 +632,14 @@ body{ font-weight:500; }
 .lawtext ul.lawUl{ margin:6px 0 0; padding-left:18px; } .lawtext ul.lawUl li{ margin-bottom:6px; }
 .lawtext .lawRefs{ font-size:10.5px; }
 .groupRow .lawtext a{ color:var(--violet); }
+/* Home link: same look and place (top-left) in every app */
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v4</div>
+  <div id="versionBadge">v6</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -2852,7 +2854,7 @@ var STATE = { checked:{}, values:{}, global:{ etob:'', ctot:'', transponderCode:
     }
   }catch(e){}
 })();
-function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){} try{ renderMinAltBar(); }catch(e){} try{ setTimeout(updateSecBar,0); }catch(e){} }
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){} try{ pushSharedDock(); }catch(e){} try{ renderMinAltBar(); }catch(e){} try{ setTimeout(updateSecBar,0); }catch(e){} }
 
 // Is a single child of a grouplist card resolved? Most types need an
 // explicit tick (matching the plain-item convention), but timenow/hobbstacho
@@ -2953,6 +2955,7 @@ var elPhaseRow = document.getElementById('phaseRow');
 function renderHeadingRow(){
   var elHeadingRow = document.getElementById('headingRow');
   elHeadingRow.innerHTML = '';
+  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
   // One large bar instead of tabs: it shows where you are and opens the
   // all-sections menu (the home screen of big tiles).
   var title = 'Menu', cnt = '';
@@ -4583,9 +4586,7 @@ function renderMinAltBar(){
   var dsN = bulletLines(fd.defects).length + bulletLines(fd.safetyReport).length;
   var nN = bulletLines(fd.notes).length;
   var windTxt = fmtWind(STATE.wind), driftTxt = STATE.maxDrift ? String(STATE.maxDrift).replace(/[^0-9.]/g,'')+'\u00b0' : '\u2014';
-  var topHtml = '<div class="mabRow"><button type="button" class="mabIcon" id="mabNotes" title="Notes">Notes'+(nN?' '+nN:'')+'</button>'+
-    '<button type="button" class="mabIcon" id="mabDS" title="Defects and Safety Report">Defects/Safety'+(dsN?' '+dsN:'')+'</button>'+
-    '<button type="button" class="mabIcon" id="mabTasks" title="Tasks">Tasks'+(openTasks>0?' '+openTasks:'')+'</button></div>';
+  var topHtml = '';   // Notes, Defects/Safety and Tasks removed from the IFR app
   var dockHtml = '<button type="button" id="minAltBtn" title="Minimum altitude AMSL (ft)"><small>MIN</small>'+escapeHtml(minTxt)+'</button>'+
     '<button type="button" id="windBtn" title="Wind (direction/speed)"><small>WIND</small>'+escapeHtml(windTxt)+'</button>'+
     '<button type="button" id="driftBtn" title="Maximum drift (degrees)"><small>DRIFT</small>'+escapeHtml(driftTxt)+'</button>'+
@@ -4594,10 +4595,8 @@ function renderMinAltBar(){
   var html = topHtml + '||' + dockHtml;
   if(el.getAttribute('data-sig') === html) return;
   el.setAttribute('data-sig', html);
-  el.innerHTML = topHtml;
+  el.innerHTML = topHtml; el.style.display = topHtml ? '' : 'none';
   document.getElementById('dockRow').innerHTML = dockHtml;
-  document.getElementById('mabNotes').addEventListener('click', showNotesModal);
-  document.getElementById('mabDS').addEventListener('click', showDefSafetyModal);
   document.getElementById('windBtn').addEventListener('click', function(){
     openNumericKeypad({ title:'Wind: 5 digits, e.g. 27015 = 270/15', digits:5, allowEmpty:true, help:'Now '+(fmtWind(STATE.wind))+' \u00b7 Enter blank = clear' }, '', function(v){
       STATE.wind = normWind(v); saveState();
@@ -4610,7 +4609,6 @@ function renderMinAltBar(){
       if(curSection && curSection() && curSection().id === 'dapa') renderCard(ALLCARDS['dapa.dapagrp']);
     });
   });
-  document.getElementById('mabTasks').addEventListener('click', showTasksModal);
   document.getElementById('minAltBtn').addEventListener('click', function(){
     var cur = STATE.minAlt || '';
     openNumericKeypad({ title:'Minimum altitude AMSL (ft)', digits:5, suffix:'ft', allowEmpty:true, help:'Now '+(cur||'\u2014')+' \u00b7 Enter blank = clear' }, '', function(v){
@@ -7835,11 +7833,6 @@ function renderCalculations(){
   // Debrief — the pilot's own write-up, kept separate from Flight
   // Details' static identity fields and placed after the numbers, since
   // it reads more like a summary you fill in once the numbers are known.
-  html += '<div class="calcCard"><div class="ck">Debrief</div>'+
-    '<div class="fdField full"><label>Defects</label><textarea id="fdDefects" rows="3" placeholder="None" autocomplete="off" autocorrect="off" spellcheck="false">'+escapeHtml(fd.defects||'')+'</textarea></div>'+
-    '<div class="fdField full" style="margin-top:10px"><label>Safety Report</label><textarea id="fdSafetyReport" rows="3" placeholder="None" autocomplete="off" autocorrect="off" spellcheck="false">'+escapeHtml(fd.safetyReport||'')+'</textarea></div>'+
-    '<div class="fdField full" style="margin-top:10px"><label>Notes</label><textarea id="fdNotes" rows="3" placeholder="Anything else worth recording" autocomplete="off" autocorrect="off" spellcheck="false">'+escapeHtml(fd.notes||'')+'</textarea></div>'+
-  '</div>';
 
   // Flight History — a running record of past flights. Reset All
   // archives the current one automatically before wiping it, but this
@@ -8215,6 +8208,45 @@ function setMode(mode){
 setMode('calc');
 updateCountdown();
 showHome();
+
+// ---- Shared bottom boxes: altitude limits, winds, drift and QNH are kept in step between
+// the Flight app and the IFR app (same device/browser storage). Last change wins.
+var SHARED_DOCK_KEY = 'checkdeck_shared_dock_v1';
+var __dockLast = null, __dockPulling = false;
+function dockSnapshot(){
+  return { minAlt: STATE.minAlt || '', maxAlt: STATE.maxAlt || '', wind: STATE.wind || '',
+           windAloft: STATE.windAloft || { w1000:'', w2000:'', w5000:'' }, maxDrift: STATE.maxDrift || '',
+           qnh: (function(){ try{ return topQnh().val || ''; }catch(e){ return ''; } })() };
+}
+function pushSharedDock(){
+  if(__dockPulling) return;
+  var str = JSON.stringify(dockSnapshot());
+  if(str === __dockLast) return;
+  __dockLast = str;
+  try{ localStorage.setItem(SHARED_DOCK_KEY, JSON.stringify({ v: JSON.parse(str), at: Date.now() })); }catch(e){}
+}
+function pullSharedDock(){
+  var o = null;
+  try{ o = JSON.parse(localStorage.getItem(SHARED_DOCK_KEY) || 'null'); }catch(e){}
+  if(!o || !o.v){ pushSharedDock(); return; }
+  var v = o.v;
+  if(JSON.stringify(v) === JSON.stringify(dockSnapshot())){ __dockLast = JSON.stringify(v); return; }
+  __dockPulling = true;
+  STATE.minAlt = v.minAlt || ''; STATE.maxAlt = v.maxAlt || ''; STATE.wind = v.wind || '';
+  STATE.windAloft = v.windAloft || { w1000:'', w2000:'', w5000:'' }; STATE.maxDrift = v.maxDrift || '';
+  var cur = ''; try{ cur = topQnh().val || ''; }catch(e){}
+  if(v.qnh && v.qnh !== cur) STATE.values['topbar.qnh'] = { val: v.qnh, n: (STATE.atisEntries || []).length };
+  __dockLast = JSON.stringify(dockSnapshot());
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
+  __dockPulling = false;
+  try{ var el = document.getElementById('minAltBar'); if(el) el.removeAttribute('data-sig'); renderMinAltBar(); }catch(e){}
+  try{ if(typeof curSection === 'function' && curSection() && curSection().id === 'dapa' && ALLCARDS['dapa.dapagrp']) renderCard(ALLCARDS['dapa.dapagrp']); }catch(e){}
+}
+pullSharedDock();
+window.addEventListener('storage', function(e){ if(e.key === SHARED_DOCK_KEY) pullSharedDock(); });
+window.addEventListener('pageshow', pullSharedDock);
+window.addEventListener('focus', pullSharedDock);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) pullSharedDock(); });
 
 // Registers the service worker (sw.js, in the same folder as this file)
 // so the app has a genuine offline copy available, not just whatever
