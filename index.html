@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v168 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v169 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -336,6 +336,7 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 .grTimeBtns{ display:flex; gap:5px; align-items:center; flex-shrink:0; }
 .grEditTimeBtn{ flex-shrink:0; border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:7px; width:30px; height:30px; font-size:13px; cursor:pointer; }
 .grKeypad{ width:100%; margin-top:8px; padding:9px 10px; font-size:16px; border-radius:8px; }
+.grNotes{ display:block; width:100%; margin-top:8px; padding:8px 10px; font-size:16px; line-height:1.35; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); font-family:inherit; resize:vertical; min-height:44px; box-sizing:border-box; }
 .grKeypadUnit{ width:100%; padding:9px 10px; font-size:16px; border-radius:8px; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; text-align:right; background:var(--card); border:1px solid var(--border); color:var(--text); }
 #kpInput{ font-size:16px; }
 .grDaVisRow{ display:flex; gap:8px; margin-top:8px; }
@@ -722,7 +723,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v168</div>
+  <div id="versionBadge">v169</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -1340,7 +1341,7 @@ var CHECKLIST_DATA = [
     ] }
   ]},
   { phase:'PreFlight', id:'notams', title:'NOTAMs', items: [
-    { id:'2b', text:'NOTAMs checked', type:'group', hasLaw:true, children:['Departure','Destination','Alternate','En-route'] }
+    { id:'2b', text:'NOTAMs checked', type:'group', hasLaw:true, children:[{text:'Departure', notes:true},{text:'Destination', notes:true},{text:'Alternate', notes:true},{text:'En-route', notes:true}] }
   ]},
   { phase:'PreFlight', id:'tem', title:'Threat & Error Management', items: [
     { id:'1s', text:'Threat & Error Management', type:'group', allowAddItems:true, children:['Terrain','CFIT','MSA','Emergency options'] }
@@ -1549,6 +1550,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
           if(isObj && childDef.keypad === 'alt'){ child.keypad = true; child.unit = childDef.unit || 'ft'; child.unitToggle = !!childDef.unitToggle; }
           if(isObj && childDef.note){ child.note = childDef.note; }
           if(isObj && childDef.type === 'text'){ child.textEntry = true; }
+          if(isObj && childDef.notes){ child.bulletNotes = true; }
           if(isObj && childDef.numeric){ child.numeric = true; }
           if(isObj && childDef.type === 'daVis'){ child.davis = true; }
           if(isObj && childDef.type === 'timeNow'){ child.timenow = true; }
@@ -2456,6 +2458,7 @@ function renderCard(card){
         })() : '')+
         (child.keypad && !child.unitToggle ? '<button type="button" class="grKeypadBtn" data-i="'+i+'" style="width:100%;margin-top:8px;padding:9px 10px;font-size:16px;border-radius:8px;text-align:right;font-family:-apple-system,BlinkMacSystemFont,\'SF Pro Text\',\'SF Pro Display\',\'Helvetica Neue\',Arial,sans-serif;font-weight:700;background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer">'+(((STATE.values[card.id+'.'+i]||{}).val) ? escapeHtml((STATE.values[card.id+'.'+i]||{}).val)+' '+child.unit : 'value ('+child.unit+')')+'</button>' : '')+
         (child.textEntry ? '<input type="text" class="grKeypad" data-i="'+i+'" placeholder="value" value="'+escapeHtml((STATE.values[card.id+'.'+i]||{}).val||'')+'"/>' : '')+
+        (child.bulletNotes ? '<textarea class="grNotes" data-i="'+i+'" rows="2" placeholder="Notes\u2026" autocomplete="off" autocorrect="off" spellcheck="false">'+escapeHtml((STATE.values[card.id+'.'+i+'.notes']||{}).val||'')+'</textarea>' : '')+
         (child.davis ? '<div class="grDaVisRow">'+
           '<button type="button" class="grDa grDaVisBtn" data-i="'+i+'" data-kind="da">'+((STATE.values[card.id+'.'+i]||{}).da||'DA (ft)')+'</button>'+
           '<button type="button" class="grVis grDaVisBtn" data-i="'+i+'" data-kind="vis">'+((STATE.values[card.id+'.'+i]||{}).vis||'Vis (m)')+'</button>'+
@@ -2606,6 +2609,14 @@ function renderCard(card){
       var st = sectionTotals(curSection()); elDoneCount.textContent = st.done;
       if(cardResolved(card)){ setTimeout(function(){ advanceAfterAction(); }, 160); }
     }
+    // Bullet-point notes under a row (NOTAMs: Departure / Destination / Alternate / En-route)
+    elCard.querySelectorAll('.grNotes').forEach(function(ta){
+      var key = card.id+'.'+ta.getAttribute('data-i')+'.notes';
+      function store(v){ STATE.values[key] = { val: v }; saveState(); }
+      wireBulletTextarea(ta, store);
+      ta.addEventListener('input', function(){ store(ta.value); });
+      ta.addEventListener('blur', function(){ if(/^\s*\u2022\s*$/.test(ta.value)){ ta.value = ''; store(''); } });
+    });
     elCard.querySelectorAll('.grKeypad').forEach(function(inp){
       if(card.children[parseInt(inp.getAttribute('data-i'),10)].numeric) padField(inp, { title:'Hours remaining', digits:3, decimalPlaces:1, suffix:'h', allowEmpty:true });
       inp.addEventListener('input', function(){
