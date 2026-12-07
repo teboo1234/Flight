@@ -116,22 +116,38 @@
 
 <footer>teboo1234 / Flight<br><span id="offlineStatus" style="font-size:12px"></span></footer>
 <script>
-// Offline: register the shared service worker and, whenever the home page is
-// opened online, download the latest copy of every tile so they all work offline.
+// Offline: register the shared service worker. If every app is already saved,
+// say so straight away and only quietly check for updates (at most every 6 hours);
+// otherwise save what's missing first, showing progress.
 (function(){
   var el = document.getElementById('offlineStatus');
+  var LAST = 'cd_offline_refreshed';
   function show(t, ok){ if(el){ el.textContent = t; el.style.color = ok ? '#047857' : '#64748b'; } }
   if (!('serviceWorker' in navigator)) { show('Offline use not supported in this browser', false); return; }
-  if (!navigator.onLine) { show('Offline \u2014 using saved copies', true); }
-  navigator.serviceWorker.register('sw.js').then(function(){
-    return navigator.serviceWorker.ready;
-  }).then(function(reg){
-    if (!navigator.onLine) return;
-    show('Saving all apps for offline use\u2026', false);
+  navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+    var sw = reg.active || navigator.serviceWorker.controller;
+    if (!sw) return;
     navigator.serviceWorker.addEventListener('message', function(e){
-      if (e.data && e.data.type === 'precache-done') show('\u2713 All apps saved for offline use', true);
+      var d = e.data || {};
+      if (d.type === 'offline-status') {
+        if (d.missing === 0) {
+          show('\u2713 All apps saved for offline use', true);
+          var last = 0; try { last = +localStorage.getItem(LAST) || 0; } catch(x){}
+          if (navigator.onLine && Date.now() - last > 6*3600*1000) sw.postMessage({ type: 'precache-all', quiet: true });
+        } else if (!navigator.onLine) {
+          show('Offline \u2014 ' + (d.total - d.missing) + ' of ' + d.total + ' files saved', false);
+        } else {
+          show('Saving apps for offline use\u2026', false);
+          sw.postMessage({ type: 'precache-all', missingOnly: true });
+        }
+      }
+      if (d.type === 'precache-progress' && el && !/^\u2713/.test(el.textContent)) show('Saving apps for offline use\u2026 ' + d.done + '/' + d.total, false);
+      if (d.type === 'precache-done') {
+        try { localStorage.setItem(LAST, String(Date.now())); } catch(x){}
+        show('\u2713 All apps saved for offline use', true);
+      }
     });
-    (reg.active || navigator.serviceWorker.controller).postMessage({ type: 'precache-all' });
+    sw.postMessage({ type: 'offline-status' });
   }).catch(function(){ show('Offline saving unavailable', false); });
 })();
 </script>

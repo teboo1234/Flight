@@ -3619,5 +3619,11 @@ loadAll();
 renderAll();
 </script>
 
+<script>
+// Offline: one shared service worker caches every CheckDeck page.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
 </body>
 </html>
