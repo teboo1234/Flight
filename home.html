@@ -104,12 +104,36 @@
     <div class="ico">ST</div>
     <div><div class="name">PPL(A) Skill Test Items</div><div class="desc">SRG2128 test items — tick to add to flight tasks</div></div>
   </a>
+  <a class="app" href="ppl.html" style="--c:var(--sky)">
+    <div class="ico">PPL</div>
+    <div><div class="name">PPL(A) Exercises</div><div class="desc">Syllabus exercises — tick to add to flight tasks</div></div>
+  </a>
   <a class="app" href="emergencies.html" style="--c:var(--rose)">
     <div class="ico">EM</div>
     <div><div class="name">GA Emergencies</div><div class="desc">Common GA emergencies — tick to add to flight tasks</div></div>
   </a>
 </div>
 
-<footer>teboo1234 / Flight</footer>
+<footer>teboo1234 / Flight<br><span id="offlineStatus" style="font-size:12px"></span></footer>
+<script>
+// Offline: register the shared service worker and, whenever the home page is
+// opened online, download the latest copy of every tile so they all work offline.
+(function(){
+  var el = document.getElementById('offlineStatus');
+  function show(t, ok){ if(el){ el.textContent = t; el.style.color = ok ? '#047857' : '#64748b'; } }
+  if (!('serviceWorker' in navigator)) { show('Offline use not supported in this browser', false); return; }
+  if (!navigator.onLine) { show('Offline \u2014 using saved copies', true); }
+  navigator.serviceWorker.register('sw.js').then(function(){
+    return navigator.serviceWorker.ready;
+  }).then(function(reg){
+    if (!navigator.onLine) return;
+    show('Saving all apps for offline use\u2026', false);
+    navigator.serviceWorker.addEventListener('message', function(e){
+      if (e.data && e.data.type === 'precache-done') show('\u2713 All apps saved for offline use', true);
+    });
+    (reg.active || navigator.serviceWorker.controller).postMessage({ type: 'precache-all' });
+  }).catch(function(){ show('Offline saving unavailable', false); });
+})();
+</script>
 </body>
 </html>

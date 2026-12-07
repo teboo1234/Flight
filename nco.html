@@ -233,5 +233,11 @@ $('#fsBtn').onclick=()=>setFs((fi+1)%sizes.length);
 try{const a=localStorage.getItem('ncoAG');if(a==='0')setAG(false);const f=localStorage.getItem('ncoFs');if(f!==null)setFs(+f);}catch(e){}
 route();
 </script>
+<script>
+// Offline: one shared service worker caches every CheckDeck page.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
 </body>
 </html>

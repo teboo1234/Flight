@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v169 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v170 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -723,7 +723,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v169</div>
+  <div id="versionBadge">v170</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -855,9 +855,10 @@ body{ font-weight:500; }
       <input type="text" id="taskNewInput" class="promptInput" placeholder="Add a task&hellip;" style="flex:1;margin:0"/>
       <button type="button" id="taskAddBtn" class="grCodeAddBtn" style="flex:0 0 auto;padding:0 16px">Add</button>
     </div>
-    <div class="savedFlightTopBtns" style="margin-top:8px">
-      <a href="SRG2128.html" class="grCodeAddBtn" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">+ Skill Test items</a>
-      <a href="emergencies.html" class="grCodeAddBtn" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">+ GA Emergencies</a>
+    <div style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+      <a href="ppl.html" class="grCodeAddBtn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:6px 4px;font-size:13px;line-height:1.2;white-space:normal;min-width:0">+ PPL Exercises</a>
+      <a href="SRG2128.html" class="grCodeAddBtn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:6px 4px;font-size:13px;line-height:1.2;white-space:normal;min-width:0">+ Skill Test</a>
+      <a href="emergencies.html" class="grCodeAddBtn" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:6px 4px;font-size:13px;line-height:1.2;white-space:normal;min-width:0">+ Emergencies</a>
     </div>
     <div class="confirmBtns">
       <button type="button" id="tasksModalCloseBtn" class="confirmOk" style="background:#0369a1;flex:1">Done</button>

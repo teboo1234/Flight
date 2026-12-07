@@ -5536,7 +5536,7 @@ setMode('card');
 // where service workers aren't supported — it just quietly does nothing.
 if('serviceWorker' in navigator){
   window.addEventListener('load', function(){
-    navigator.serviceWorker.register('briefing-sw.js').catch(function(){ /* offline-first still works via the browser's own cache even if this fails */ });
+    navigator.serviceWorker.register('sw.js').catch(function(){ /* offline-first still works via the browser's own cache even if this fails */ });
   });
 }
 </script>
