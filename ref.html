@@ -796,5 +796,71 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 </script>
+<style id="cdTapStyle">
+/* Taps: no double-tap-zoom delay, no text selection or callout from a pen/finger press on controls */
+html{ touch-action:manipulation; }
+button, a, label, select, summary, [role="button"], [data-tank], .homeTile, .tick, input[type="checkbox"], input[type="radio"]{
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button:active, [role="button"]:active, .homeTile:active{ filter:brightness(.93); }
+</style>
+<script id="cdTapFix">
+// Forgiving taps for finger and Apple Pencil.
+// iPadOS treats a tap that wobbles a few pixels as the start of a scroll and
+// silently drops the click — common with a pen or a gloved/quick finger. Here,
+// a press that moved less than 18 px and lasted under 0.8 s always counts as a
+// tap, even if the browser cancelled it. Real scrolls move further and still scroll.
+(function(){
+  if (window.__cdTapFix) return; window.__cdTapFix = true;
+  var SEL = 'button, a[href], label, summary, [role="button"], .homeTile, input[type="checkbox"], input[type="radio"], [data-tank]';
+  var SLOP = 18, MAX_MS = 800;
+  var cur = null, synthAt = 0, synthTarget = null;
+  function tapTarget(el){
+    var t = el && el.closest ? el.closest(SEL) : null;
+    if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return null;
+    return t;
+  }
+  function fire(t){
+    synthAt = Date.now(); synthTarget = t;
+    if (t.tagName === 'LABEL' && t.control) { t.control.click(); return; }
+    t.click();
+  }
+  document.addEventListener('pointerdown', function(e){
+    if (e.button > 0) { cur = null; return; }
+    var t = tapTarget(e.target);
+    cur = t ? { t:t, x:e.clientX, y:e.clientY, mx:0, time:Date.now(), id:e.pointerId, clicked:false } : null;
+  }, { capture:true, passive:true });
+  document.addEventListener('pointermove', function(e){
+    if (!cur || e.pointerId !== cur.id) return;
+    var d = Math.hypot(e.clientX - cur.x, e.clientY - cur.y);
+    if (d > cur.mx) cur.mx = d;
+  }, { capture:true, passive:true });
+  // Browser gave up on the tap (it thought a scroll was starting): if it was really a tap, do the click now.
+  document.addEventListener('pointercancel', function(e){
+    var c = cur; cur = null;
+    if (!c || e.pointerId !== c.id) return;
+    if (c.mx <= SLOP && Date.now() - c.time <= MAX_MS && document.contains(c.t)) fire(c.t);
+  }, { capture:true, passive:true });
+  // Pointer lifted on the control but no click arrived (finger slid a little): click it.
+  document.addEventListener('pointerup', function(e){
+    var c = cur; cur = null;
+    if (!c || e.pointerId !== c.id) return;
+    if (c.mx > SLOP || Date.now() - c.time > MAX_MS) return;
+    var under = document.elementFromPoint(e.clientX, e.clientY);
+    var sameish = under && (c.t === under || c.t.contains(under) || Math.hypot(e.clientX - c.x, e.clientY - c.y) <= SLOP);
+    if (!sameish) return;
+    c.waiting = true; window.__cdTapPending = c;
+    setTimeout(function(){ if (window.__cdTapPending === c) { window.__cdTapPending = null; if (!c.clicked && document.contains(c.t)) fire(c.t); } }, 300);
+  }, { capture:true, passive:true });
+  document.addEventListener('click', function(e){
+    var p = window.__cdTapPending;
+    if (p && (p.t === e.target || p.t.contains(e.target) || (e.target.contains && e.target.contains(p.t)))) { p.clicked = true; window.__cdTapPending = null; }
+    // swallow a late native click that would double up a click we already made
+    if (e.isTrusted && synthTarget && Date.now() - synthAt < 600 && (synthTarget === e.target || synthTarget.contains(e.target))) {
+      e.preventDefault(); e.stopImmediatePropagation(); synthTarget = null;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
