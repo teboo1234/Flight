@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Briefing v24 — Pre-Flight Planning</title>
+<title>CheckDeck Briefing v25 — Pre-Flight Planning</title>
 <link rel="manifest" href="briefing-manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -458,12 +458,65 @@ input,select{ font-family:'JetBrains Mono',monospace; }
 }
 /* Home link: same look and place (top-left) in every app */
 .cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+
+
+/* Card rows: same type and button sizes as the Flight and IFR apps */
+.grLabel, .grBtn, .card .tag, .card .note, .groupHead, .eyebrow, .eyebrow .sec, .eyebrow .grp, .hideBtn, .addItemBtn, .refText{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif !important; }
+.grLabel{ font-size:14px; }
+.groupRow{ min-height:56px; display:flex; flex-direction:column; justify-content:center; }
+.grBtns{ align-items:center; }
+.grBtn{ min-width:50px; height:40px; padding:0 8px; display:inline-flex; align-items:center; justify-content:center; font-size:14px; border-width:1.5px; }
+.grBtn.go{ min-width:46px; }
+.grBtn.na{ min-width:54px; }
+.groupRow button:active{ filter:brightness(.85); }
+/* ===== Home tiles (same design as the Flight and IFR apps) ===== */
+#headingRow2, #headingSub, #phaseRow, #sectionRow{ display:none !important; }
+#headingRow{ height:46px; }
+.menuBar{ flex:1; display:flex; align-items:center; gap:10px; border:none; background:var(--sky); color:#fff; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; cursor:pointer; padding:0 14px; text-align:left; min-width:0; }
+.menuBar .mIcon{ font-size:24px; line-height:1; }
+.menuBar .mTitle{ flex:1; min-width:0; font-weight:800; font-size:16px; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.menuBar .mCnt{ font-weight:800; font-size:14px; opacity:.95; white-space:nowrap; }
+.menuBar.open{ background:#0f172a; }
+.resetBtnHeading{ flex:0 0 46px; }
+#homeView{ position:fixed; left:0; right:0; bottom:0; top:60px; z-index:40; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:#f5f7fa; color:#0f172a; padding:10px 10px 30px; display:none; flex-direction:column; gap:12px; }
+#homeView.on{ display:flex; }
+.homeBand{ display:flex; flex-direction:column; gap:6px; }
+.homeBandHead{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:900; font-size:14px; letter-spacing:.12em; text-transform:uppercase; padding:4px 10px; border-radius:7px; color:#fff; background:#0369a1; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.homeBandHead small{ font-size:10.5px; font-weight:700; letter-spacing:.02em; text-transform:none; opacity:.85; }
+.homeGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(74px,auto); gap:9px; }
+@media (min-width:700px){ .homeGrid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; } #homeView{ padding:14px 14px 30px; } }
+.homeTile{ position:relative; min-width:0; border:3px solid #cbd5e1; border-left-width:9px; border-radius:14px; background:#fff; color:#0f172a; padding:6px 10px; cursor:pointer; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; display:flex; align-items:center; gap:8px; text-align:center; }
+.homeTile .hMain{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; padding:0 4px; }
+.homeTile .hG{ font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#64748b; }
+.homeTile .hT{ font-size:clamp(13px,3.2vw,22px); font-weight:900; line-height:1.1; letter-spacing:.01em; overflow-wrap:normal; word-break:normal; hyphens:none; }
+.homeTile .hN{ font-size:clamp(12px,3.2vw,16px); font-weight:800; color:#475569; }
+.homeTile .hRef{ font-size:11px; font-weight:700; color:#64748b; letter-spacing:.06em; text-transform:uppercase; }
+.homeTile .hBar{ display:block; align-self:stretch; min-width:60%; height:7px; border-radius:4px; background:#e2e8f0; overflow:hidden; margin:3px 6px 0; }
+.homeTile .hBar i{ display:block; height:100%; background:#f59e0b; border-radius:4px; }
+.homeTile .hAll{ flex:0 0 auto; align-self:stretch; width:clamp(46px,12vw,68px); margin:-2px -4px -2px 0; border:2px solid #059669; background:#fff; color:#059669; border-radius:10px; font-family:inherit; font-weight:900; font-size:clamp(11px,2.6vw,15px); line-height:1.15; white-space:nowrap; cursor:pointer; }
+.homeTile .hAll:active{ background:#059669; color:#fff; }
+.homeTile .hAll.hReset{ border-color:#dc2626; color:#dc2626; font-size:clamp(9px,1.9vw,12px); }
+.homeTile .hAll.hReset:active{ background:#dc2626; color:#fff; }
+.homeTile.part{ border-top-color:#f59e0b; border-right-color:#f59e0b; border-bottom-color:#f59e0b; background:#fffbeb; }
+.homeTile.part .hN{ color:#b45309; }
+.homeTile.done{ border-top-color:#059669; border-right-color:#059669; border-bottom-color:#059669; background:#ecfdf5; }
+.homeTile.done .hN{ color:#047857; }
+.homeTile.done .hBar i{ background:#059669; }
+.homeTile.here{ box-shadow:0 0 0 3px var(--sky); }
+.homeTile:active{ filter:brightness(.94); }
+.homeBand.b0 .homeBandHead{ background:#0369a1; } .homeBand.b0 .homeTile{ border-left-color:#0369a1; }
+.homeBand.b1 .homeBandHead{ background:#b45309; } .homeBand.b1 .homeTile{ border-left-color:#b45309; }
+.homeBand.b2 .homeBandHead{ background:#047857; } .homeBand.b2 .homeTile{ border-left-color:#047857; }
+.homeBand.b3 .homeBandHead{ background:#7c3aed; } .homeBand.b3 .homeTile{ border-left-color:#7c3aed; }
+.homeBand.b4 .homeBandHead{ background:#dc2626; } .homeBand.b4 .homeTile{ border-left-color:#dc2626; }
+.homeBand.b5 .homeBandHead{ background:#0f172a; } .homeBand.b5 .homeTile{ border-left-color:#0f172a; }
+@media print{ #homeView{ display:none !important; } }
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v24</div>
+  <div id="versionBadge">v25</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="headingRow" id="headingRow2"></div>
@@ -472,6 +525,8 @@ input,select{ font-family:'JetBrains Mono',monospace; }
   <div class="tankBar" id="tankBarHeader" style="display:none"></div>
   <div class="phaseRow" id="phaseRow"></div>
 </div>
+
+<div id="homeView"></div>
 
 <div id="cardMode">
   <div class="eyebrow">
@@ -1802,41 +1857,27 @@ function renderHeadingRow(){
   var elHeadingRow2 = document.getElementById('headingRow2');
   elHeadingRow.innerHTML = '';
   if(elHeadingRow2) elHeadingRow2.innerHTML = '';
-  // Home link far left (same place in every app). Notes and Tasks were removed.
+  // Home link far left (same place in every app).
   elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
-  function makeHeadingBtn(h){
-    var btn = document.createElement('button');
-    btn.className = 'headingBtn' + (h.key===curHeading?' on':'');
-    btn.textContent = h.label;
-    btn.addEventListener('click', function(){
-      curHeading = h.key;
-      if(h.phases.length){
-        if(h.phases.indexOf(curPhase) === -1){
-          curPhase = h.phases[0]; curSectionIdx = 0; curCardIdx = 0;
-          showingSectDone = false; showingPhaseDone = false;
-        }
-        setMode('card');
-      } else if(curMode !== 'calc' && curMode !== 'results'){
-        setMode('calc');
-      } else {
-        renderHeadingRow(); renderPhaseRow();
-      }
-    });
-    return btn;
+  // One large bar (same as the Flight and IFR apps): shows where you are and
+  // opens the home screen of tiles.
+  var title = 'Menu', cnt = '';
+  if(homeOpen){ title = 'All sections'; }
+  else if(curMode === 'card'){
+    var sec = curSections()[curSectionIdx];
+    if(sec){
+      var t = sectionTotals(sec), ts = sectionTickState(sec);
+      title = sec.title;
+      if(ts.total) cnt = ts.done+'/'+ts.total; else if(t.total) cnt = t.done+'/'+t.total;
+    }
   }
-  // First HEADINGS_ROW1_COUNT headings go on the first line (alongside
-  // Notes/Tasks/Reset); the rest wrap onto the second line below.
-  HEADINGS.forEach(function(h, i){
-    var target = (elHeadingRow2 && i >= HEADINGS_ROW1_COUNT) ? elHeadingRow2 : elHeadingRow;
-    target.appendChild(makeHeadingBtn(h));
-  });
-  // Tasks mirrors Notes — one sticky button, far right this time — for a
-  // manual tick-box list independent of the main checklist phases.
-  var doneCount = STATE.manualTasks.filter(function(t){ return t.done; }).length;
-  var openCount = STATE.manualTasks.length - doneCount;
-  // Global reset  same action as Reset All on the Results screen, but
-  // reachable from every heading. Confirms first; keeps app-level config
-  // (transponder codes, Hide Completed, aircraft profiles).
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menuBar' + (homeOpen ? ' open' : '');
+  btn.innerHTML = '<span class="mIcon">'+(homeOpen?'✕':'☰')+'</span><span class="mTitle">'+escapeHtml(title)+'</span>'+(cnt?'<span class="mCnt">'+cnt+'</span>':'');
+  btn.addEventListener('click', function(){ homeOpen ? hideHome() : showHome(); });
+  elHeadingRow.appendChild(btn);
+  // Global reset — confirms first.
   var resetBtn = document.createElement('button');
   resetBtn.className = 'notesBtnHeading resetBtnHeading';
   resetBtn.innerHTML = '&#8635;';
@@ -1846,16 +1887,135 @@ function renderHeadingRow(){
     showConfirm('Reset everything? This clears every tick, entry, note and task in Briefing and cannot be undone.', 'Reset All', resetAllData);
   });
   elHeadingRow.appendChild(resetBtn);
-  // Optional sub heading under the active main heading (e.g. the regulation
-  // a heading's content comes from). Hidden for headings without one.
-  var curH = HEADINGS.filter(function(h){ return h.key === curHeading; })[0];
-  var elSub = document.getElementById('headingSub');
-  if(elSub){
-    elSub.textContent = (curH && curH.sub) || '';
-    elSub.style.display = (curH && curH.sub) ? '' : 'none';
-  }
   renderTankHeaderBar();
   syncHeaderOffset();
+}
+
+// ----- Home screen: one tile per section, grouped in bands (one band per heading) -----
+var homeOpen = false;
+var HOME_BANDS = HEADINGS.map(function(h, i){
+  var labels = { Briefing:'Briefing', ReferenceH:'Reference', RefresherH:'Refresher', EmergH:'Emergencies', NavigationH:'Navigation', NightH:'Night' };
+  return { key:h.key, label: labels[h.key] || h.label, sub: h.sub || '', phases: h.phases, cls: 'b'+i };
+});
+// Show bands in prep order: Briefing, Navigation, Reference, Refresher, Emergencies, Night
+HOME_BANDS.sort(function(a, b){
+  var order = ['Briefing','NavigationH','ReferenceH','RefresherH','EmergH','NightH'];
+  return order.indexOf(a.key) - order.indexOf(b.key);
+});
+function tickableIdx(card){
+  var out = [];
+  card.children.forEach(function(ch, i){ if(!(ch.timenow || ch.hobbstacho)) out.push(i); });
+  return out;
+}
+// Ticks done / ticks available in a section (reference-only sections have none).
+function sectionTickState(sec){
+  var total = 0, done = 0;
+  sec.cards.forEach(function(card){
+    if(card.type === 'grouplist'){
+      tickableIdx(card).forEach(function(i){ total++; var v = STATE.checked[card.id+'.'+i]; if(v === 'go' || v === 'na') done++; });
+      (STATE.customItems[card.id] || []).forEach(function(_, i){ total++; if(STATE.checked[card.id+'.custom.'+i]) done++; });
+    } else if(['plain','text','keypad','davis'].indexOf(card.type) !== -1){
+      total++; var v2 = STATE.checked[card.id]; if(v2 === 'go' || v2 === 'na') done++;
+    }
+  });
+  return { total:total, done:done, all: total > 0 && done === total };
+}
+function firstOpenCardIdx(sec){
+  for(var i=0;i<sec.cards.length;i++){ if(!cardResolved(sec.cards[i])) return i; }
+  return 0;
+}
+function fitHomeTiles(root){
+  Array.prototype.forEach.call(root.querySelectorAll('.homeTile'), function(t){
+    var h = t.querySelector('.hT'), m = t.querySelector('.hMain'); if(!h || !m) return;
+    var fs = Math.min(22, Math.max(13, window.innerWidth * 0.03)); h.style.fontSize = fs + 'px';
+    var guard = 0;
+    while(guard++ < 40 && fs > 9 && h.scrollWidth > m.clientWidth + 1){ fs -= 0.5; h.style.fontSize = fs + 'px'; }
+  });
+}
+function renderHome(){
+  var el = document.getElementById('homeView');
+  var keep = el.scrollTop;
+  var html = '';
+  HOME_BANDS.forEach(function(band){
+    var tiles = '';
+    band.phases.forEach(function(ph){
+      (SECTIONS[ph] || []).forEach(function(sec, i){
+        var ts = sectionTickState(sec);
+        var n = ts.done, total = ts.total;
+        var st = total ? (n >= total ? 'done' : (n > 0 ? 'part' : '')) : '';
+        var here = curMode==='card' && curPhase===ph && curSectionIdx===i;
+        var grp = band.phases.length > 1 ? (PHASE_LABELS[ph] || ph) : '';
+        var btn = total ? (ts.all ? '<button type="button" class="hAll hReset" data-tickall="1">↺<br>RESET</button>' : '<button type="button" class="hAll" data-tickall="1">✓<br>ALL</button>') : '';
+        tiles += '<div class="homeTile '+st+(here?' here':'')+'" role="button" tabindex="0" data-phase="'+ph+'" data-sec="'+i+'">'+
+          '<div class="hMain">'+(grp && grp !== sec.title ? '<span class="hG">'+escapeHtml(grp)+'</span>' : '')+
+          '<span class="hT">'+(st==='done'?'✓ ':'')+escapeHtml(sec.title).replace(/-/g,'‑')+'</span>'+
+          (total ? '<span class="hN">'+n+' / '+total+'</span><span class="hBar"><i style="width:'+Math.round(n/total*100)+'%"></i></span>' : '<span class="hRef">Reference</span>')+
+          '</div>'+btn+'</div>';
+      });
+    });
+    html += '<div class="homeBand '+band.cls+'"><div class="homeBandHead">'+escapeHtml(band.label)+(band.sub ? '<small>'+escapeHtml(band.sub)+'</small>' : '')+'</div><div class="homeGrid">'+tiles+'</div></div>';
+  });
+  el.innerHTML = html;
+  el.scrollTop = keep;
+  fitHomeTiles(el);
+  Array.prototype.forEach.call(el.querySelectorAll('.homeTile'), function(b){
+    var ph = b.getAttribute('data-phase'), si = parseInt(b.getAttribute('data-sec'),10);
+    var all = b.querySelector('.hAll');
+    if(all) all.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var sec = SECTIONS[ph][si];
+      if(sectionTickState(sec).all){
+        showConfirm('Reset every tick in “'+sec.title+'”?', 'Reset', function(){ resetSectionTicks(sec); renderHome(); });
+      } else {
+        showConfirm('Tick all items in “'+sec.title+'” as done?', 'Tick all', function(){ tickAllSection(sec); renderHome(); });
+      }
+    });
+    b.addEventListener('click', function(){
+      homeOpen = false; el.classList.remove('on');
+      curPhase = ph; curSectionIdx = si; curCardIdx = firstOpenCardIdx(SECTIONS[ph][si]);
+      showingSectDone = false; showingPhaseDone = false;
+      setMode('card');
+    });
+  });
+}
+function resetSectionTicks(sec){
+  sec.cards.forEach(function(card){
+    delete STATE.checked[card.id];
+    if(card.type === 'grouplist'){
+      card.children.forEach(function(ch, i){ delete STATE.checked[card.id+'.'+i]; });
+      (STATE.customItems[card.id] || []).forEach(function(_, i){ delete STATE.checked[card.id+'.custom.'+i]; });
+    }
+  });
+  saveState();
+}
+function tickAllSection(sec){
+  sec.cards.forEach(function(card){
+    if(card.type === 'grouplist'){
+      tickableIdx(card).forEach(function(i){
+        var key = card.id+'.'+i;
+        if(STATE.checked[key] === 'go' || STATE.checked[key] === 'na') return;
+        STATE.checked[key] = 'go';
+      });
+      (STATE.customItems[card.id] || []).forEach(function(_, i){ STATE.checked[card.id+'.custom.'+i] = 'go'; });
+    } else if(['plain','text','keypad','davis'].indexOf(card.type) !== -1){
+      if(STATE.checked[card.id] !== 'na') STATE.checked[card.id] = 'go';
+    }
+  });
+  saveState();
+}
+function showHome(){
+  homeOpen = true;
+  renderHome();
+  var hv = document.getElementById('homeView');
+  hv.style.top = document.querySelector('.topStrip').getBoundingClientRect().height + 'px';
+  hv.classList.add('on');
+  renderHeadingRow();
+  hv.style.top = document.querySelector('.topStrip').getBoundingClientRect().height + 'px';
+}
+function hideHome(){
+  homeOpen = false;
+  document.getElementById('homeView').classList.remove('on');
+  renderHeadingRow();
 }
 // Only needed where the internal phase key isn't already good display
 // text (e.g. camelCase used as a plain identifier) — anything absent here
@@ -5516,6 +5676,7 @@ function wireFlightDetails(){
    MODE SWITCH
    ============================================================ */
 function setMode(mode){
+  if(homeOpen){ homeOpen = false; var hv = document.getElementById('homeView'); if(hv) hv.classList.remove('on'); }
   curMode = mode;
   curHeading = mode==='card' ? headingFor(curPhase) : 'PostFlight';
   document.getElementById('cardMode').style.display = mode==='card' ? 'flex' : 'none';
@@ -5529,6 +5690,8 @@ function setMode(mode){
 }
 
 setMode('card');
+showHome();
+window.addEventListener('resize', function(){ if(homeOpen){ var hv = document.getElementById('homeView'); hv.style.top = document.querySelector('.topStrip').getBoundingClientRect().height + 'px'; fitHomeTiles(hv); } });
 
 // Registers the service worker (sw.js, in the same folder as this file)
 // so the app has a genuine offline copy available, not just whatever

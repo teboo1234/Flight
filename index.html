@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v175 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v176 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -77,7 +77,7 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 .homeTile.done .hN{ color:#047857; }
 .homeTile.flashRed{ animation:flashRedRow 1s ease-in-out infinite; border-color:#dc2626; }
 .homeTile.here{ box-shadow:0 0 0 3px var(--sky); }
-.homeTile:active{ transform:scale(.98); }
+.homeTile:active{ filter:brightness(.94); }
 
 .headingBtn{ flex:1; min-width:0; border:none; border-right:1px solid var(--border); background:var(--surface); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; cursor:pointer; padding:0 2px; }
 .slotBar{ width:100%; height:14px; background:var(--border); overflow:hidden; }
@@ -628,9 +628,9 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 /* v165 touch responsiveness */
 button, [role=button], .homeTile, .groupRow, .rocker, .mnemToggle, label, select, summary, a{ touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; cursor:pointer; }
 input, textarea{ touch-action:manipulation; -webkit-user-select:text; user-select:text; }
-button:active, [role=button]:active, .homeTile:active, .rocker:active, .mnemToggle:active{ transform:scale(.96); filter:brightness(.92); transition:none !important; }
+button:active, [role=button]:active, .homeTile:active, .rocker:active, .mnemToggle:active{ filter:brightness(.88); transition:none !important; }
 .homeTile:active{ background:#e0f2fe; }
-.groupRow button:active{ transform:scale(.9); }
+.groupRow button:active{ filter:brightness(.85); }
 .card.flash-go, .card.flash-na{ animation-duration:.2s; }
 
 /* v165 system font (San Francisco on iPad/iPhone): clearest, instant, works offline */
@@ -742,7 +742,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v175</div>
+  <div id="versionBadge">v176</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -6726,15 +6726,21 @@ function fitCard(){
   var w = window.innerWidth;
   var maxCols = w >= 900 ? 3 : (w >= 600 ? 2 : 1);
   var min = w >= 600 ? 0.4 : 0.75;
+  // Columns are a CSS grid (each row stays one solid box), not CSS multi-column:
+  // iOS Safari mis-routes taps inside multi-column layouts, especially when zoomed,
+  // which made some ticks and buttons stop responding on long cards.
   function layout(n, z){
     kids.forEach(function(k){ k.style.zoom = z; });
     if(!L) return;
-    L.style.columnCount = 1; L.style.height = ''; L.style.columnFill = 'auto';
+    L.style.columnCount = ''; L.style.height = ''; L.style.columnFill = '';
+    L.style.display = ''; L.style.gridTemplateColumns = ''; L.style.gridTemplateRows = ''; L.style.gridAutoFlow = ''; L.style.columnGap = '';
     if(n > 1){
-      var top = L.getBoundingClientRect().top - elCard.getBoundingClientRect().top;
-      var avail = elCard.clientHeight - top - (parseFloat(getComputedStyle(elCard).paddingBottom) || 0) - 4;
-      L.style.columnCount = n;
-      L.style.height = Math.max(120, avail / z) + 'px';
+      var rows = Array.prototype.filter.call(L.children, function(c){ return getComputedStyle(c).display !== 'none'; }).length;
+      L.style.display = 'grid';
+      L.style.gridTemplateColumns = 'repeat('+n+', minmax(0, 1fr))';
+      L.style.gridTemplateRows = 'repeat('+Math.ceil(rows / n)+', auto)';
+      L.style.gridAutoFlow = 'column';
+      L.style.columnGap = '14px';
     }
   }
   function fits(){
