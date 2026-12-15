@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v178 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v179 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -747,7 +747,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v178</div>
+  <div id="versionBadge">v179</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -6816,13 +6816,59 @@ function fitCalc(){
   cards.forEach(function(card){ cols[0].appendChild(card); });          // measure at true column width
   var heights = cards.map(function(card){ return card.offsetHeight + 10; });
   cards.forEach(function(card){ cols[0].removeChild(card); });
+  // Keep each card in the column it was first given while the Summary stays open,
+  // so entering times or text never moves cards between columns.
+  var layoutKey = n + '|' + window.innerWidth + 'x' + window.innerHeight;
+  var keys = calcCardKeys(cards);
+  if(calcColMap && calcColKey === layoutKey){
+    var usedH = cols.map(function(){ return 0; });
+    var fresh = [];
+    cards.forEach(function(card, k){
+      var c = calcColMap[keys[k]];
+      if(c === undefined || c >= n){ fresh.push(k); return; }
+      cols[c].appendChild(card); usedH[c] += Math.min(heights[k], avail);
+    });
+    fresh.forEach(function(k){
+      var best = 0; for(var j = 1; j < n; j++){ if(usedH[j] < usedH[best]) best = j; }
+      cols[best].appendChild(cards[k]); usedH[best] += Math.min(heights[k], avail); calcColMap[keys[k]] = best;
+    });
+    return;
+  }
+  calcColMap = {}; calcColKey = layoutKey;
   var ci = 0, used = 0;
   cards.forEach(function(card, k){
     var h = heights[k];
     if(h > avail) h = avail;
     if(used + h > avail && used > 0 && ci < n - 1){ ci++; used = 0; }
     cols[ci].appendChild(card); used += h;
+    calcColMap[keys[k]] = ci;
   });
+}
+var calcColMap = null, calcColKey = '';
+function calcCardKeys(cards){
+  var seen = {};
+  return cards.map(function(card){
+    var t = card.querySelector('.ck'); t = (t ? t.textContent : card.className).trim().slice(0, 40);
+    seen[t] = (seen[t] || 0) + 1;
+    return t + '#' + seen[t];
+  });
+}
+// Scroll positions of the Summary page and of any card that scrolls inside itself.
+function calcScrollSnapshot(){
+  var cm = document.getElementById('calcMode'), body = document.getElementById('calcBody');
+  if(!cm || !body) return null;
+  var cards = Array.prototype.slice.call(body.querySelectorAll('.calcCard'));
+  var keys = calcCardKeys(cards), inner = {};
+  cards.forEach(function(c, k){ if(c.scrollTop) inner[keys[k]] = c.scrollTop; });
+  return { page: cm.scrollTop, body: body.scrollTop, inner: inner };
+}
+function calcScrollRestore(snap){
+  if(!snap) return;
+  var cm = document.getElementById('calcMode'), body = document.getElementById('calcBody');
+  cm.scrollTop = snap.page; body.scrollTop = snap.body;
+  var cards = Array.prototype.slice.call(body.querySelectorAll('.calcCard'));
+  var keys = calcCardKeys(cards);
+  cards.forEach(function(c, k){ if(snap.inner[keys[k]]) c.scrollTop = snap.inner[keys[k]]; });
 }
 function refitAll(){ fitCard(); fitCalc(); }
 // Ignore the on-screen keyboard: it changes the visible height but not the
@@ -7299,8 +7345,10 @@ function renderCalculations(){
     '<input type="file" id="importAllDataFile" accept="application/json,.json" style="display:none"/>'+
   '</div>';
 
+  var keepScroll = calcScrollSnapshot();
   elCalcBody.innerHTML = html;
-  requestAnimationFrame(fitCalc);
+  fitCalc();                       // same frame: no flash of the un-columned page
+  calcScrollRestore(keepScroll);
   wireFlightDetails();
 }
 function titleCaseStr(s){
@@ -7542,6 +7590,7 @@ function wireFlightDetails(){
    ============================================================ */
 function setMode(mode){
   calcWasOn = false;
+  calcColMap = null;               // a freshly opened Summary lays its columns out again
   curMode = mode;
   curHeading = mode==='card' ? headingFor(curPhase) : 'PostFlight';
   document.getElementById('cardMode').style.display = mode==='card' ? 'flex' : 'none';
