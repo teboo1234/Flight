@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Briefing v25 — Pre-Flight Planning</title>
+<title>CheckDeck Briefing v27 — Pre-Flight Planning</title>
 <link rel="manifest" href="briefing-manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -511,12 +511,17 @@ input,select{ font-family:'JetBrains Mono',monospace; }
 .homeBand.b4 .homeBandHead{ background:#dc2626; } .homeBand.b4 .homeTile{ border-left-color:#dc2626; }
 .homeBand.b5 .homeBandHead{ background:#0f172a; } .homeBand.b5 .homeTile{ border-left-color:#0f172a; }
 @media print{ #homeView{ display:none !important; } }
+
+/* Hidden completed rows keep their space so the list never moves or resizes */
+.groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
+.groupList{ position:relative; }
+.allHiddenNote.allHiddenOver{ position:absolute; top:0; left:0; right:0; z-index:2; }
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v25</div>
+  <div id="versionBadge">v27</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="headingRow" id="headingRow2"></div>
@@ -2004,6 +2009,7 @@ function tickAllSection(sec){
   saveState();
 }
 function showHome(){
+  __visitCard = null;
   homeOpen = true;
   renderHome();
   var hv = document.getElementById('homeView');
@@ -2721,7 +2727,12 @@ function openNumericKeypad(config, currentValue, onDone){
   box.querySelector('#fnk-ok').addEventListener('click', doSet);
   ov.addEventListener('click', function(e){ if(e.target === ov) document.body.removeChild(ov); });
 }
+// Rows on screen when a card is opened stay put while you work through it:
+// a ticked row shows as done instead of vanishing, so nothing below it jumps
+// or resizes under your finger. Hide Completed takes effect next time the card opens.
+var __visitCard = null, __visitKeep = {};
 function renderCard(card){
+  if(card && card.id !== __visitCard){ __visitCard = card.id; __visitKeep = {}; }
   var html = '';
   if(card.groupTitle) html += '<div class="cardTitle'+(card.id.indexOf('pa28emerg.')===0?' emerg':'')+'">'+escapeHtml(card.groupTitle)+'</div>';
   if(card.note) html += '<div class="note">'+escapeHtml(card.note)+'</div>';
@@ -2780,8 +2791,9 @@ function renderCard(card){
     html += '<div class="groupList">';
     var shownCount = 0;
     card.children.forEach(function(child, i){
-      if(STATE.hideCompleted && groupChildResolved(card, i)) return;
-      shownCount++;
+      // Hidden completed rows keep their place (invisible), so nothing ever moves.
+      var ghost = STATE.hideCompleted && groupChildResolved(card, i) && !__visitKeep[i];
+      if(!ghost){ __visitKeep[i] = true; shownCount++; }
       var s = STATE.checked[card.id+'.'+i];
       var lawId = 'grLaw'+i;
       var noTick = child.timenow || child.hobbstacho;
@@ -2799,7 +2811,7 @@ function renderCard(card){
       } else {
         rightControl = '';
       }
-      html += '<div class="groupRow'+(child.prompt?' promptRow':'')+'" id="gr-'+card.id+'.'+i+'">'+
+      html += '<div class="groupRow'+(child.prompt?' promptRow':'')+(ghost?' ghostRow':'')+'" id="gr-'+card.id+'.'+i+'">'+
         '<div class="grTop">'+
           '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
           rightControl+
@@ -2857,10 +2869,10 @@ function renderCard(card){
     if(card.allowAddItems){
       var customList = STATE.customItems[card.id] || [];
       customList.forEach(function(ctext, ci){
-        if(STATE.hideCompleted && customItemResolved(card, ci)) return;
-        shownCount++;
+        var ghostC = STATE.hideCompleted && customItemResolved(card, ci) && !__visitKeep['c'+ci];
+        if(!ghostC){ __visitKeep['c'+ci] = true; shownCount++; }
         var cs = STATE.checked[card.id+'.custom.'+ci];
-        html += '<div class="groupRow">'+
+        html += '<div class="groupRow'+(ghostC?' ghostRow':'')+'">'+
           '<div class="grTop">'+
             '<span class="grLabel">'+escapeHtml(ctext)+'</span>'+
             '<div class="grBtns">'+
@@ -2876,7 +2888,7 @@ function renderCard(card){
       '</div>';
     }
     if(shownCount === 0 && STATE.hideCompleted && totalN > 0){
-      html += '<div class="allHiddenNote">&#10003; Everything here is done. Toggle Hide Completed off to review.</div>';
+      html += '<div class="allHiddenNote allHiddenOver">&#10003; Everything here is done. Toggle Hide Completed off to review.</div>';
     }
     html += '</div>';
   } else if(card.type === 'fuelplan'){

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v176 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v178 — Flight-Day Checklist</title>
 <link rel="manifest" href="manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
@@ -585,7 +585,7 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 .grBtn.na{ min-width:54px; }
 .grBtn.later{ min-width:60px; }
 .grNowBtn{ min-width:92px; height:40px; }
-.groupRow.nextUp{ background:#e0f2fe; border:2px solid var(--sky); box-shadow:0 0 0 3px rgba(3,105,161,.18); }
+.groupRow.nextUp{ background:#e0f2fe; border:1px solid var(--sky); box-shadow:0 0 0 1px var(--sky), 0 0 0 4px rgba(3,105,161,.18); }
 /* ---- flight summary: bigger, centred, calmer ---- */
 #calcMode .calcCard{ padding:18px; text-align:center; }
 #calcMode .calcCard .ck{ font-size:14px; text-align:center; margin-bottom:14px; }
@@ -737,12 +737,17 @@ body{ font-weight:500; }
 #calcBody.colsOn{ padding-bottom:24px; }
 /* Home link: same look and place (top-left) in every app */
 .cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+
+/* Hidden completed rows keep their space so the list never moves or resizes */
+.groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
+.groupList{ position:relative; }
+.allHiddenNote.allHiddenOver{ position:absolute; top:0; left:0; right:0; z-index:2; }
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v176</div>
+  <div id="versionBadge">v178</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -2177,6 +2182,7 @@ function tickAllSection(sec){
   renderResults(); renderCalculations();
 }
 function showHome(){
+  __visitCard = null;
   homeOpen = true;
   renderHome();
   document.getElementById('homeView').style.display = 'grid';
@@ -2357,7 +2363,12 @@ function buildAnnunFor(sec){
   });
 }
 
+// Rows on screen when a card is opened stay put while you work through it:
+// a ticked row shows as done instead of vanishing, so nothing below it jumps
+// or resizes under your finger. Hide Completed takes effect next time the card opens.
+var __visitCard = null, __visitKeep = {};
 function renderCard(card){
+  if(card && card.id !== __visitCard){ __visitCard = card.id; __visitKeep = {}; }
   var html = '';
   if(card.note) html += '<div class="note">'+escapeHtml(card.note)+'</div>';
   if(card.hasLaw){
@@ -2442,8 +2453,9 @@ function renderCard(card){
         html += '<div class="groupDivider"><span>'+escapeHtml(child.text)+'</span></div>';
         return;
       }
-      if(STATE.hideCompleted && groupChildResolved(card, i)) return;
-      shownCount++;
+      // Hidden completed rows keep their place (invisible), so nothing ever moves.
+      var ghost = STATE.hideCompleted && groupChildResolved(card, i) && !__visitKeep[i];
+      if(!ghost){ __visitKeep[i] = true; shownCount++; }
       var s = STATE.checked[card.id+'.'+i];
       var lawId = 'grLaw'+i;
       var noTick = child.timenow || child.hobbstacho;
@@ -2468,7 +2480,7 @@ function renderCard(card){
       var isNext = !nextMarked && !groupChildResolved(card, i);
       if(isNext) nextMarked = true;
       var expSt = child.expiryKey ? expiryStatus(child.expiryKey) : null;
-      html += '<div class="groupRow'+(child.prompt?' promptRow':'')+(flashNow?' flashRed':'')+(isNext?' nextUp':'')+(expSt && expSt.red ? ' expiryRed' : '')+'">'+
+      html += '<div class="groupRow'+(ghost?' ghostRow':'')+(child.prompt?' promptRow':'')+(flashNow?' flashRed':'')+(isNext && !ghost?' nextUp':'')+(expSt && expSt.red ? ' expiryRed' : '')+'">'+
         '<div class="grTop">'+
           '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
           rightControl+
@@ -2527,10 +2539,10 @@ function renderCard(card){
     if(card.allowAddItems){
       var customList = STATE.customItems[card.id] || [];
       customList.forEach(function(ctext, ci){
-        if(STATE.hideCompleted && customItemResolved(card, ci)) return;
-        shownCount++;
+        var ghostC = STATE.hideCompleted && customItemResolved(card, ci) && !__visitKeep['c'+ci];
+        if(!ghostC){ __visitKeep['c'+ci] = true; shownCount++; }
         var cs = STATE.checked[card.id+'.custom.'+ci];
-        html += '<div class="groupRow">'+
+        html += '<div class="groupRow'+(ghostC?' ghostRow':'')+'">'+
           '<div class="grTop">'+
             '<span class="grLabel">'+escapeHtml(ctext)+'</span>'+
             '<div class="grBtns">'+
@@ -2547,7 +2559,7 @@ function renderCard(card){
       '</div>';
     }
     if(shownCount === 0 && STATE.hideCompleted && totalN > 0){
-      html += '<div class="allHiddenNote">&#10003; Everything here is done. Toggle Hide Completed off to review.</div>';
+      html += '<div class="allHiddenNote allHiddenOver">&#10003; Everything here is done. Toggle Hide Completed off to review.</div>';
     }
     if(card.id === 'airborne.airbornegrp') html += '<button type="button" id="finishFlightBtn" class="finishFlightBtn" style="margin:6px 0 0;break-inside:avoid">\u2713 FLIGHT COMPLETE</button>';
     html += '</div>';
@@ -6748,17 +6760,26 @@ function fitCard(){
     if(L && L.scrollWidth > L.clientWidth + 1) return false;
     return true;
   }
+  // Same card, same screen size: keep the current layout if it still fits,
+  // so ticking never makes the card grow, shrink or reflow.
+  var key = (curCard() ? curCard().id : '') + '|' + w + 'x' + window.innerHeight;
+  if(fitCard._key === key && fitCard._n){
+    layout(fitCard._n, fitCard._z);
+    if(fits()) return;
+  }
+  fitCard._key = key;
+  function done(n, z){ fitCard._n = n; fitCard._z = z; }
   // Prefer: one column at full size; then more columns; only then shrink.
   var z = 1;
   while(true){
     for(var n = 1; n <= maxCols; n++){
       layout(n, z);
-      if(fits()) return;
+      if(fits()){ done(n, z); return; }
     }
     if(z <= min) break;
     z = Math.max(min, Math.round((z - 0.04) * 100) / 100);
   }
-  layout(maxCols, min);
+  layout(maxCols, min); done(maxCols, min);
 }
 // Flight Summary zoom is "sticky": it is worked out when the page is opened
 // and then only ever shrinks while you type, so entering data no longer makes
