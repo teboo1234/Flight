@@ -3,493 +3,221 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<meta name="theme-color" content="#0f172a"/>
+<meta name="theme-color" content="#0369a1"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-<meta name="apple-mobile-web-app-title" content="FlightRef"/>
+<meta name="apple-mobile-web-app-title" content="Syllabus"/>
 <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%231e3a8a%22%20rx%3D%2240%22%2F%3E%3Ctext%20x%3D%2290%22%20y%3D%22118%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-size%3D%2276%22%20font-weight%3D%22800%22%20font-family%3D%22system-ui%2C-apple-system%22%3EFD%3C%2Ftext%3E%3C%2Fsvg%3E"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%231e3a8a%22%20rx%3D%2240%22%2F%3E%3Ctext%20x%3D%2290%22%20y%3D%22118%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-size%3D%2276%22%20font-weight%3D%22800%22%20font-family%3D%22system-ui%22%3EFD%3C%2Ftext%3E%3C%2Fsvg%3E"/>
-<title>FlightRef V3 — PPL Readiness</title>
+<title>Syllabus — PPL(A) Ground &amp; Air</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
-:root{
-  --bg:#f5f7fa;--surface:#ffffff;--card:#eef2f6;--border:#cbd5e1;
-  --text:#0f172a;--muted:#3f4c5e;--sky:#0369a1;--em:#047857;
-  --amber:#b45309;--rose:#be123c;--violet:#6d28d9;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:17px;font-weight:500;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
-::-webkit-scrollbar{width:4px;height:4px}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-button{cursor:pointer;font-family:inherit}
-input,textarea,select{font-family:inherit}
-#app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
-header{flex-shrink:0;background:rgba(245,247,250,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);z-index:50}
-.hdr{max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:8px;min-height:54px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:9px;margin-right:auto}
-.logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--sky),var(--violet));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
-.logo-name{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--text)}
-.logo-sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);border-left:1px solid var(--border);padding-left:10px}
-nav{display:flex;gap:3px}
-.tb{padding:5px 12px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;font-weight:500;transition:all .15s;white-space:nowrap}
-.tb.on{border-color:var(--sky);background:rgba(14,165,233,.12);color:#0284c7}
-.tb:hover:not(.on){background:var(--card);color:var(--text)}
-.pwa-btn{padding:4px 10px;border-radius:7px;border:1px solid var(--em);background:rgba(16,185,129,.12);color:#059669;font-size:13px;display:none;cursor:pointer}
-main{flex:1;overflow:hidden;max-width:1280px;width:100%;margin:0 auto;padding:16px 20px;display:flex;flex-direction:column}
-.panel{display:none;flex:1;overflow:hidden;flex-direction:column}
-.panel.on{display:flex}
-.panes{display:flex;gap:14px;flex:1;overflow:hidden}
-.sidebar{width:232px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
-.slist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
-.detail{flex:1;min-width:0;overflow:hidden}
-.dbox{background:rgba(255,255,255,.6);border:1px solid var(--border);border-radius:14px;padding:18px;height:100%;display:flex;flex-direction:column;overflow-y:auto}
-.empty{height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;flex-direction:column;gap:8px}
-.empty-icon{font-size:36px;opacity:.3}
-.card{background:rgba(255,255,255,.6);border:1px solid var(--border);border-radius:11px;padding:11px;cursor:pointer;transition:all .15s}
-.card:hover{border-color:#475569}
-.card.sel-sky{border-color:var(--sky)!important;background:rgba(14,165,233,.08)!important}
-.card.sel-em{border-color:var(--em)!important;background:rgba(16,185,129,.08)!important}
-.card.sel-am{border-color:var(--amber)!important;background:rgba(245,158,11,.08)!important}
-.ctitle{font-weight:700;font-size:14px;color:var(--text);margin-bottom:5px;line-height:1.3}
-.cmeta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.dh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:10px}
-.dtitle{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;color:var(--text);line-height:1.2}
-.dactions{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap}
-.badge{font-family:'JetBrains Mono',monospace;font-size:12px;padding:2px 6px;border-radius:4px;border:1px solid;white-space:nowrap}
-.b-sky{background:rgba(14,165,233,.12);color:#0369a1;border-color:rgba(14,165,233,.35)}
-.b-em{background:rgba(16,185,129,.12);color:#047857;border-color:rgba(16,185,129,.35)}
-.b-am{background:rgba(245,158,11,.12);color:#b45309;border-color:rgba(245,158,11,.35)}
-.b-vi{background:rgba(139,92,246,.12);color:#6d28d9;border-color:rgba(139,92,246,.35)}
-.b-ro{background:rgba(244,63,94,.12);color:#be123c;border-color:rgba(244,63,94,.35)}
-.b-sl{background:rgba(100,116,139,.12);color:#475569;border-color:rgba(100,116,139,.35)}
-.btn{padding:6px 13px;border-radius:8px;border:none;font-size:12px;font-weight:500;transition:all .15s}
-.btn-p{background:var(--sky);color:#fff}.btn-p:hover{background:#0284c7}
-.btn-g{background:transparent;border:1px solid var(--border);color:#475569}.btn-g:hover{background:var(--card);color:var(--text)}
-.btn-d{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:#be123c}.btn-d:hover{background:rgba(244,63,94,.22)}
-.btn-s{background:var(--em);color:#fff}.btn-s:hover{background:#059669;color:#000}
-.btn-full{width:100%;text-align:center;padding:8px}
-.field{margin-bottom:14px}
-.field label{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.inp{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 11px;color:var(--text);font-size:15px;transition:border-color .15s;outline:none}
-.inp:focus{border-color:var(--sky)}
-textarea.inp{resize:vertical;min-height:65px;line-height:1.5}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
-.stat-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.stat{background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.2);border-radius:9px;padding:9px 14px;text-align:center;min-width:88px}
-.stat-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#0284c7}
-.stat-l{font-size:12px;color:var(--muted);margin-top:1px}
-.sec{margin-bottom:12px}
-.sec-lbl{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
-.sec-box{background:rgba(255,255,255,.7);border:1px solid rgba(203,213,225,.7);border-radius:9px;padding:11px;font-size:13px;color:var(--text);line-height:1.7;white-space:pre-wrap}
-.calc-card{background:rgba(14,165,233,.05);border:1px solid rgba(14,165,233,.2);border-radius:11px;padding:14px;margin-bottom:14px}
-.fuel-card{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-radius:11px;padding:14px;margin-bottom:14px}
-.calc-title{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
-.calc-val{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:#0284c7}
-.calc-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.sdiv{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--sky);text-transform:uppercase;letter-spacing:.1em;padding:8px 0 4px;border-bottom:1px solid rgba(14,165,233,.2);margin-bottom:10px;margin-top:6px}
-
-/* Colour-coded section cards used in the detail view and modal.
-   Each section gets one accent colour applied to its left border,
-   tinted background, and header label. */
-.scard{border-radius:11px;padding:18px;margin-bottom:36px;border-top:1px solid;border-bottom:1px solid;box-shadow:0 2px 6px rgba(15,23,42,.06)}
-.scard:last-child{margin-bottom:0}
-.scard .field{margin-bottom:14px}
-/* sdiv = subsection heading inside a section card (e.g. "Surface Wind",
-   "Runways", "Planning" within the Weather card). Give it real space
-   above so the subsections feel distinct from one another. */
-.scard .sdiv{margin-top:28px;margin-bottom:14px;padding-top:14px;border-top:1px dashed rgba(0,0,0,.1)}
-.scard .sdiv:first-of-type,
-.scard > .sdiv:first-child{margin-top:0;padding-top:0;border-top:none}
-.scard > *:last-child{margin-bottom:0}
-.scard .g2,.scard .g3,.scard .g4{margin-bottom:18px}
-.scard .g2:last-child,.scard .g3:last-child,.scard .g4:last-child{margin-bottom:0}
-.s-info   {background:rgba(30,58,138,.06);border-color:rgba(30,58,138,.18);border-left-color:#1e3a8a}
-.s-times  {background:rgba(14,116,144,.06);border-color:rgba(14,116,144,.18);border-left-color:#0e7490}
-.s-wx     {background:rgba(109,40,217,.06);border-color:rgba(109,40,217,.18);border-left-color:#6d28d9}
-.s-fuel   {background:rgba(180,83,9,.06);border-color:rgba(180,83,9,.18);border-left-color:#b45309;min-width:0;overflow-x:hidden}
-.s-clr    {background:rgba(190,18,60,.05);border-color:rgba(190,18,60,.2);border-left-color:#be123c}
-.s-defects{background:rgba(190,18,60,.07);border-color:rgba(190,18,60,.22);border-left-color:#be123c}
-.s-notes  {background:rgba(71,85,105,.06);border-color:rgba(71,85,105,.18);border-left-color:#475569}
-/* Calculated/derived value styling - mono and slightly larger */
-.calc-num{font-family:'JetBrains Mono',monospace;font-weight:700}
-/* Spectrum strip on flight list cards: small coloured bars showing what's filled in */
-.spec{display:flex;height:4px;border-radius:2px;overflow:hidden;margin-bottom:8px;background:rgba(203,213,225,.4)}
-/* ATIS structured field buttons */
-.atis-fld{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;min-height:46px;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;text-align:left}
-.atis-fld:hover{background:var(--card);border-color:#1e3a8a}
-.atis-fld:active{background:var(--border)}
-.atis-fld .atis-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:'JetBrains Mono',monospace;margin-bottom:2px;line-height:1.2}
-.atis-fld .atis-v{font-size:15px;font-weight:700;color:#1e3a8a;font-family:'JetBrains Mono',monospace;line-height:1.15}
-/* TTCAFE input rows — always two lines: main row (letter | name | duration)
-   plus a body row underneath (amount | unit | converted output). Every row
-   uses the same grid template so columns align across all rows and devices. */
-.ttcafe-row{display:grid;grid-template-columns:30px minmax(0,1fr) 96px;grid-template-areas:"letter name dur" ".      body body";gap:6px 6px;align-items:center;padding:8px 10px;background:rgba(255,255,255,.55);border:1px solid rgba(180,83,9,.22);border-radius:9px;transition:background .15s,border-color .15s;box-sizing:border-box;max-width:100%;overflow:hidden;min-width:0}
-.ttcafe-row:hover{background:rgba(255,255,255,.85);border-color:rgba(180,83,9,.4)}
-.ttcafe-row:focus-within{background:rgba(255,255,255,.9);border-color:#b45309;box-shadow:0 0 0 2px rgba(245,158,11,.15)}
-.ttcafe-letter{grid-area:letter;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:#b45309;color:#fff;border-radius:7px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px}
-.ttcafe-name{grid-area:name;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);text-transform:uppercase;letter-spacing:.05em;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ttcafe-time{grid-area:dur;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#b45309;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:6px;padding:6px 4px;outline:none;justify-self:end;box-sizing:border-box;width:96px;max-width:100%}
-.ttcafe-body{grid-area:body;display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden}
-.ttcafe-body .fuel-inp,.ttcafe-body input[type="number"]{flex:0 0 62px;width:62px;text-align:right;min-width:0;padding:6px 4px;font-size:13px;box-sizing:border-box}
-.ttcafe-body .fuel-unit,.ttcafe-body .ttcafe-unit-static{flex:0 0 50px;width:50px;text-align:center;padding:6px 2px;font-family:'JetBrains Mono',monospace;font-size:12px;box-sizing:border-box;min-width:0}
-.ttcafe-body .ttcafe-unit-static{display:flex;align-items:center;justify-content:center;height:32px;box-sizing:border-box}
-.ttcafe-body .ttcafe-out{flex:1 1 auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:#0369a1;font-weight:600;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-/* Duration spinner inside the dur cell fills the fixed column neatly */
-.ttcafe-row .dur-spin{grid-area:dur;justify-self:end;width:96px;max-width:100%;box-sizing:border-box;overflow:hidden}
-.ttcafe-row .dur-spin .dur-h{flex:0 0 38px !important;width:38px !important;min-width:0 !important;padding:6px 0 !important;font-size:12px !important}
-.ttcafe-row .dur-spin .dur-m{flex:0 0 44px !important;width:44px !important;min-width:0 !important;padding:6px 0 !important;font-size:12px !important}
-/* USG vs Litres colour differentiation */
-.fuel-usg{color:#b45309;font-weight:700}
-.fuel-usg-lbl{color:#b45309;font-size:11px;opacity:.75;font-weight:600}
-.fuel-l{color:#0369a1;font-weight:700}
-.fuel-l-lbl{color:#0369a1;font-size:11px;opacity:.75;font-weight:600}
-.spec span{flex:1}
-.spec .s1.on{background:#1e3a8a}
-.spec .s2.on{background:#0e7490}
-.spec .s3.on{background:#6d28d9}
-.spec .s4.on{background:#b45309}
-.spec .s5.on{background:#be123c}
-.cli{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;border:1px solid;transition:all .15s}
-.cli.done{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.3)}
-.cli.undone{background:rgba(255,255,255,.6);border-color:var(--border)}
-.cli-chk{width:17px;height:17px;border-radius:4px;border:2px solid;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
-.cli-chk.on{background:var(--em);border-color:var(--em)}
-.cli-chk.off{border-color:var(--muted)}.cli-chk.off:hover{border-color:var(--em)}
-.cli-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);min-width:17px}
-.cli-text{flex:1;font-size:13px}.cli-text.done{text-decoration:line-through;color:var(--muted)}
-.cli-del{opacity:0;font-size:13px;color:var(--muted);transition:opacity .15s;padding:2px 5px;border-radius:4px;border:none;background:none;cursor:pointer}
-.cli:hover .cli-del{opacity:1}.cli-del:hover{color:var(--rose)}
-.prog{height:3px;background:var(--border);border-radius:2px;margin-top:7px;overflow:hidden}
-.prog-fill{height:100%;background:var(--em);border-radius:2px;transition:width .3s}
-.fbar{display:flex;gap:4px;flex-wrap:wrap}
-.fchip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:3px 7px;border-radius:4px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:all .15s}
-.fchip.on{background:var(--sky);border-color:var(--sky);color:#fff}
-.fchip:hover:not(.on){color:var(--text)}
-.overlay{position:fixed;inset:0;background:rgba(15,23,42,.4);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
-.mbox{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:600px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.7)}
-.mbox.wide{max-width:760px}
-.mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
-.mtitle{font-family:'Syne',sans-serif;font-weight:700;color:var(--text);font-size:15px}
-.mclose{background:none;border:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}.mclose:hover{color:var(--text)}
-.mbody{padding:18px;overflow-y:auto;overflow-x:hidden;flex:1;min-width:0;box-sizing:border-box}
-.mfoot{padding:10px 18px;border-top:1px solid var(--border);display:flex;gap:7px;flex-shrink:0}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--em);border-radius:9px;padding:9px 14px;font-size:12px;color:#047857;z-index:300;transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none}
-.toast.show{transform:translateY(0);opacity:1}
-@media(max-width:640px){
-  .panes{flex-direction:column}.sidebar{width:100%;max-height:200px}
-  .logo-sub{display:none}.g2,.g3,.g4{grid-template-columns:1fr}
-  .hdr{padding:0 10px}
-  main{padding:12px 10px}
-  .mbody{padding:12px}
-  .scard{padding:12px}
-}
-
-/* Side (left/right) borders throughout the app were purely decorative accent
-   stripes and ate into usable width on narrow phone screens — state is still
-   conveyed via background tint and top/bottom borders, so drop them here.
-   This is intentionally a universal wildcard: any element's left/right
-   border width is forced to zero regardless of whether it came from a CSS
-   class or an inline style (shorthand `border:1px solid ...` included) —
-   narrower selectors kept missing symmetric full-borders on cards, inputs,
-   and buttons. Top/bottom borders are untouched. */
-*{ border-left-width:0 !important; border-right-width:0 !important; }
-
-/* Exception: tick/N-A boxes and checkboxes need a complete outline to read
-   as a discrete, tappable control — especially in their unchecked state,
-   where a background tint alone isn't enough to show there's a button
-   there at all. Restore their full border. */
-.cl-btn-yes, .cl-btn-na, .cli-chk, .dv-yes, .dv-na, .rd-todo-btn{
-  border-left-width:1px !important;
-  border-right-width:1px !important;
-}
-
-/* Pill-shaped badges (border-radius:999px) render the border-left/right-width
-   fix above as a no-op visually — when the radius is large enough to consume
-   the entire left/right edge into corner curvature, the browser still blends
-   the top/bottom border colour around that curve, so a full ring shows up
-   regardless. Drop the border on those entirely; the fill/text colour alone
-   carries the state. */
-[style*="border-radius:999px"]{ border: none !important; }
-
-/* ── Bold, big, readable is now the baseline everywhere — not an opt-in.
-   Bigger tap targets and text throughout, since the app gets used one-handed
-   outdoors regardless of which screen it is. Uses !important throughout
-   since most controls in this app set their own padding/font-size inline. */
-.inp{ padding:13px 14px !important; font-size:16px !important; font-weight:600 !important; min-height:44px; box-sizing:border-box; }
-textarea.inp{ min-height:80px; }
-select.inp{ min-height:44px; }
-.btn{ padding:12px 18px !important; font-size:15px !important; font-weight:700 !important; min-height:44px; }
-.tb{ padding:10px 16px !important; font-size:15px !important; font-weight:700 !important; }
-.m-tab,.m-info-tab{ padding:13px 6px !important; font-size:15px !important; }
-/* Tick / N-A — the single most-tapped control in the whole app */
-.cl-btn-yes,.cl-btn-na,
-.dv-yes,.dv-na{
-  padding:12px 18px !important; font-size:15px !important; font-weight:800 !important; min-width:44px; min-height:44px;
-}
-.cli-chk{ width:28px !important; height:28px !important; }
-.cli-text{ font-size:16px !important; font-weight:600 !important; }
-/* Tank bar + Now buttons — the controls you reach for mid-task */
-#m-tank-bar{ padding:14px !important; }
-#m-tank-L,#m-tank-R{ padding:14px 26px !important; font-size:18px !important; font-weight:800 !important; }
-#m-tank-log-btn{ padding:14px 22px !important; font-size:15px !important; }
-.m-now-btn{ padding:12px 18px !important; font-size:14px !important; font-weight:700 !important; }
-/* Time spinners */
-select[id$="-h"],select[id$="-m"]{ padding:12px 6px !important; font-size:16px !important; font-weight:700 !important; min-height:44px; }
-/* Checklist keypad / unit-toggle buttons */
-.cl-keypad-btn{ padding:10px 16px !important; font-size:14px !important; font-weight:700 !important; min-height:40px; }
-.cl-unit-toggle{ padding:8px 14px !important; font-size:13px !important; }
-/* Item text — the thing you're actually scanning for */
-.cl-item span,[data-item-id] > div > span{ font-weight:600 !important; }
-
-/* ── XL Mode — an extra size step on top of the baseline above, for the
-   very worst conditions (turbulence, gloves, bright glare). Toggled via
-   the header button; persisted in localStorage. */
-body.xl-mode{ font-size:19px; }
-body.xl-mode .inp{ padding:16px 16px !important; font-size:18px !important; min-height:50px; }
-body.xl-mode textarea.inp{ min-height:96px; }
-body.xl-mode .btn{ padding:15px 22px !important; font-size:17px !important; min-height:50px; }
-body.xl-mode .tb{ padding:13px 18px !important; font-size:17px !important; }
-body.xl-mode .m-tab,body.xl-mode .m-info-tab{ padding:16px 6px !important; font-size:17px !important; }
-body.xl-mode label,body.xl-mode .field label{ font-size:14px !important; }
-body.xl-mode .cl-btn-yes,body.xl-mode .cl-btn-na,
-body.xl-mode .dv-yes,body.xl-mode .dv-na{
-  padding:15px 22px !important; font-size:17px !important; min-width:50px; min-height:50px;
-}
-body.xl-mode .cli-chk{ width:32px !important; height:32px !important; }
-body.xl-mode .cli-text{ font-size:18px !important; }
-body.xl-mode #m-tank-bar{ padding:16px !important; }
-body.xl-mode #m-tank-L,body.xl-mode #m-tank-R{ padding:16px 30px !important; font-size:20px !important; }
-body.xl-mode #m-tank-log-btn{ padding:16px 26px !important; font-size:17px !important; }
-body.xl-mode .m-now-btn{ padding:15px 22px !important; font-size:16px !important; }
-body.xl-mode select[id$="-h"],body.xl-mode select[id$="-m"]{ padding:14px 8px !important; font-size:18px !important; min-height:50px; }
-body.xl-mode .cl-keypad-btn{ padding:13px 20px !important; font-size:16px !important; min-height:46px; }
-
-/* ── Readiness Checklist tab ── */
-.rd-tabbar{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px solid var(--border)}
-.rd-tab{flex:1;padding:8px 4px;background:transparent;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:var(--muted);margin-bottom:-1px}
-.rd-tab.on{background:var(--sky);color:#fff;border-color:var(--sky)}
-.rd-section{margin-bottom:12px}
-.rd-section-head{padding:7px 0 5px 0;cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px;list-style:none;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sky);border-bottom:1px solid rgba(3,105,161,.2);-webkit-tap-highlight-color:transparent}
-.rd-section-head .rd-title{flex:1;min-width:0;font-weight:700}
-.rd-section-head .rd-count{font-weight:700;flex:0 0 auto}
-.rd-section-body{padding:8px 2px 4px}
-@media print{
-  body *{visibility:hidden}
-  #tab-readiness, #tab-readiness *{visibility:visible}
-  header, .rd-toolbar, .rd-tabbar{display:none !important}
-  #tab-readiness{position:absolute;left:0;top:0;width:100%}
-  #rd-root{max-width:100%!important}
-  details.rd-section{display:block!important}
-  @page{size:210mm 297mm;margin:12mm}
-  .rd-print-page{page-break-before:always}
-  .rd-print-page:first-child{page-break-before:auto}
-}
-/* Home link: same look and place (top-left) in every app */
-.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+:root{ --bg:#f5f7fa; --border:#cbd5e1; --text:#0f172a; --muted:#475569; --sky:#0369a1; --em:#059669; --amber:#f59e0b; --rose:#dc2626; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; -webkit-text-size-adjust:100%; }
+.topStrip{ position:fixed; top:0; left:0; right:0; z-index:50; background:#0f172a; padding-top:env(safe-area-inset-top); }
+#headingRow{ display:flex; align-items:center; height:46px; gap:0; }
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+.menuBar{ flex:1; align-self:stretch; display:flex; align-items:center; gap:10px; border:none; background:var(--sky); color:#fff; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; cursor:pointer; padding:0 14px; text-align:left; min-width:0; }
+.menuBar .mIcon{ font-size:24px; line-height:1; }
+.menuBar .mTitle{ flex:1; min-width:0; font-weight:800; font-size:16px; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.menuBar .mCnt{ font-weight:800; font-size:14px; white-space:nowrap; }
+.menuBar.open{ background:#0f172a; }
+.resetBtn{ flex:0 0 46px; align-self:stretch; border:none; background:#0f172a; color:#fff; font-size:22px; }
+#homeView, #secView{ position:fixed; left:0; right:0; bottom:0; top:calc(46px + env(safe-area-inset-top)); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:12px 12px calc(30px + env(safe-area-inset-bottom)); }
+#homeView{ display:flex; flex-direction:column; gap:12px; }
+.hidden{ display:none !important; }
+.homeBand{ display:flex; flex-direction:column; gap:6px; }
+.homeBandHead{ font-weight:900; font-size:14px; letter-spacing:.12em; text-transform:uppercase; padding:4px 10px; border-radius:7px; color:#fff; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.homeBandHead small{ font-size:10.5px; font-weight:700; letter-spacing:.02em; text-transform:none; opacity:.85; }
+.homeBandIntro{ font-size:12px; color:var(--muted); padding:0 4px; }
+.homeGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(78px,auto); gap:9px; }
+@media (min-width:700px){ .homeGrid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; } }
+.homeTile{ position:relative; min-width:0; border:3px solid var(--border); border-left-width:9px; border-radius:14px; background:#fff; color:var(--text); padding:6px 10px; cursor:pointer; display:flex; align-items:center; gap:8px; text-align:center; }
+.homeTile .hMain{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; padding:0 4px; }
+.homeTile .hG{ font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#64748b; }
+.homeTile .hT{ font-size:clamp(13px,3.2vw,20px); font-weight:900; line-height:1.12; }
+.homeTile .hN{ font-size:clamp(12px,3.2vw,16px); font-weight:800; color:var(--muted); }
+.homeTile .hBar{ display:block; align-self:stretch; height:7px; border-radius:4px; background:#e2e8f0; overflow:hidden; margin:3px 6px 0; }
+.homeTile .hBar i{ display:block; height:100%; background:var(--amber); border-radius:4px; }
+.homeTile .hAll{ flex:0 0 auto; align-self:stretch; width:clamp(46px,12vw,68px); margin:-2px -4px -2px 0; border:2px solid var(--em); background:#fff; color:var(--em); border-radius:10px; font-family:inherit; font-weight:900; font-size:clamp(11px,2.6vw,15px); line-height:1.15; cursor:pointer; }
+.homeTile .hAll.hReset{ border-color:var(--rose); color:var(--rose); font-size:clamp(9px,1.9vw,12px); }
+.homeTile.part{ border-top-color:var(--amber); border-right-color:var(--amber); border-bottom-color:var(--amber); background:#fffbeb; }
+.homeTile.part .hN{ color:#b45309; }
+.homeTile.done{ border-top-color:var(--em); border-right-color:var(--em); border-bottom-color:var(--em); background:#ecfdf5; }
+.homeTile.done .hN{ color:#047857; }
+.homeTile.done .hBar i{ background:var(--em); }
+.homeTile:active{ filter:brightness(.94); }
+.homeBand.b0 .homeBandHead{ background:#0369a1; } .homeBand.b0 .homeTile{ border-left-color:#0369a1; }
+.homeBand.b1 .homeBandHead{ background:#b45309; } .homeBand.b1 .homeTile{ border-left-color:#b45309; }
+.secHead{ font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:2px 2px 10px; }
+.rows{ display:grid; grid-template-columns:1fr; gap:8px; max-width:1100px; }
+@media (min-width:760px){ .rows{ grid-template-columns:1fr 1fr; } }
+.row{ display:flex; align-items:center; gap:12px; min-height:58px; padding:8px 10px 8px 14px; background:#fff; border:1px solid var(--border); border-radius:12px; cursor:pointer; }
+.row .rT{ flex:1; min-width:0; font-size:15px; font-weight:600; line-height:1.3; }
+.row .rBtn{ flex:0 0 48px; height:42px; border:1.5px solid var(--em); color:var(--em); background:#fff; border-radius:10px; font-size:20px; font-weight:900; }
+.row.on{ background:#ecfdf5; border-color:var(--em); }
+.row.on .rT{ color:#047857; }
+.row.on .rBtn{ background:var(--em); color:#fff; }
+.secNav{ display:flex; gap:10px; margin-top:14px; max-width:1100px; }
+.secNav button{ flex:1; min-height:48px; border-radius:12px; border:2px solid var(--sky); background:#fff; color:var(--sky); font:800 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; }
+.secNav button.primary{ background:var(--sky); color:#fff; }
+.secNav button:disabled{ opacity:.35; }
+.confirm{ position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; padding:20px; }
+.confirm .box{ background:#fff; border-radius:14px; padding:18px; max-width:360px; width:100%; }
+.confirm p{ font-size:16px; font-weight:600; margin-bottom:14px; }
+.confirm .btns{ display:flex; gap:10px; }
+.confirm button{ flex:1; min-height:46px; border-radius:10px; border:2px solid var(--border); background:#fff; font:800 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; }
+.confirm button.ok{ background:var(--sky); border-color:var(--sky); color:#fff; }
+.row .rLO{ display:block; margin-top:3px; font-size:12px; font-weight:700; color:#0369a1; font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+.row .rLO b{ display:inline-block; padding:0 5px; margin-right:3px; border-radius:4px; background:#e0f2fe; color:#075985; font-size:10.5px; }
+.row .rLO.none{ color:#94a3b8; font-style:italic; font-weight:600; }
+.row.on .rLO{ color:#047857; }
+.secHead .loLink, .loLinks a{ color:#0369a1; text-decoration:underline; text-transform:none; letter-spacing:0; font-weight:700; }
+.secHead .loLink{ display:block; margin-top:4px; font-size:13px; }
+.loLinks{ display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; font-size:12px; }
+.loLinks a{ white-space:nowrap; }
 </style>
 </head>
 <body>
-<div id="app">
-<header>
-  <div class="hdr">
-    <a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>
-    <div class="logo">
-      <div class="logo-icon">&#9992;</div>
-      <span class="logo-name">FlightRef</span>
-      <span class="logo-sub">V3 &middot; PPL Readiness</span>
-    </div>
-  </div>
-</header>
-<main>
-  <div class="panel on" id="tab-readiness">
-    <div id="rd-root" style="flex:1;overflow-y:auto;max-width:900px;margin:0 auto;width:100%;padding-bottom:20px"></div>
-  </div>
-</main>
-</div>
-<div id="modal-root"></div>
-<div class="toast" id="toast"></div>
+<div class="topStrip"><div id="headingRow"></div></div>
+<div id="homeView"></div>
+<div id="secView" class="hidden"></div>
 
 <script>
-// FlightRef V3 — PPL(A) readiness tracker (CAP 1298 ground + air syllabus).
-// Flight logging, checklists, ATIS, weather and aircraft reference now live in the
-// Flight, IFR and Briefing apps; skill test items are on the SRG2128 form.
-var uid = function(){ return Math.random().toString(36).slice(2,9); };
-var qs  = function(s,c){ return (c||document).querySelector(s); };
-
-function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-function load(k,d){ try{ var r=localStorage.getItem(k); return r?JSON.parse(r):d; }catch(e){ return d; } }
-
-function toast(msg){
-  var t=qs('#toast');
-  t.textContent=msg;
-  t.classList.add('show');
-  setTimeout(function(){ t.classList.remove('show'); },2500);
-}
-
-// Inline text-input dialog. Replaces window.prompt() which is unreliable in
-// modals / PWAs on iOS Safari (calls silently return null).
-function inlinePrompt(message, defaultValue, onOk){
-  var over = document.createElement('div');
-  over.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
-  var dialog = document.createElement('div');
-  dialog.style.cssText = 'background:var(--surface,#fff);padding:18px;border-radius:12px;width:100%;max-width:360px;box-shadow:0 20px 40px rgba(0,0,0,.35)';
-  dialog.innerHTML =
-    '<div style="font-family:Syne,sans-serif;font-weight:700;font-size:15px;margin-bottom:10px;color:var(--text)">'+message+'</div>'+
-    '<input type="text" class="ip-input" style="width:100%;padding:9px 12px;font-size:16px;border:1px solid var(--border);border-radius:6px;margin-bottom:14px;box-sizing:border-box"/>'+
-    '<div style="display:flex;gap:8px;justify-content:flex-end">'+
-      '<button type="button" class="btn btn-g ip-cancel" style="padding:6px 14px">Cancel</button>'+
-      '<button type="button" class="btn btn-p ip-ok" style="padding:6px 14px">OK</button>'+
-    '</div>';
-  over.appendChild(dialog);
-  document.body.appendChild(over);
-  var inp = dialog.querySelector('.ip-input');
-  inp.value = defaultValue || '';
-  setTimeout(function(){ try{ inp.focus(); inp.select(); }catch(e){} }, 30);
-  function close(){ if(over.parentNode) over.parentNode.removeChild(over); }
-  dialog.querySelector('.ip-cancel').addEventListener('click', close);
-  dialog.querySelector('.ip-ok').addEventListener('click', function(){
-    var v = inp.value;
-    close();
-    onOk(v);
-  });
-  inp.addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){ e.preventDefault(); dialog.querySelector('.ip-ok').click(); }
-    if(e.key === 'Escape'){ e.preventDefault(); close(); }
-  });
-  over.addEventListener('click', function(e){ if(e.target === over) close(); });
-}
-// Inline confirm dialog (safer than window.confirm inside modals/PWAs).
-function inlineConfirm(message, onOk){
-  var over = document.createElement('div');
-  over.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
-  var dialog = document.createElement('div');
-  dialog.style.cssText = 'background:var(--surface,#fff);padding:18px;border-radius:12px;width:100%;max-width:360px;box-shadow:0 20px 40px rgba(0,0,0,.35)';
-  dialog.innerHTML =
-    '<div style="font-family:Syne,sans-serif;font-weight:700;font-size:14px;margin-bottom:14px;color:var(--text);line-height:1.4">'+message+'</div>'+
-    '<div style="display:flex;gap:8px;justify-content:flex-end">'+
-      '<button type="button" class="btn btn-g ic-cancel" style="padding:6px 14px">Cancel</button>'+
-      '<button type="button" class="btn btn-d ic-ok" style="padding:6px 14px">Confirm</button>'+
-    '</div>';
-  over.appendChild(dialog);
-  document.body.appendChild(over);
-  function close(){ if(over.parentNode) over.parentNode.removeChild(over); }
-  dialog.querySelector('.ic-cancel').addEventListener('click', close);
-  dialog.querySelector('.ic-ok').addEventListener('click', function(){ close(); onOk(); });
-  over.addEventListener('click', function(e){ if(e.target === over) close(); });
-}
-
-function dlFile(name,text,mime){
-  var a=document.createElement('a');
-  a.href='data:'+(mime||'text/plain')+';charset=utf-8,'+encodeURIComponent(text);
-  a.download=name;
-  a.click();
-}
-
-function el(tag,cls,html){
-  var e=document.createElement(tag);
-  if(cls) e.className=cls;
-  if(html) e.innerHTML=html;
-  return e;
-}
-
-function escapeHtml(s){
-  if(s===null||s===undefined) return '';
-  return String(s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
-}
-
-// ============================================================
-// READINESS CHECKLIST — pre-test readiness against SRG2128 (Skill Test)
-// and CAP 1298 AltMoC 1 (Ground + Air training syllabus).
-// ============================================================
-var RD_KEY = 'fd_readiness_v1';
-var rdState = load(RD_KEY, { checked:{}, notes:{}, meta:{} });
-function rdSave(){ save(RD_KEY, rdState); }
-
+// Syllabus — PPL(A) air syllabus (CAP 1298 AltMoC 1) and ground syllabus with CAA e-exam Learning Objective references, tiled like the
+// Flight, IFR and Briefing apps. Ticks are kept on this device.
 var RD_DATA = {
   ground: {
     label: 'Ground Syllabus',
-    badge: 'CAP1298 pp.6\u201314',
-    intro: 'CAP 1298 AltMoC 1 FCL.210/FCL.215 \u2014 Theoretical Knowledge Syllabus, grouped as in the CAA document.',
+    badge: 'CAA PPL e-exam Learning Objectives',
+    intro: 'Subjects in CAA exam order. Under each topic is its Learning Objective reference from the CAA document linked in each subject. Topics marked LO are in the CAA Learning Objectives but not in the CAP 1298 list.',
     sections: [
-      { title: '1 \u00b7 Air Law', items: [
-        'International Aviation Law (ICAO, EASA, NAA)',
-        'European Rules of the Air',
-        'Aerodromes (signs, markings, marshalling &amp; light signals)',
-        'VMC minima and Visual Flight Rules (VFR)',
-        'Airspace Classifications (incl. RMZ / TMZ)',
-        'Altimeter Setting Procedures',
-        'Air Traffic Services (ATC / FIS / Alerting)',
-        'Aeronautical Information Service (AIS / AIP / NOTAMs)',
-        'Urgency and Distress Procedures',
-        'Pilot Licensing (medicals, PPL/LAPL privileges, ratings)',
-        'National rules and procedures'
+      { k: 0, title: '010 · Air Law', cap: 'CAP2090J', items: [
+        ['International Aviation Law (ICAO, EASA, NAA)', '010.01 · 010.14'],
+        ['European Rules of the Air', '010.05'],
+        ['Aerodromes (signs, markings, marshalling &amp; light signals)', '010.10'],
+        ['VMC minima and Visual Flight Rules (VFR)', '010.05.01.01'],
+        ['Airspace Classifications (incl. RMZ / TMZ)', '010.08.01.02'],
+        ['Altimeter Setting Procedures', '010.06.01.01'],
+        ['Air Traffic Services (ATC / FIS / Alerting)', '010.08.01.04 – 010.08.01.06'],
+        ['Aeronautical Information Service (AIS / AIP / NOTAMs)', '010.09.01.02'],
+        ['Urgency and Distress Procedures', '010.08.01.08 · 010.11'],
+        ['Pilot Licensing (medicals, PPL/LAPL privileges, ratings)', '010.04'],
+        ['National rules and procedures', '010.14'],
+        ['Airworthiness of aircraft (certificate of airworthiness)', '010.02', 1],
+        ['Aircraft nationality and registration marks', '010.03', 1],
+        ['SSR transponder operating procedures', '010.07', 1],
+        ['Aviation security', '010.12', 1],
+        ['Aircraft accident investigation', '010.13', 1]
       ]},
-      { title: '2 \u00b7 Human Performance', items: [
-        'Basic Aviation Physiology (hypoxia, hyperventilation, vision, disorientation, fatigue)',
-        'Basic Aviation Psychology (perception, memory, stress, hazardous attitudes)',
-        'Principles of Threat and Error Management (TEM)'
+      { k: 7, title: '020 · Aircraft General Knowledge', cap: 'CAP2090A', items: [
+        ['The Airframe', '021.01 · 021.02'],
+        ['Flying Controls', '021.06 · 021.02.03'],
+        ['Undercarriage', '021.04'],
+        ['Piston Engines', '021.09.01'],
+        ['Piston Engine Systems', '021.07.01 · 021.09.02 – 021.09.07'],
+        ['The Propeller', '021.09.08'],
+        ['Engine Handling', '021.09.09'],
+        ['The Electrical System', '021.08'],
+        ['Instruments and Systems', '022.01 – 022.04'],
+        ['Avionics Systems', '022.05 · 022.07'],
+        ['Cockpit Equipment and Systems', '022.06'],
+        ['Emergency Equipment', '021.11'],
+        ['Aircraft Airworthiness', '010.02 (Air Law)'],
+        ['Converting Onto Another Aircraft Type', ''],
+        ['National rules and procedures', ''],
+        ['Hydraulic systems (brakes)', '021.03', 1]
       ]},
-      { title: '3 \u00b7 Meteorology', items: [
-        'The Atmosphere', 'Temperature, Pressure and Density',
-        'The International Standard Atmosphere (ISA)', 'Altimetry', 'Wind',
-        'Clouds and Precipitation', 'Visibility', 'Air Masses',
-        'Low Pressure Systems', 'High Pressure Systems',
-        'Hazardous Weather: Icing', 'Hazardous Weather: Thunderstorms',
-        'Other Hazardous Weather (mountain waves, turbulence, wind shear, strong winds)',
-        'Meteorological Information (charts, satellite, radar, TAFs/METARs)',
-        'National procedures'
+      { k: 6, title: '030 · Flight Performance and Planning', cap: 'CAP2090B', items: [
+        ['Mass and Balance', '031'],
+        ['Performance – Take-Off and Climb', '032.01.03 · 032.01.04'],
+        ['Performance – Cruise', '032.01.04'],
+        ['Performance – Descent and Landing', '032.01.03'],
+        ['VFR Flight Planning', '033.01.01 · 033.02'],
+        ['Fuel Planning', '033.01.02 · 033.01.03'],
+        ['ICAO (ATS) Flight Plan', '033.03'],
+        ['National rules and procedures', ''],
+        ['Flight monitoring and in-flight replanning', '033.04', 1]
       ]},
-      { title: '4 \u00b7 Communications', items: [
-        'VHF Radio Broadcast', 'Transmission Technique',
-        'VFR Communications Procedures', 'Weather Information (ATIS / VOLMET / FIS)',
-        'Communications Failure', 'Distress and Urgency Procedures',
-        'National rules and procedures'
+      { k: 1, title: '040 · Human Performance', cap: 'CAP2090C', items: [
+        ['Basic Aviation Physiology (hypoxia, hyperventilation, vision, disorientation, fatigue)', '040.01.02 · 040.02 · 040.03'],
+        ['Basic Aviation Psychology (perception, memory, stress, hazardous attitudes)', '040.04 · 040.08 · 040.09'],
+        ['Principles of Threat and Error Management (TEM)', '040.05 – 040.07'],
+        ['Human factors in aviation (becoming a competent pilot)', '040.01.01', 1]
       ]},
-      { title: '5 \u00b7 Principles of Flight', items: [
-        'Basic Concepts (static/dynamic pressure, aerofoils)', 'The Four Forces',
-        'The Stall', 'Stability and Control',
-        'Principles of Flight (straight &amp; level, climb, descend, turn)',
-        'Operating Limitations'
+      { k: 2, title: '050 · Meteorology', cap: 'CAP2090D', items: [
+        ['The Atmosphere', '050.01.01'],
+        ['Temperature, Pressure and Density', '050.01.02 – 050.01.04'],
+        ['The International Standard Atmosphere (ISA)', '050.02'],
+        ['Altimetry', '050.02.01'],
+        ['Wind', '050.03'],
+        ['Clouds and Precipitation', '050.04 · 050.05.01 · 050.06'],
+        ['Visibility', '050.05.02 · 050.10.07'],
+        ['Air Masses', '050.07.01'],
+        ['Low Pressure Systems', '050.07.02 · 050.08.02'],
+        ['High Pressure Systems', '050.08.01'],
+        ['Hazardous Weather: Icing', '050.10.01'],
+        ['Hazardous Weather: Thunderstorms', '050.10.04'],
+        ['Other Hazardous Weather (mountain waves, turbulence, wind shear, strong winds)', '050.03.05 · 050.10.02 · 050.10.03 · 050.10.06'],
+        ['Meteorological Information (charts, satellite, radar, TAFs/METARs)', '050.11'],
+        ['National procedures', '050.11.04'],
+        ['Climatology (climatic zones, mid-latitude weather, local winds)', '050.09', 1],
+        ['Inversions', '050.10.05', 1]
       ]},
-      { title: '6 \u00b7 Operational Procedures', items: [
-        'Application of Threat and Error Management',
-        'Operation of Aircraft (PIC responsibility, documents, fuel, equipment)',
-        'Avoidance of Hazards (incl. wake turbulence)',
-        'Search and Rescue Procedures', 'Accidents and Incidents',
-        'Care of Passengers', 'National rules and procedures'
+      { k: 8, title: '060 · Navigation', cap: 'CAP2090E', items: [
+        ['Form of the Earth (latitude / longitude)', '061.01.02'],
+        ['Measurement of Direction', '061.01.04 · 061.02'],
+        ['Measurement of Distance', '061.01.05'],
+        ['Measurement of Airspeed', '061.04.04'],
+        ['Triangle of Velocities', '061.04.03'],
+        ['Dead Reckoning and Map Reading', '061.03.03 · 061.04 · 061.05'],
+        ['Off-track Correction and Diversion', '061.05.01'],
+        ['Vertical Navigation', ''],
+        ['Controlled and Notified Airspace procedures', '010.08 (Air Law)'],
+        ['Time (UTC, time zones, sunrise/sunset)', '061.01.01 · 061.01.03'],
+        ['VFR Radio Navigation (VDF, ATC radar, ADF, VOR, DME, GNSS)', '061.07 – 061.10'],
+        ['Charts and projections', '061.03', 1],
+        ['Use of the navigation computer', '061.04.02', 1],
+        ['Flight log', '061.06', 1]
       ]},
-      { title: '7 \u00b7 Flight Performance and Planning', items: [
-        'Mass and Balance', 'Performance \u2013 Take-Off and Climb',
-        'Performance \u2013 Cruise', 'Performance \u2013 Descent and Landing',
-        'VFR Flight Planning', 'Fuel Planning', 'ICAO (ATS) Flight Plan',
-        'National rules and procedures'
+      { k: 5, title: '070 · Operational Procedures', cap: 'CAP2090F', items: [
+        ['Application of Threat and Error Management', '040.07 (Human Performance)'],
+        ['Operation of Aircraft (PIC responsibility, documents, fuel, equipment)', '070.01.01'],
+        ['Avoidance of Hazards (incl. wake turbulence)', '070.02 · 070.05 · 070.06 · 070.08'],
+        ['Search and Rescue Procedures', '010.11 (Air Law)'],
+        ['Accidents and Incidents', '010.13 (Air Law)'],
+        ['Care of Passengers', '070.07.01.03 · 070.07.01.04'],
+        ['National rules and procedures', ''],
+        ['Noise abatement and runway incursion awareness', '070.03', 1],
+        ['Fire or smoke (carburettor, engine, cabin)', '070.04', 1],
+        ['Emergency and precautionary landings', '070.07', 1]
       ]},
-      { title: '8 \u00b7 Aircraft General Knowledge', items: [
-        'The Airframe', 'Flying Controls', 'Undercarriage', 'Piston Engines',
-        'Piston Engine Systems', 'The Propeller', 'Engine Handling',
-        'The Electrical System', 'Instruments and Systems', 'Avionics Systems',
-        'Cockpit Equipment and Systems', 'Emergency Equipment',
-        'Aircraft Airworthiness', 'Converting Onto Another Aircraft Type',
-        'National rules and procedures'
+      { k: 4, title: '080 · Principles of Flight', cap: 'CAP2090G', items: [
+        ['Basic Concepts (static/dynamic pressure, aerofoils)', '081.01 · 081.02'],
+        ['The Four Forces', '081.03 · 081.05 · 081.27.01'],
+        ['The Stall', '081.07'],
+        ['Stability and Control', '081.11 – 081.20'],
+        ['Principles of Flight (straight &amp; level, climb, descend, turn)', '081.27'],
+        ['Operating Limitations', '081.21 – 081.23'],
+        ['Ground effect', '081.06', 1],
+        ['Lift augmentation (flaps)', '081.08', 1],
+        ['Propellers', '081.24 – 081.26', 1]
       ]},
-      { title: '9 \u00b7 Navigation', items: [
-        'Form of the Earth (latitude / longitude)', 'Measurement of Direction',
-        'Measurement of Distance', 'Measurement of Airspeed', 'Triangle of Velocities',
-        'Dead Reckoning and Map Reading', 'Off-track Correction and Diversion',
-        'Vertical Navigation', 'Controlled and Notified Airspace procedures',
-        'Time (UTC, time zones, sunrise/sunset)',
-        'VFR Radio Navigation (VDF, ATC radar, ADF, VOR, DME, GNSS)'
+      { k: 3, title: '090 · Communications', cap: 'CAP2090I', items: [
+        ['VHF Radio Broadcast', '090.05'],
+        ['Transmission Technique', '090.02.01.04'],
+        ['VFR Communications Procedures', '090.01 · 090.02'],
+        ['Weather Information (ATIS / VOLMET / FIS)', '090.03.01'],
+        ['Communications Failure', '090.04'],
+        ['Distress and Urgency Procedures', '090.04.01'],
+        ['National rules and procedures', '']
       ]}
     ]
   },
   air: {
     label: 'Air Syllabus',
     badge: 'CAP1298 pp.16\u201321',
-    intro: 'CAP 1298 AltMoC 1 \u2014 Flight Training Syllabus, Exercises 1\u201319. One tick per exercise once the student is consistently competent.',
+    intro: 'CAP 1298 AltMoC 1 \u2014 Flight Training Syllabus, Exercises 1\u201319. One tick per exercise once it is consistently flown to standard.',
     sections: [
       { title: 'Ground &amp; Early Handling', items: [
         'Ex 1a \u2013 Aeroplane/TMG Familiarisation',
@@ -529,266 +257,114 @@ var RD_DATA = {
   }
 };
 
-var rdActiveTab = 'ground';
+var KEY = 'fd_readiness_v1';                 // same store as before, so existing ticks carry over
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; }catch(e){ return {}; } }
+var S = load(); S.checked = S.checked || {};
+delete S.meta; delete S.notes;                // old personal details are no longer kept
+function saveS(){ try{ localStorage.setItem(KEY, JSON.stringify({ checked: S.checked })); }catch(e){} }
+saveS();
+function esc(t){ var d = document.createElement('div'); d.innerHTML = t; return d.textContent.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+// Ticks are stored by each section's original position (k), so reordering subjects keeps them.
+function id(tab, s, i){ var sec = RD_DATA[tab].sections[s]; return tab+'.'+(sec.k != null ? sec.k : s)+'.'+i; }
+function itText(it){ return Array.isArray(it) ? it[0] : it; }
+var CAA = 'https://www.caa.co.uk/';
+function secState(tab, s){
+  var items = RD_DATA[tab].sections[s].items, done = 0;
+  items.forEach(function(_, i){ if(S.checked[id(tab,s,i)]) done++; });
+  return { done: done, total: items.length };
+}
+function totals(){
+  var d = 0, t = 0;
+  Object.keys(RD_DATA).forEach(function(tab){ RD_DATA[tab].sections.forEach(function(_, s){ var st = secState(tab, s); d += st.done; t += st.total; }); });
+  return { done: d, total: t };
+}
+function cleanTitle(t){ return esc(t).replace(/^\d+\s*·\s*/, ''); }
+function num(t){ var m = /^(\d+)\s*·/.exec(t); return m ? m[1] : ''; }
+function tag(tab, t){ var n = num(t); return n ? (tab==='ground' ? 'Subject '+n : 'Part '+n) : ''; }
 
-function rdItemId(tab, sIdx, iIdx){ return tab+'.'+sIdx+'.'+iIdx; }
-function rdNotesId(tab, sIdx){ return tab+'.notes.'+sIdx; }
-
-function rdTabProgress(key){
-  var total=0, done=0;
-  RD_DATA[key].sections.forEach(function(sec, sIdx){
-    sec.items.forEach(function(_, iIdx){
-      total++;
-      if(rdState.checked[rdItemId(key,sIdx,iIdx)]) done++;
+var view = { tab: null, s: null };
+function header(){
+  var h = document.getElementById('headingRow');
+  var title = 'Syllabus', cnt = '';
+  if(view.tab){ var st = secState(view.tab, view.s); title = cleanTitle(RD_DATA[view.tab].sections[view.s].title); cnt = st.done+'/'+st.total; }
+  else { var t = totals(); cnt = t.done+'/'+t.total; }
+  h.innerHTML = '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>'+
+    '<button type="button" class="menuBar'+(view.tab?'':' open')+'" id="menuBar"><span class="mIcon">'+(view.tab?'☰':'✓')+'</span><span class="mTitle">'+title+'</span><span class="mCnt">'+cnt+'</span></button>'+
+    '<button type="button" class="resetBtn" id="resetAll" title="Reset everything" aria-label="Reset everything">&#8635;</button>';
+  document.getElementById('menuBar').onclick = function(){ if(view.tab) showHome(); };
+  document.getElementById('resetAll').onclick = function(){ confirmBox('Clear every tick in the Syllabus?', 'Reset', function(){ S.checked = {}; saveS(); view.tab ? showSec(view.tab, view.s) : showHome(); }); };
+}
+function confirmBox(msg, okText, onOk){
+  var c = document.createElement('div'); c.className = 'confirm';
+  c.innerHTML = '<div class="box"><p>'+msg+'</p><div class="btns"><button type="button" class="cancel">Cancel</button><button type="button" class="ok">'+okText+'</button></div></div>';
+  document.body.appendChild(c);
+  c.querySelector('.cancel').onclick = function(){ c.remove(); };
+  c.querySelector('.ok').onclick = function(){ c.remove(); onOk(); };
+  c.onclick = function(e){ if(e.target === c) c.remove(); };
+}
+function showHome(){
+  view = { tab: null, s: null };
+  document.getElementById('secView').classList.add('hidden');
+  var hv = document.getElementById('homeView'); hv.classList.remove('hidden');
+  var html = '';
+  ['air','ground'].forEach(function(tab){ var b = tab==='ground' ? 0 : 1;
+    var D = RD_DATA[tab];
+    html += '<div class="homeBand b'+b+'"><div class="homeBandHead">'+esc(D.label)+'<small>'+esc(D.badge||'')+'</small></div>'+
+      '<div class="homeBandIntro">'+esc(D.intro||'')+(tab==='ground' ? '<div class="loLinks">'+D.sections.map(function(x){ return '<a href="'+CAA+x.cap+'" target="_blank" rel="noopener">'+num(x.title)+' '+cleanTitle(x.title)+' ↗</a>'; }).join('')+'</div>' : '')+'</div><div class="homeGrid">';
+    D.sections.forEach(function(sec, s){
+      var st = secState(tab, s);
+      var cls = st.done >= st.total ? 'done' : (st.done ? 'part' : '');
+      html += '<div class="homeTile '+cls+'" role="button" tabindex="0" data-tab="'+tab+'" data-s="'+s+'"><div class="hMain">'+
+        (num(sec.title) ? '<span class="hG">'+tag(tab, sec.title)+'</span>' : '')+
+        '<span class="hT">'+(cls==='done'?'✓ ':'')+cleanTitle(sec.title)+'</span>'+
+        '<span class="hN">'+st.done+' / '+st.total+'</span><span class="hBar"><i style="width:'+Math.round(st.done/st.total*100)+'%"></i></span></div>'+
+        (cls==='done' ? '<button type="button" class="hAll hReset">↺<br>RESET</button>' : '<button type="button" class="hAll">✓<br>ALL</button>')+'</div>';
     });
+    html += '</div></div>';
   });
-  return { done: done, total: total };
-}
-function rdOverallProgress(){
-  var total=0, done=0;
-  Object.keys(RD_DATA).forEach(function(key){
-    var p = rdTabProgress(key);
-    total += p.total; done += p.done;
-  });
-  return { done: done, total: total };
-}
-
-function rdBuildSummaryText(){
-  var op = rdOverallProgress();
-  var m = rdState.meta;
-  var lines = [];
-  lines.push('PPL(A) SKILL TEST READINESS CHECKLIST');
-  lines.push('Student: '+(m.student||'--')+'   Instructor: '+(m.instructor||'--'));
-  lines.push('Aircraft: '+(m.aircraft||'--')+'   Target test date: '+(m.date||'--'));
-  lines.push('Overall: '+op.done+' / '+op.total+' items complete');
-  lines.push('');
-  Object.keys(RD_DATA).forEach(function(key){
-    var tab = RD_DATA[key];
-    lines.push('== '+tab.label+' ('+tab.badge+') ==');
-    tab.sections.forEach(function(sec, sIdx){
-      lines.push('-- '+sec.title.replace(/&amp;/g,'&').replace(/\u00b7/g,'-'));
-      sec.items.forEach(function(item, iIdx){
-        var done = rdState.checked[rdItemId(key,sIdx,iIdx)];
-        lines.push('  ['+(done?'x':' ')+'] '+item.replace(/&amp;/g,'&'));
-      });
-      var notes = rdState.notes[rdNotesId(key,sIdx)];
-      if(notes) lines.push('  Notes: '+notes);
-      lines.push('');
-    });
-  });
-  lines.push('Cleared for skill test: '+(m.cleared||'--'));
-  lines.push('Signed: '+(m.signed||'--')+'   Date: '+(m.signdate||'--'));
-  if(m.overallnotes) lines.push('Overall notes: '+m.overallnotes);
-  return lines.join('\n');
-}
-function rdExportText(){
-  var text = rdBuildSummaryText();
-  var name = 'readiness_checklist_'+(rdState.meta.student||'student').replace(/[^a-z0-9]+/gi,'_')+'.txt';
-  dlFile(name, text);
-  toast('Readiness checklist exported');
-}
-function rdEmailSummary(){
-  var subj = encodeURIComponent('PPL(A) Readiness Checklist -- '+(rdState.meta.student||''));
-  var body = encodeURIComponent(rdBuildSummaryText());
-  window.location.href = 'mailto:?subject='+subj+'&body='+body;
-}
-function rdResetAll(){
-  inlineConfirm('Reset all ticks and notes on the Readiness checklist? This can\'t be undone.', function(){
-    rdState = { checked:{}, notes:{}, meta: rdState.meta };
-    rdSave();
-    renderReadiness();
-  });
-}
-
-function renderReadiness(){
-  var root = qs('#rd-root');
-  if(!root) return;
-  root.innerHTML = '';
-  var m = rdState.meta;
-
-  // Header
-  var head = document.createElement('div');
-  head.innerHTML =
-    '<div style="font-family:Syne,sans-serif;font-weight:800;font-size:22px;color:var(--sky);margin-bottom:2px">PPL Readiness — Ground &amp; Air Syllabus</div>'+
-    '<div style="font-family:JetBrains Mono,monospace;font-size:11px;color:var(--muted);margin-bottom:14px">Cross-referenced to CAP 1298 AltMoC 1 (Theoretical Knowledge &amp; Flight Training Syllabus). Skill test items (SRG2128) are on the PPL(A) Skill Test Items form.</div>'+
-    '<div class="g4" style="margin-bottom:12px">'+
-      '<div class="field" style="margin-bottom:0"><label>Student</label><input class="inp" id="rd-student" placeholder="Name" value="'+escapeHtml(m.student||'')+'"/></div>'+
-      '<div class="field" style="margin-bottom:0"><label>Instructor</label><input class="inp" id="rd-instructor" placeholder="Name" value="'+escapeHtml(m.instructor||'')+'"/></div>'+
-      '<div class="field" style="margin-bottom:0"><label>Aircraft Type / Reg</label><input class="inp" id="rd-aircraft" placeholder="e.g. PA28 G-XXXX" value="'+escapeHtml(m.aircraft||'')+'"/></div>'+
-      '<div class="field" style="margin-bottom:0"><label>Target Test Date</label><input class="inp" id="rd-date" type="date" value="'+escapeHtml(m.date||'')+'"/></div>'+
-    '</div>'+
-    '<div style="background:rgba(3,105,161,.06);border:1px solid rgba(3,105,161,.2);border-radius:9px;padding:12px 14px;margin-bottom:12px">'+
-      '<div style="display:flex;justify-content:space-between;align-items:baseline">'+
-        '<span style="font-family:JetBrains Mono,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Overall Readiness</span>'+
-        '<span id="rd-overall-count" style="font-family:JetBrains Mono,monospace;font-size:13px;color:#047857;font-weight:700"></span>'+
-      '</div>'+
-      '<div class="prog" style="height:6px"><div class="prog-fill" id="rd-overall-fill" style="width:0%"></div></div>'+
-    '</div>'+
-    '<div class="rd-toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'+
-      '<button class="btn btn-p" id="rd-print">Print / Save PDF</button>'+
-      '<button class="btn btn-g" id="rd-email">Email Summary</button>'+
-      '<button class="btn btn-g" id="rd-exporttxt">Export .txt</button>'+
-      '<button class="btn btn-d" id="rd-reset">Reset All</button>'+
-    '</div>';
-  root.appendChild(head);
-
-  ['student','instructor','aircraft','date'].forEach(function(k){
-    var el2 = qs('#rd-'+k, head);
-    el2.addEventListener('input', function(){ m[k]=el2.value; rdSave(); updateOverall(); });
-  });
-  qs('#rd-print', head).addEventListener('click', function(){ window.print(); });
-  qs('#rd-email', head).addEventListener('click', rdEmailSummary);
-  qs('#rd-exporttxt', head).addEventListener('click', rdExportText);
-  qs('#rd-reset', head).addEventListener('click', rdResetAll);
-
-  // Tab bar
-  var tabbar = document.createElement('div');
-  tabbar.className = 'rd-tabbar';
-  Object.keys(RD_DATA).forEach(function(key){
-    var p = rdTabProgress(key);
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'rd-tab' + (key===rdActiveTab ? ' on' : '');
-    b.innerHTML = RD_DATA[key].label + ' <span style="font-family:JetBrains Mono,monospace;font-weight:600;opacity:.85;font-size:10px">'+p.done+'/'+p.total+'</span>';
-    b.addEventListener('click', function(){ rdActiveTab = key; renderReadiness(); });
-    tabbar.appendChild(b);
-  });
-  root.appendChild(tabbar);
-
-  var tab = RD_DATA[rdActiveTab];
-  var intro = document.createElement('div');
-  intro.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:12px;font-family:JetBrains Mono,monospace';
-  intro.textContent = tab.intro;
-  root.appendChild(intro);
-
-  var pageWrap = document.createElement('div');
-  pageWrap.className = 'rd-print-page';
-  var rdFirstIncompleteIdx = -1;
-  tab.sections.forEach(function(sec, sIdx){
-    if(rdFirstIncompleteIdx !== -1) return;
-    var done = 0;
-    sec.items.forEach(function(_, iIdx){ if(rdState.checked[rdItemId(rdActiveTab,sIdx,iIdx)]) done++; });
-    if(done < sec.items.length) rdFirstIncompleteIdx = sIdx;
-  });
-  tab.sections.forEach(function(sec, sIdx){
-    pageWrap.appendChild(rdRenderSection(rdActiveTab, sec, sIdx, sIdx === rdFirstIncompleteIdx));
-  });
-  root.appendChild(pageWrap);
-
-  // Sign-off
-  var signoff = document.createElement('div');
-  signoff.style.cssText = 'background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:11px;padding:16px;margin-top:16px';
-  signoff.innerHTML =
-    '<div style="font-family:Syne,sans-serif;font-weight:700;font-size:14px;margin-bottom:10px">Instructor Sign-off</div>'+
-    '<div class="g3" style="margin-bottom:10px">'+
-      '<div class="field" style="margin-bottom:0"><label>Cleared for Skill Test</label>'+
-        '<select class="inp" id="rd-cleared"><option value="">\u2014 Select \u2014</option>'+
-          '<option'+(m.cleared==='Yes'?' selected':'')+'>Yes</option>'+
-          '<option'+(m.cleared==='Not yet \u2014 see notes'?' selected':'')+'>Not yet \u2014 see notes</option>'+
-        '</select></div>'+
-      '<div class="field" style="margin-bottom:0"><label>Signed</label><input class="inp" id="rd-signed" placeholder="Instructor initials" value="'+escapeHtml(m.signed||'')+'"/></div>'+
-      '<div class="field" style="margin-bottom:0"><label>Date</label><input class="inp" id="rd-signdate" type="date" value="'+escapeHtml(m.signdate||'')+'"/></div>'+
-    '</div>'+
-    '<div class="field" style="margin-bottom:0"><label>Overall Notes</label><textarea class="inp" id="rd-overallnotes" rows="3" placeholder="General comments before recommending the student for test...">'+escapeHtml(m.overallnotes||'')+'</textarea></div>';
-  root.appendChild(signoff);
-  ['cleared','signed','signdate','overallnotes'].forEach(function(k){
-    var el2 = qs('#rd-'+k, signoff);
-    el2.addEventListener(k==='cleared' ? 'change' : 'input', function(){ m[k]=el2.value; rdSave(); });
-  });
-
-  function updateOverall(){
-    var op = rdOverallProgress();
-    var countEl = qs('#rd-overall-count', head);
-    var fillEl = qs('#rd-overall-fill', head);
-    if(countEl) countEl.textContent = op.done+' / '+op.total;
-    if(fillEl) fillEl.style.width = (op.total ? op.done/op.total*100 : 0) + '%';
-  }
-  updateOverall();
-  root._rdUpdateOverall = updateOverall;
-}
-
-function rdRenderSection(tabKey, sec, sIdx, defaultOpen){
-  var wrapper = document.createElement('details');
-  wrapper.className = 'rd-section';
-  wrapper.open = !!defaultOpen;
-  var secTotal = sec.items.length;
-  var secDone = 0;
-  sec.items.forEach(function(_, iIdx){ if(rdState.checked[rdItemId(tabKey,sIdx,iIdx)]) secDone++; });
-
-  var summary = document.createElement('summary');
-  summary.className = 'rd-section-head';
-  summary.innerHTML =
-    '<span class="rd-title">'+sec.title+'</span>'+
-    '<span class="rd-count">'+secDone+' / '+secTotal+'</span>';
-  wrapper.appendChild(summary);
-
-  var body = document.createElement('div');
-  body.className = 'rd-section-body';
-  wrapper.appendChild(body);
-
-  function updateHead(){
-    var done=0;
-    sec.items.forEach(function(_, iIdx){ if(rdState.checked[rdItemId(tabKey,sIdx,iIdx)]) done++; });
-    var complete = done===secTotal;
-    summary.style.color = complete ? '#047857' : 'var(--sky)';
-    summary.style.borderBottomColor = complete ? 'rgba(4,120,87,.3)' : 'rgba(3,105,161,.2)';
-    summary.querySelector('.rd-count').textContent = done+' / '+secTotal;
-    summary.querySelector('.rd-count').style.color = complete ? '#047857' : 'var(--sky)';
-  }
-  updateHead();
-
-  sec.items.forEach(function(item, iIdx){
-    var id = rdItemId(tabKey,sIdx,iIdx);
-    var isDone = !!rdState.checked[id];
-    var row = el('div','cli '+(isDone?'done':'undone'));
-    row.style.marginBottom = '4px';
-    row.innerHTML =
-      '<div class="cli-chk '+(isDone?'on':'off')+'">'+
-        (isDone?'<svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>':'')+
-      '</div>'+
-      '<span class="cli-num">'+String.fromCharCode(97+iIdx)+')</span>'+
-      '<span class="cli-text '+(isDone?'done':'')+'">'+item+'</span>';
-    var toggle = function(){
-      rdState.checked[id] = !rdState.checked[id];
-      rdSave();
-      var nowDone = rdState.checked[id];
-      row.className = 'cli '+(nowDone?'done':'undone');
-      var chk = row.querySelector('.cli-chk');
-      chk.className = 'cli-chk '+(nowDone?'on':'off');
-      chk.innerHTML = nowDone ? '<svg width="10" height="8" viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>' : '';
-      var txt = row.querySelector('.cli-text');
-      txt.className = 'cli-text '+(nowDone?'done':'');
-      updateHead();
-      var root = qs('#rd-root');
-      if(root && root._rdUpdateOverall) root._rdUpdateOverall();
-      var tabbar = document.querySelector('.rd-tabbar');
-      if(tabbar) tabbar.querySelectorAll('.rd-tab').forEach(function(b,i){
-        var key = Object.keys(RD_DATA)[i];
-        var p = rdTabProgress(key);
-        b.innerHTML = RD_DATA[key].label + ' <span style="font-family:JetBrains Mono,monospace;font-weight:600;opacity:.85;font-size:10px">'+p.done+'/'+p.total+'</span>';
-      });
+  hv.innerHTML = html;
+  Array.prototype.forEach.call(hv.querySelectorAll('.homeTile'), function(t){
+    var tab = t.getAttribute('data-tab'), s = +t.getAttribute('data-s');
+    t.querySelector('.hAll').onclick = function(e){
+      e.stopPropagation();
+      var st = secState(tab, s), title = cleanTitle(RD_DATA[tab].sections[s].title);
+      if(st.done >= st.total) confirmBox('Clear the ticks in “'+title+'”?', 'Reset', function(){ RD_DATA[tab].sections[s].items.forEach(function(_, i){ delete S.checked[id(tab,s,i)]; }); saveS(); showHome(); });
+      else confirmBox('Tick everything in “'+title+'”?', 'Tick all', function(){ RD_DATA[tab].sections[s].items.forEach(function(_, i){ S.checked[id(tab,s,i)] = true; }); saveS(); showHome(); });
     };
-    row.querySelector('.cli-chk').addEventListener('click', toggle);
-    row.querySelector('.cli-text').addEventListener('click', toggle);
-    body.appendChild(row);
+    t.onclick = function(){ showSec(tab, s); };
   });
-
-  var notesId = rdNotesId(tabKey, sIdx);
-  var notesWrap = document.createElement('div');
-  notesWrap.style.marginTop = '6px';
-  notesWrap.innerHTML =
-    '<div style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Notes</div>'+
-    '<textarea class="inp" rows="2" placeholder="Weak areas, re-training needed, dates covered..." style="font-size:12px">'+escapeHtml(rdState.notes[notesId]||'')+'</textarea>';
-  var ta = notesWrap.querySelector('textarea');
-  ta.addEventListener('input', function(){ rdState.notes[notesId] = ta.value; rdSave(); });
-  body.appendChild(notesWrap);
-
-  return wrapper;
+  header();
 }
-
-
-
-renderReadiness();
+function showSec(tab, s){
+  view = { tab: tab, s: s };
+  document.getElementById('homeView').classList.add('hidden');
+  var sv = document.getElementById('secView'); sv.classList.remove('hidden');
+  var D = RD_DATA[tab], sec = D.sections[s];
+  var html = '<div class="secHead">'+esc(D.label)+(num(sec.title)?' · '+tag(tab, sec.title):'')+
+    (sec.cap ? '<a class="loLink" href="'+CAA+sec.cap+'" target="_blank" rel="noopener">CAA Learning Objectives · '+sec.cap+' ↗</a>' : '')+'</div><div class="rows">';
+  sec.items.forEach(function(it, i){
+    var on = !!S.checked[id(tab,s,i)];
+    var lo = Array.isArray(it) ? (it[1] ? '<span class="rLO">'+(it[2] ? '<b>LO</b> ' : '')+esc(it[1])+'</span>' : '<span class="rLO none">No matching LO reference</span>') : '';
+    html += '<div class="row'+(on?' on':'')+'" data-i="'+i+'"><span class="rT">'+esc(itText(it))+lo+'</span><button type="button" class="rBtn" aria-label="Done">✓</button></div>';
+  });
+  var prev = s > 0, next = s < D.sections.length - 1;
+  html += '</div><div class="secNav"><button type="button" id="prevSec"'+(prev?'':' disabled')+'>‹ Previous</button><button type="button" class="primary" id="homeBtn">All sections</button><button type="button" id="nextSec"'+(next?'':' disabled')+'>Next ›</button></div>';
+  sv.innerHTML = html;
+  sv.scrollTop = 0;
+  // Tick in place: only the row's own colours change, nothing moves.
+  Array.prototype.forEach.call(sv.querySelectorAll('.row'), function(r){
+    r.onclick = function(){
+      var k = id(tab, s, +r.getAttribute('data-i'));
+      if(S.checked[k]) delete S.checked[k]; else S.checked[k] = true;
+      saveS(); r.classList.toggle('on', !!S.checked[k]); header();
+    };
+  });
+  document.getElementById('prevSec').onclick = function(){ if(prev) showSec(tab, s-1); };
+  document.getElementById('nextSec').onclick = function(){ if(next) showSec(tab, s+1); };
+  document.getElementById('homeBtn').onclick = showHome;
+  header();
+}
+showHome();
 </script>
 <script>
 // Offline: one shared service worker caches every CheckDeck page.
