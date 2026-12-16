@@ -374,5 +374,46 @@ button:active, [role="button"]:active, .homeTile:active{ filter:brightness(.93);
   }, true);
 })();
 </script>
+<style id="cdSrcStyle">
+/* Source / validity tab: tiny and faded at the bottom of the page; tap to show the reference. */
+.cdSrc{ position:relative; display:flex; justify-content:flex-end; padding:2px 8px 2px; font:600 9.5px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; color:#94a3b8; flex:0 0 auto; grid-column:1/-1; width:100%; box-sizing:border-box; }
+.cdSrc.fixed{ position:fixed; left:max(6px, env(safe-area-inset-left)); bottom:calc(10px + env(safe-area-inset-bottom)); width:auto; padding:0; z-index:49; justify-content:flex-start; }
+.cdSrc .t{ padding:1px 7px; border:1px solid rgba(148,163,184,.35); border-radius:6px; background:transparent; color:#a3afbf; font:inherit; letter-spacing:.05em; opacity:.7; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.cdSrc .p{ display:none; position:absolute; right:6px; bottom:calc(100% + 2px); width:min(340px, calc(100vw - 16px)); padding:7px 10px; border:1px solid #cbd5e1; border-radius:9px; background:#f8fafc;
+  box-shadow:0 4px 16px rgba(15,23,42,.15); font-weight:400; font-size:10.5px; line-height:1.4; color:#475569; overflow-wrap:anywhere; text-align:left; z-index:70; }
+.cdSrc.inDock{ padding:0 8px 1px; margin-top:-3px; line-height:1.1; }
+.cdSrc.inDock .t{ border:none; padding:0 4px; font-size:9px; }
+.cdSrc.fixed .p{ left:0; right:auto; }
+.cdSrc .p b{ display:block; font-weight:800; color:#0f172a; margin-bottom:2px; }
+.cdSrc .p a{ color:#0369a1; }
+.cdSrc.open .p{ display:block; }
+.cdSrc.fixed.open{ z-index:80; }
+.toolbar .cdSrc{ position:static; width:auto; padding:0; align-self:flex-end; }
+.toolbar .cdSrc .t{ background:rgba(255,255,255,.75); }
+.toolbar .cdSrc .p{ right:0; }
+.cdSrc.open .t{ opacity:1; color:#475569; }
+@media print{ .cdSrc{ display:none !important; } }
+</style>
+<div id="cdSrc" class="cdSrc"><div class="p"><b>Valid: December 2026</b>Own list of common GA emergencies (2026). Always follow the aircraft POH / AFM.</div><button type="button" class="t" aria-label="Source and validity">Source</button></div>
+<script id="cdSrcScript">
+(function(){
+  var el = document.getElementById('cdSrc'); if(!el) return;
+  var HOST = '.toolbar';
+  el.querySelector('.t').onclick = function(e){ e.stopPropagation(); el.classList.toggle('open'); };
+  document.addEventListener('click', function(e){ if(!el.contains(e.target)) el.classList.remove('open'); }, true);
+  if (HOST === 'FIXED'){ el.classList.add('fixed'); document.documentElement.appendChild(el); return; }
+  var host = document.querySelector(HOST); if(!host){ el.classList.add('fixed'); return; }
+  // Keep the tab as the last thing in the page's own content, even when that content is redrawn.
+  if (HOST === '.toolbar'){ host.insertBefore(el, host.firstChild); return; }
+  function keep(){ if (el.parentNode !== host || host.lastElementChild !== el) host.appendChild(el); }
+  keep();
+  if (host.id === 'bottomDock'){
+    el.classList.add('inDock');
+    // The views above the dock are sized from its height: re-measure now the tab is in it.
+    if (typeof syncHeaderOffset === 'function'){ syncHeaderOffset(); window.addEventListener('load', function(){ syncHeaderOffset(); }); }
+  }
+  if (window.MutationObserver) new MutationObserver(function(){ if (host.lastElementChild !== el) keep(); }).observe(host, { childList:true });
+})();
+</script>
 </body>
 </html>
