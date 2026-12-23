@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<!-- One shared app: every page belongs to the CheckDeck home-screen app, so iOS
+     opens them full screen instead of in its browser bar. -->
+<link rel="manifest" href="app.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CheckDeck"/>
 <title>CheckDeck IFR v12 — IFR Flight Planning</title>
-<link rel="manifest" href="ifr-manifest.json"/>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
      web manifest above has historically been incomplete, so this is the
      reliable way to get a full-screen (no Safari chrome), correctly
      icon'd, offline-capable "app" when added to the Home Screen. -->
-<meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="CheckDeck IFR"/>
 <link rel="apple-touch-icon" href="ifr-icon-180.png"/>
 <style>
 
@@ -638,7 +641,9 @@ body{ font-weight:500; }
 #calcBody.colsOn > .calcCol{ flex:1 1 0; min-width:0; }
 #calcBody.colsOn .calcCard{ break-inside:auto; }
 /* Home link: same look and place (top-left) in every app */
-.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;height:40px;min-width:44px;margin:4px 8px 4px 4px;padding:0 13px 0 10px !important;border-radius:20px;background:#0369a1 !important;color:#fff !important;font:800 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;letter-spacing:.01em;text-decoration:none !important;border:none !important;box-sizing:border-box;box-shadow:0 2px 6px rgba(3,105,161,.35),inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;align-self:center;white-space:nowrap;touch-action:manipulation}
+.cdHome .cdHomeI{font-size:21px;line-height:1;margin-top:-2px}
+.cdHome:active{background:#075985 !important}
 
 /* Hidden completed rows keep their space so the list never moves or resizes */
 .groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
@@ -2971,7 +2976,7 @@ var elPhaseRow = document.getElementById('phaseRow');
 function renderHeadingRow(){
   var elHeadingRow = document.getElementById('headingRow');
   elHeadingRow.innerHTML = '';
-  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
+  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="Home — all apps" aria-label="Home"><span class="cdHomeI">&#8962;</span><span class="cdHomeT">Home</span></a>');
   // One large bar instead of tabs: it shows where you are and opens the
   // all-sections menu (the home screen of big tiles).
   var title = 'Menu', cnt = '';

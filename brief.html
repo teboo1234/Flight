@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Briefing v27 — Pre-Flight Planning</title>
-<link rel="manifest" href="briefing-manifest.json"/>
+<!-- One shared app: every page belongs to the CheckDeck home-screen app, so iOS
+     opens them full screen instead of in its browser bar. -->
+<link rel="manifest" href="app.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CheckDeck"/>
+<title>CheckDeck Briefing v29 — Pre-Flight Planning</title>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
      web manifest above has historically been incomplete, so this is the
      reliable way to get a full-screen (no Safari chrome), correctly
      icon'd, offline-capable "app" when added to the Home Screen. -->
-<meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="CheckDeck Briefing"/>
 <link rel="apple-touch-icon" href="briefing-icon-180.png"/>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
@@ -457,7 +460,9 @@ input,select{ font-family:'JetBrains Mono',monospace; }
   body{ overflow:visible; }
 }
 /* Home link: same look and place (top-left) in every app */
-.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;height:40px;min-width:44px;margin:4px 8px 4px 4px;padding:0 13px 0 10px !important;border-radius:20px;background:#0369a1 !important;color:#fff !important;font:800 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;letter-spacing:.01em;text-decoration:none !important;border:none !important;box-sizing:border-box;box-shadow:0 2px 6px rgba(3,105,161,.35),inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;align-self:center;white-space:nowrap;touch-action:manipulation}
+.cdHome .cdHomeI{font-size:21px;line-height:1;margin-top:-2px}
+.cdHome:active{background:#075985 !important}
 
 
 /* Card rows: same type and button sizes as the Flight and IFR apps */
@@ -521,7 +526,7 @@ input,select{ font-family:'JetBrains Mono',monospace; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v27</div>
+  <div id="versionBadge">v29</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="headingRow" id="headingRow2"></div>
@@ -805,24 +810,6 @@ var CHECKLIST_DATA = [
       'Time management: Not hanging around',
       'Time management: Time limitations assessed — fuel, taxi, holding, diversions, daylight, booking, admin'
     ] }
-  ]},
-  { phase:'Planning', id:'administration', title:'Administration', items: [
-    { id:'1td', text:'Travel Documents', shortTitle:'Pilot', type:'group', children:['Photo ID carried'] },
-    { id:'1k', text:'Documents to be carried (NCO.GEN.135)', shortTitle:'Documents', type:'group', hasLaw:true, children:['MEL or CDL (if applicable)','Any other documentation pertinent / required by States'], note:'The rest of the NCO.GEN.135 list is in the Flight app (Pre-Flight › Documents Required).' },
-    { id:'1n2', text:'Destination', type:'group', children:['Phone/Email details',
-      'Sun position check — low sun/glare on approach, runway direction at ETA'
-    ] },
-  ]},
-  { phase:'Planning', id:'flight', title:'Flight', items: [
-    { id:'flightgrp3', text:'Flight', type:'group', children:[
-      {text:'Underload', type:'weight', hasLaw:true, lawKey:'2t'}
-    ] }
-  ]},
-  { phase:'Weather', id:'sources', title:'Sources', items: [
-    { id:'srcgrp', text:'Sources', type:'group', children:['Airmass Type','Radar','Temperature'] }
-  ]},
-  { phase:'Weather', id:'wxcalc', title:'Weather Calculations', items: [
-    { id:'wxcalcgrp', text:'Weather Calculations', type:'wxcalc' }
   ]},
   { phase:'PA28', id:'pa28norm', title:'Start to Hold', items: [
     { id:'befstart', text:'Before Starting Engine', groupTitle:'Before Starting Engine', type:'group', children:[
@@ -1436,7 +1423,7 @@ var CHECKLIST_DATA = [
 /* ============================================================
    FLATTEN into one card per checkable thing
    ============================================================ */
-var PHASES = ['Planning','Weather','Navigation','AircraftRef','PA28','RefGround','RefDeparture','RefEnroute','RefCircuit','RefDebrief','EmOverview','EmEngine','EmControl','EmSystems','EmOther','EmPOH','Night'];
+var PHASES = ['Navigation','AircraftRef','PA28','RefGround','RefDeparture','RefEnroute','RefCircuit','RefDebrief','EmOverview','EmEngine','EmControl','EmSystems','EmOther','EmPOH','Night'];
 // Four headings — everything here is pre-flight planning, so there's no
 // Airbourne/Post Flight distinction the way the Flight app needs.
 // Order follows an actual prep flow: are you legal and current (Planning)
@@ -1445,24 +1432,23 @@ var PHASES = ['Planning','Weather','Navigation','AircraftRef','PA28','RefGround'
 // material (aircraft data, training progress) sits after, since neither
 // is something you work through per-flight the way Briefing/Fuel are.
 var HEADINGS = [
+  { key:'NavigationH', label:'NAVIGATION', phases:['Navigation'] },
   // Row 1 (top strip, first line): the two headings used every flight.
-  { key:'Briefing', label:'BRIEFING', phases:['Planning','Weather'] },
   { key:'ReferenceH', label:'REFERENCE', phases:['AircraftRef','PA28'] },
   // Row 2 (second line): the less-frequent headings, plus Navigation
   // (moved out of Briefing into its own tab).
   { key:'RefresherH', label:'REFRESHER', sub:'GM2 FCL.740.A Revalidation of class and type ratings \u2013 aeroplanes', phases:['RefGround','RefDeparture','RefEnroute','RefCircuit','RefDebrief'] },
   { key:'EmergH', label:'EMERGENCIES', sub:'Common GA emergencies \u2014 UK \u00b7 AAIB reports & CAA Safety Sense', phases:['EmOverview','EmEngine','EmControl','EmSystems','EmOther','EmPOH'] },
-  { key:'NavigationH', label:'NAVIGATION', phases:['Navigation'] },
   { key:'NightH', label:'NIGHT', sub:'UK CAA night qualification, syllabus & pre-flight checklist', phases:['Night'] }
 ];
 // First HEADINGS_ROW1_COUNT entries render on the header's first line,
 // the rest on the second  see renderHeadingRow().
 var HEADINGS_ROW1_COUNT = 2;
-var curHeading = 'Briefing';
+var curHeading = 'NavigationH';
 var curMode = 'card';
 function headingFor(phase){
   var h = HEADINGS.find(function(h){ return h.phases.indexOf(phase) !== -1; });
-  return h ? h.key : 'Briefing';
+  return h ? h.key : 'NavigationH';
 }
 var SECTIONS = {}; // phase -> [ {id,title, cards:[...]} ]
 var ALLCARDS = {}; // cardId -> card spec (for lookups)
@@ -1863,7 +1849,7 @@ function renderHeadingRow(){
   elHeadingRow.innerHTML = '';
   if(elHeadingRow2) elHeadingRow2.innerHTML = '';
   // Home link far left (same place in every app).
-  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
+  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="Home — all apps" aria-label="Home"><span class="cdHomeI">&#8962;</span><span class="cdHomeT">Home</span></a>');
   // One large bar (same as the Flight and IFR apps): shows where you are and
   // opens the home screen of tiles.
   var title = 'Menu', cnt = '';
@@ -1899,12 +1885,12 @@ function renderHeadingRow(){
 // ----- Home screen: one tile per section, grouped in bands (one band per heading) -----
 var homeOpen = false;
 var HOME_BANDS = HEADINGS.map(function(h, i){
-  var labels = { Briefing:'Briefing', ReferenceH:'Reference', RefresherH:'Refresher', EmergH:'Emergencies', NavigationH:'Navigation', NightH:'Night' };
+  var labels = { ReferenceH:'Reference', RefresherH:'Refresher', EmergH:'Emergencies', NavigationH:'Navigation', NightH:'Night' };
   return { key:h.key, label: labels[h.key] || h.label, sub: h.sub || '', phases: h.phases, cls: 'b'+i };
 });
-// Show bands in prep order: Briefing, Navigation, Reference, Refresher, Emergencies, Night
+// Show bands in prep order: Navigation, Reference, Refresher, Emergencies, Night
 HOME_BANDS.sort(function(a, b){
-  var order = ['Briefing','NavigationH','ReferenceH','RefresherH','EmergH','NightH'];
+  var order = ['NavigationH','ReferenceH','RefresherH','EmergH','NightH'];
   return order.indexOf(a.key) - order.indexOf(b.key);
 });
 function tickableIdx(card){

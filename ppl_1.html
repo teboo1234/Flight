@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<!-- One shared app: every page belongs to the CheckDeck home-screen app, so iOS
+     opens them full screen instead of in its browser bar. -->
+<link rel="manifest" href="app.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CheckDeck"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<link rel="apple-touch-icon" href="icon-180.png"/>
+<title>PPL(A) Exercises</title>
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html { background: #e6e6e6; }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden; padding: 6mm;
+    margin: 0 auto; background: #fff; color: #000;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    display: flex; flex-direction: column; position: relative;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  header { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 1.5mm; margin-bottom: 2mm; }
+  h1 { margin: 0; font-size: 15pt; }
+  .meta { font-size: 8pt; text-align: right; }
+  .meta .field { display: flex; gap: 2mm; align-items: flex-end; margin-top: 1mm; }
+  .meta input { width: 55mm; border: 0; border-bottom: 1px solid #000; font: inherit; font-size: 9pt; height: 5mm; background: transparent; }
+
+  .reg { font-size: 6.8pt; line-height: 1.3; margin: 0 0 1.5mm; }
+  .reg b { font-size: 7.2pt; }
+  .general { font-size: 7.8pt; font-style: italic; border: 1px solid #000; padding: 1mm 1.5mm; margin-bottom: 2.5mm; }
+
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 3mm; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 2.5mm; }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1.6px solid #000; }
+  th { background: #e8e8e8; text-align: left; font-size: 8.6pt; padding: 1.2mm 1.5mm; border-bottom: 1.2px solid #000; line-height: 1.2; }
+  th small { display: block; font-weight: 400; font-style: italic; font-size: 7.2pt; margin-top: .5mm; }
+  td { border-top: 1px solid #999; font-size: 7.9pt; line-height: 1.22; padding: 1mm 1.2mm; vertical-align: middle; }
+  td.l { font-weight: 700; text-align: center; }
+  td.b { text-align: center; padding: 0.6mm 0; }
+  tr.sub td { border-top: 1px dotted #bbb; padding-top: .6mm; padding-bottom: .6mm; }
+  tr.sub td.t { padding-left: 4mm; }
+  tr.parent td { padding-bottom: .4mm; }
+
+  input.tick {
+    appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer;
+    width: 4.6mm; height: 4.6mm; border: 1.3px solid #000; border-radius: 1px;
+    background: #fff; position: relative; vertical-align: middle;
+  }
+  input.tick:checked::after {
+    content: ""; position: absolute; left: 1.3mm; top: 0.2mm;
+    width: 1.3mm; height: 2.7mm; border: solid #000; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  input.tick.mixed { background: repeating-linear-gradient(45deg, #fff 0 1px, #ddd 1px 2.5px); }
+  input.tick:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+  .star { font-weight: 700; }
+  tr.hl td { background: #fff3a8; }
+  .key { display:inline-block; width:3.5mm; height:3mm; background:#fff3a8; border:1px solid #999; vertical-align:middle; margin-right:1mm; }
+
+  /* Screen: scale the A4 page to fit the window (e.g. iPad in a flying app) */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  @media screen {
+    html:not(.phoneList) { height: 100%; overflow: hidden; }
+    html:not(.phoneList) body { margin: 0; }
+    tr { cursor: pointer; }
+  }
+  @media print { body { zoom: 1 !important; margin: 0 auto !important; } }
+  /* Phone: a plain scrolling list with finger-sized tick boxes (the A4 layout is kept for printing) */
+  @media screen {
+    html.phoneList { background: #fff; overflow: auto; height: auto; }
+    html.phoneList body { width: auto; height: auto; overflow: visible; padding: 58px 12px 90px; display: block; zoom: 1; margin: 0; }
+    html.phoneList header { flex-direction: column; align-items: stretch; gap: 6px; }
+    html.phoneList h1 { font-size: 20px; }
+    html.phoneList .meta { text-align: left; font-size: 13px; }
+    html.phoneList .meta input { width: 100%; font-size: 16px; height: 30px; }
+    html.phoneList .reg, html.phoneList .general, html.phoneList .foot { font-size: 13px; }
+    html.phoneList .grid { display: block; }
+    html.phoneList .col { gap: 12px; margin-bottom: 12px; }
+    html.phoneList th { font-size: 14px; padding: 8px; }
+    html.phoneList th small { font-size: 12px; }
+    html.phoneList td { font-size: 15px; padding: 9px 6px; line-height: 1.3; }
+    html.phoneList colgroup col:first-child { width: 46px !important; }
+    html.phoneList colgroup col:last-child { width: 48px !important; }
+    html.phoneList input.tick { width: 30px; height: 30px; border-width: 2px; border-radius: 4px; }
+    html.phoneList input.tick:checked::after { left: 9px; top: 3px; width: 8px; height: 16px; border-width: 0 3px 3px 0; }
+    html.phoneList #toast { position: fixed; bottom: 80px; }
+  }
+
+  .foot { font-size: 7.3pt; line-height: 1.3; margin-top: 2.5mm; }
+  .foot p { margin: 0 0 1mm; }
+
+  .toolbar { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 8px; z-index: 50; }
+  .toolbar button {
+    font: 600 14px system-ui, sans-serif; padding: 10px 14px; border-radius: 8px;
+    border: 0; background: #1f4e9c; color: #fff; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  .toolbar button.alt { background: #666; }
+  #toast { position: absolute; left: 50%; bottom: 40mm; transform: translateX(-50%); background: #1f4e9c; color: #fff; font: 600 14px system-ui, sans-serif; padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  @media print { #toast, .taskNote { display: none; } }
+  @media print { html { background: #fff; } .toolbar { display: none; } }
+/* Home link: same look and place (top-left) in every app */
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;height:40px;min-width:44px;margin:4px 8px 4px 4px;padding:0 13px 0 10px !important;border-radius:20px;background:#0369a1 !important;color:#fff !important;font:800 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;letter-spacing:.01em;text-decoration:none !important;border:none !important;box-sizing:border-box;box-shadow:0 2px 6px rgba(3,105,161,.35),inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;align-self:center;white-space:nowrap;touch-action:manipulation}
+.cdHome .cdHomeI{font-size:21px;line-height:1;margin-top:-2px}
+.cdHome:active{background:#075985 !important}
+.cdHomeFixed{position:fixed;top:calc(2px + env(safe-area-inset-top));left:calc(2px + env(safe-area-inset-left));z-index:60;margin:4px !important}
+@media print{.cdHomeFixed{display:none !important}}
+</style>
+</head>
+<body>
+  <a class="cdHome cdHomeFixed" href="home.html" title="Home — all apps" aria-label="Home"><span class="cdHomeI">&#8962;</span><span class="cdHomeT">Home</span></a>
+  <header>
+    <div>
+      <h1>PPL(A) Exercises – Flight Training Syllabus</h1>
+      <div style="font-size:8pt">UK PPL(A) air exercises (CAP 1298 AltMoC 1) · tick to add to the current flight&rsquo;s Tasks</div>
+    </div>
+    <div class="meta">
+      <div class="field"><label>Student:</label><input></div>
+      <div class="field"><label>Date:</label><input></div>
+    </div>
+  </header>
+
+  <div class="general">Tick the exercises planned for this flight. Each one is added to the Flight app&rsquo;s Tasks as its number and name, e.g. &ldquo;4.1 Effects of Controls Part 1&rdquo;. Exercises taught over more than one lesson are split into parts.</div>
+
+  <main class="grid">
+    <div class="col" id="left"></div>
+    <div class="col" id="right"></div>
+  </main>
+
+  <div class="foot">
+    <p><span class="key"></span>Before first solo &nbsp;·&nbsp; <span class="star">*</span> Emergency and abnormal procedures (&ldquo;e&rdquo; exercises) are taught alongside the main exercise.</p>
+    <p class="taskNote"><b>Tasks:</b> ticking an item adds it to the current flight&rsquo;s Tasks in the Flight app (a flight is created if there isn&rsquo;t one); unticking removes it if not yet done.</p>
+  </div>
+
+  <div class="toolbar">
+    <button class="alt" onclick="location.href='index.html'">&#9992; Flight</button>
+    <button class="alt" onclick="clearForm()">Clear</button>
+    <button onclick="window.print()">Print</button>
+  </div>
+
+<script>
+const sections = [
+  { col: "left", title: "PHASE 1. FAMILIARISATION AND BASIC HANDLING", items: [
+    ["1", "Aeroplane Familiarisation"],
+    ["1e", "<span class='star'>*</span>Emergency Drills (familiarisation)"],
+    ["2", "Preparation for Flight and Actions after Flight"],
+    ["3", "Air Experience"],
+    ["4.1", "Effects of Controls Part 1"],
+    ["4.2", "Effects of Controls Part 2"],
+    ["5", "Taxiing"],
+    ["5e", "<span class='star'>*</span>Taxiing Emergencies"],
+    ["6", "Straight and Level"]] },
+  { col: "left", title: "PHASE 2. CLIMBING, DESCENDING, TURNING AND STALLING", items: [
+    ["7", "Climbing"],
+    ["8", "Descending"],
+    ["9", "Turning"],
+    ["10A", "Slow Flight"],
+    ["10B.1", "Stalling Part 1"],
+    ["10B.2", "Stalling Part 2"],
+    ["11", "Spin Avoidance"]] },
+  { col: "left", title: "PHASE 3. TAKE-OFF, CIRCUITS AND FIRST SOLO", items: [
+    ["12", "Take-off and Climb to Downwind"],
+    ["12e", "<span class='star'>*</span>Take-off Emergencies (EFATO, abandoned take-off)"],
+    ["13", "Circuit, Approach and Landing"],
+    ["13e", "<span class='star'>*</span>Circuit Emergencies (go-around, flapless, glide approach)"],
+    ["14", "First Solo and Solo Consolidation"]] },
+  { col: "right", title: "PHASE 4. ADVANCED HANDLING", items: [
+    ["15", "Advanced Turning"],
+    ["16", "Forced Landing without Power"],
+    ["17", "Precautionary Landing"]] },
+  { col: "right", title: "PHASE 5. NAVIGATION", items: [
+    ["18.1", "Navigation Part 1 – Flight Planning and En-route"],
+    ["18.2", "Navigation Part 2 – Diversions"],
+    ["18.3", "Navigation Part 3 – Arrival and Joining Procedures"],
+    ["18.4", "Low Level Navigation and Poor Visibility"],
+    ["18.5", "Radio Navigation"],
+    ["18e", "<span class='star'>*</span>Navigation Emergencies (lost procedure, diversion, weather)"],
+    ["18Q", "Solo Qualifying Cross-Country"]] },
+  { col: "right", title: "PHASE 6. INSTRUMENTS AND TEST PREPARATION", items: [
+    ["19", "Basic Instrument Flying"],
+    ["NF", "Night Flying (Night Rating)"],
+    ["MT", "Mock Skill Test"],
+    ["ST", "Skill Test"]] }
+];
+const PRE_SOLO = new Set(["1","1e","2","3","4.1","4.2","5","5e","6","7","8","9","10A","10B.1","10B.2","11","12","12e","13","13e"]);
+let n = 0;
+const plain = t => t.replace(/<[^>]+>/g, "").replace(/^\*/, "").trim();
+const box = (label, task) => `<td class="b"><input type="checkbox" class="tick" id="p${++n}" aria-label="${plain(label)}" data-task="${task.replace(/"/g, "&quot;")}"></td>`;
+sections.forEach(s => {
+  const t = document.createElement("table");
+  let h = `<colgroup><col style="width:12mm"><col><col style="width:9mm"></colgroup><thead><tr><th colspan="3">${s.title}</th></tr></thead><tbody>`;
+  s.items.forEach(([code, text]) => {
+    const hl = PRE_SOLO.has(code) ? "hl" : "";
+    h += `<tr class="${hl}"><td class="l">${code}</td><td class="t">${text}</td>${box(text, `${code} ${plain(text)}`)}</tr>`;
+  });
+  t.innerHTML = h + "</tbody>";
+  document.getElementById(s.col).appendChild(t);
+});
+
+const FORM_KEY = "ppl_exercises_form_v1", INBOX_KEY = "checkdeck_task_inbox";
+function queueTask(op, text){
+  if (!text) return;
+  let q = [];
+  try { q = JSON.parse(localStorage.getItem(INBOX_KEY) || "[]") || []; } catch (e) {}
+  q.push({ op, text, src: "PPL", at: Date.now() });
+  try { localStorage.setItem(INBOX_KEY, JSON.stringify(q)); } catch (e) {}
+}
+function saveForm(){
+  const st = { ticks: {}, meta: [...document.querySelectorAll(".meta input")].map(i => i.value) };
+  document.querySelectorAll("input.tick").forEach(i => { if (i.checked) st.ticks[i.id] = 1; });
+  try { localStorage.setItem(FORM_KEY, JSON.stringify(st)); } catch (e) {}
+}
+function toast(msg){
+  let t = document.getElementById("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); }
+  t.textContent = msg; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 1600);
+}
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (!el.classList || !el.classList.contains("tick")) return;
+  queueTask(el.checked ? "add" : "remove", el.dataset.task);
+  saveForm();
+  toast(el.checked ? "Added to current flight tasks" : "Removed from current flight tasks");
+});
+document.addEventListener("input", e => { if (e.target.closest && e.target.closest(".meta")) saveForm(); });
+(function restore(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(FORM_KEY) || "null"); } catch (e) {}
+  if (!st) return;
+  Object.keys(st.ticks || {}).forEach(id => { const i = document.getElementById(id); if (i) i.checked = true; });
+  (st.meta || []).forEach((v, k) => { const i = document.querySelectorAll(".meta input")[k]; if (i) i.value = v; });
+})();
+
+// ---- Mirror the Flight app: a box is ticked only while its task is in the current flight's Tasks
+// (deleting a task in the Flight app clears the tick here). Falls back to this page's own ticks
+// when the Flight app's data isn't on this device/browser.
+function flightTaskSet(){
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem("checkdeck_state_v1") || "null"); } catch (e) {}
+  if (!st) return null;
+  const set = new Set((st.manualTasks || []).map(t => t.text));
+  let q = [];
+  try { q = JSON.parse(localStorage.getItem(INBOX_KEY) || "[]") || []; } catch (e) {}
+  q.forEach(op => { if (op.op === "add") set.add(op.text); else if (op.op === "remove") set.delete(op.text); });
+  return set;
+}
+function syncFromFlight(){
+  const set = flightTaskSet();
+  if (!set) return;
+  document.querySelectorAll("input.tick").forEach(i => { i.checked = set.has(i.dataset.task); i.classList.remove("mixed"); });
+  document.querySelectorAll("[data-parent]").forEach(p => {
+    if (p.checked) document.querySelectorAll(`[data-child="${p.dataset.parent}"]`).forEach(c => c.checked = true);
+  });
+  if (typeof rollUp === "function") new Set([...document.querySelectorAll("[data-child]")].map(c => c.dataset.child)).forEach(rollUp);
+  saveForm();
+}
+syncFromFlight();
+window.addEventListener("pageshow", syncFromFlight);
+window.addEventListener("focus", syncFromFlight);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromFlight(); });
+window.addEventListener("storage", e => { if (e.key === "checkdeck_state_v1" || e.key === INBOX_KEY) syncFromFlight(); });
+
+
+// Keep the buttons out of the scaled A4 page so they stay finger-sized on a phone
+(function(){ [".toolbar", ".cdHomeFixed"].forEach(sel => { const el = document.querySelector(sel); if (el) document.documentElement.appendChild(el); }); })();
+// Screen sizing.
+//  - Tablet/desktop: show the whole A4 page, scaled with CSS zoom (not a transform),
+//    so taps land exactly where the boxes are drawn, even after rotating.
+//  - Phone (narrow): no scaling at all — a normal scrolling list with finger-sized boxes.
+//  - While the user has pinch-zoomed, leave the layout alone instead of fighting it.
+const PHONE_MAX = 600;
+function fit() {
+  if (matchMedia("print").matches) return;
+  const vv = window.visualViewport;
+  if (vv && Math.abs(vv.scale - 1) > 0.01) return;
+  const W = document.documentElement.clientWidth || window.innerWidth;
+  const phone = W < PHONE_MAX;
+  document.documentElement.classList.toggle("phoneList", phone);
+  const b = document.body;
+  if (phone) { b.style.zoom = ""; b.style.marginLeft = ""; b.style.marginTop = ""; return; }
+  const TOP = 50;   // room for the home link above the page
+  const H = window.innerHeight - TOP;
+  b.style.zoom = 1;
+  const pw = b.offsetWidth, ph = b.offsetHeight;
+  const z = Math.min(W / pw, H / ph);
+  const x = Math.max(0, (W - pw * z) / 2);
+  b.style.zoom = z;
+  b.style.marginLeft = (x / z) + "px";
+  b.style.marginTop = (TOP / z) + "px";
+}
+// Tap anywhere on a row (not just the little box) to tick it.
+document.addEventListener("click", e => {
+  if (e.target.closest("input, a, button, label")) return;
+  const tr = e.target.closest("tr"); if (!tr) return;
+  const cb = tr.querySelector("input.tick"); if (cb) cb.click();
+});
+["resize", "orientationchange", "pageshow", "load"].forEach(ev => window.addEventListener(ev, () => { fit(); setTimeout(fit, 300); }));
+if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+window.addEventListener("beforeprint", () => { const b = document.body; b.style.zoom = ""; b.style.marginLeft = ""; b.style.marginTop = ""; });
+window.addEventListener("afterprint", fit);
+fit();
+
+function clearForm() {
+  if (!confirm("Clear all ticks and fields? (Tasks already in the Flight app stay there.)")) return;
+  document.querySelectorAll("input.tick").forEach(i => { i.checked = false; });
+  document.querySelectorAll(".meta input").forEach(i => i.value = "");
+  saveForm();
+}
+</script>
+<script>
+// Offline: one shared service worker caches every CheckDeck page.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+<style id="cdTapStyle">
+/* Taps: no double-tap-zoom delay, no text selection or callout from a pen/finger press on controls */
+html{ touch-action:manipulation; }
+button, a, label, select, summary, [role="button"], [data-tank], .homeTile, .tick, input[type="checkbox"], input[type="radio"]{
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button:active, [role="button"]:active, .homeTile:active{ filter:brightness(.93); }
+</style>
+<script id="cdTapFix">
+// Forgiving taps for finger and Apple Pencil.
+// iPadOS treats a tap that wobbles a few pixels as the start of a scroll and
+// silently drops the click — common with a pen or a gloved/quick finger. Here,
+// a press that moved less than 18 px and lasted under 0.8 s always counts as a
+// tap, even if the browser cancelled it. Real scrolls move further and still scroll.
+(function(){
+  if (window.__cdTapFix) return; window.__cdTapFix = true;
+  var SEL = 'button, a[href], label, summary, [role="button"], .homeTile, input[type="checkbox"], input[type="radio"], [data-tank]';
+  var SLOP = 18, MAX_MS = 800;
+  var cur = null, synthAt = 0, synthTarget = null;
+  function tapTarget(el){
+    var t = el && el.closest ? el.closest(SEL) : null;
+    if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return null;
+    return t;
+  }
+  function fire(t){
+    synthAt = Date.now(); synthTarget = t;
+    if (t.tagName === 'LABEL' && t.control) { t.control.click(); return; }
+    t.click();
+  }
+  document.addEventListener('pointerdown', function(e){
+    if (e.button > 0) { cur = null; return; }
+    var t = tapTarget(e.target);
+    cur = t ? { t:t, x:e.clientX, y:e.clientY, mx:0, time:Date.now(), id:e.pointerId, clicked:false } : null;
+  }, { capture:true, passive:true });
+  document.addEventListener('pointermove', function(e){
+    if (!cur || e.pointerId !== cur.id) return;
+    var d = Math.hypot(e.clientX - cur.x, e.clientY - cur.y);
+    if (d > cur.mx) cur.mx = d;
+  }, { capture:true, passive:true });
+  // Browser gave up on the tap (it thought a scroll was starting): if it was really a tap, do the click now.
+  document.addEventListener('pointercancel', function(e){
+    var c = cur; cur = null;
+    if (!c || e.pointerId !== c.id) return;
+    if (c.mx <= SLOP && Date.now() - c.time <= MAX_MS && document.contains(c.t)) fire(c.t);
+  }, { capture:true, passive:true });
+  // Pointer lifted on the control but no click arrived (finger slid a little): click it.
+  document.addEventListener('pointerup', function(e){
+    var c = cur; cur = null;
+    if (!c || e.pointerId !== c.id) return;
+    if (c.mx > SLOP || Date.now() - c.time > MAX_MS) return;
+    var under = document.elementFromPoint(e.clientX, e.clientY);
+    var sameish = under && (c.t === under || c.t.contains(under) || Math.hypot(e.clientX - c.x, e.clientY - c.y) <= SLOP);
+    if (!sameish) return;
+    c.waiting = true; window.__cdTapPending = c;
+    setTimeout(function(){ if (window.__cdTapPending === c) { window.__cdTapPending = null; if (!c.clicked && document.contains(c.t)) fire(c.t); } }, 300);
+  }, { capture:true, passive:true });
+  document.addEventListener('click', function(e){
+    var p = window.__cdTapPending;
+    if (p && (p.t === e.target || p.t.contains(e.target) || (e.target.contains && e.target.contains(p.t)))) { p.clicked = true; window.__cdTapPending = null; }
+    // swallow a late native click that would double up a click we already made
+    if (e.isTrusted && synthTarget && Date.now() - synthAt < 600 && (synthTarget === e.target || synthTarget.contains(e.target))) {
+      e.preventDefault(); e.stopImmediatePropagation(); synthTarget = null;
+    }
+  }, true);
+})();
+</script>
+<style id="cdSrcStyle">
+/* Source / validity tab: tiny and faded at the bottom of the page; tap to show the reference. */
+.cdSrc{ position:relative; display:flex; justify-content:flex-end; padding:2px 8px 2px; font:600 9.5px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; color:#94a3b8; flex:0 0 auto; grid-column:1/-1; width:100%; box-sizing:border-box; }
+.cdSrc.fixed{ position:fixed; left:max(6px, env(safe-area-inset-left)); bottom:calc(10px + env(safe-area-inset-bottom)); width:auto; padding:0; z-index:49; justify-content:flex-start; }
+.cdSrc .t{ padding:1px 7px; border:1px solid rgba(148,163,184,.35); border-radius:6px; background:transparent; color:#a3afbf; font:inherit; letter-spacing:.05em; opacity:.7; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.cdSrc .p{ display:none; position:absolute; right:6px; bottom:calc(100% + 2px); width:min(340px, calc(100vw - 16px)); padding:7px 10px; border:1px solid #cbd5e1; border-radius:9px; background:#f8fafc;
+  box-shadow:0 4px 16px rgba(15,23,42,.15); font-weight:400; font-size:10.5px; line-height:1.4; color:#475569; overflow-wrap:anywhere; text-align:left; z-index:70; }
+.cdSrc.inDock{ padding:0 8px 1px; margin-top:-3px; line-height:1.1; }
+.cdSrc.inDock .t{ border:none; padding:0 4px; font-size:9px; }
+.cdSrc.fixed .p{ left:0; right:auto; }
+.cdSrc .p b{ display:block; font-weight:800; color:#0f172a; margin-bottom:2px; }
+.cdSrc .p a{ color:#0369a1; }
+.cdSrc.open .p{ display:block; }
+.cdSrc.fixed.open{ z-index:80; }
+.toolbar .cdSrc{ position:static; width:auto; padding:0; align-self:flex-end; }
+.toolbar .cdSrc .t{ background:rgba(255,255,255,.75); }
+.toolbar .cdSrc .p{ right:0; }
+.cdSrc.open .t{ opacity:1; color:#475569; }
+@media print{ .cdSrc{ display:none !important; } }
+</style>
+<div id="cdSrc" class="cdSrc"><div class="p"><b>Valid: Version 1, 29 May 2015</b>Civil Aviation Authority (2015) <i>CAP 1298: AltMoC 1 FCL.210; FCL.215 Syllabus of Theoretical Knowledge and Flight Training for the PPL(A)</i>. Available at: <a href="https://www.caa.co.uk/CAP1298" target="_blank" rel="noopener">caa.co.uk/CAP1298</a>. Flight Training Syllabus, Exercises 1–19.</div><button type="button" class="t" aria-label="Source and validity">Source</button></div>
+<script id="cdSrcScript">
+(function(){
+  var el = document.getElementById('cdSrc'); if(!el) return;
+  var HOST = '.toolbar';
+  el.querySelector('.t').onclick = function(e){ e.stopPropagation(); el.classList.toggle('open'); };
+  document.addEventListener('click', function(e){ if(!el.contains(e.target)) el.classList.remove('open'); }, true);
+  if (HOST === 'FIXED'){ el.classList.add('fixed'); document.documentElement.appendChild(el); return; }
+  var host = document.querySelector(HOST); if(!host){ el.classList.add('fixed'); return; }
+  // Keep the tab as the last thing in the page's own content, even when that content is redrawn.
+  if (HOST === '.toolbar'){ host.insertBefore(el, host.firstChild); return; }
+  function keep(){ if (el.parentNode !== host || host.lastElementChild !== el) host.appendChild(el); }
+  keep();
+  if (host.id === 'bottomDock'){
+    el.classList.add('inDock');
+    // The views above the dock are sized from its height: re-measure now the tab is in it.
+    if (typeof syncHeaderOffset === 'function'){ syncHeaderOffset(); window.addEventListener('load', function(){ syncHeaderOffset(); }); }
+  }
+  if (window.MutationObserver) new MutationObserver(function(){ if (host.lastElementChild !== el) keep(); }).observe(host, { childList:true });
+})();
+</script>
+</body>
+</html>

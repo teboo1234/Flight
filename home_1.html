@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<!-- One shared app: every page belongs to the CheckDeck home-screen app, so iOS
+     opens them full screen instead of in its browser bar. -->
+<link rel="manifest" href="app.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CheckDeck"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="theme-color" content="#0369a1"/>
+<link rel="apple-touch-icon" href="icon-180.png"/>
+<title>CheckDeck — Apps</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --surface:#ffffff; --card:#eef2f6; --border:#cbd5e1;
+    --text:#0f172a; --muted:#3f4c5e;
+    --sky:#0369a1; --em:#047857; --amber:#b45309; --rose:#be123c; --violet:#6d28d9; --slate:#334155;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;
+    padding:max(20px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
+    max-width:880px;margin:0 auto;
+  }
+  header{margin:8px 0 22px}
+  h1{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;font-size:30px;margin:0;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin-top:4px;font-size:15px}
+  h2{
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;
+    font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--muted);margin:26px 0 10px;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  a.app{
+    display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:14px 16px;border-left:6px solid var(--c);
+    transition:transform .08s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a.app:hover{box-shadow:0 4px 14px rgba(15,23,42,.08)}
+  a.app:active{filter:brightness(.94)}
+  .ico{
+    flex:none;width:46px;height:46px;border-radius:11px;background:var(--c);color:#fff;
+    display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;
+    font-weight:700;font-size:15px;overflow:hidden;
+  }
+  .ico img{width:100%;height:100%;object-fit:cover;display:block}
+  .name{font-weight:700;font-size:17px}
+  .desc{color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.3}
+  footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
+
+  /* touch responsiveness + system font (as index.html v134) */
+  body, button, input, select, textarea{ font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+  body{ touch-action:manipulation; }
+  a, button, .app{ touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; cursor:pointer; }
+  .app:active{ filter:brightness(.92); background:#e0f2fe; transition:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CheckDeck</h1>
+  <div class="sub">Flight instruction apps &amp; references</div>
+</header>
+
+<h2>Flight day</h2>
+<div class="grid">
+  <a class="app" href="brief.html" style="--c:var(--violet)">
+    <div class="ico"><img src="briefing-icon-192.png" alt="" onerror="this.replaceWith('BR')"/></div>
+    <div><div class="name">Briefing</div><div class="desc">Navigation, aircraft reference, refresher, emergencies &amp; night</div></div>
+  </a>
+  <a class="app" href="index.html" style="--c:var(--amber)">
+    <div class="ico"><img src="icon-192.png" alt="" onerror="this.replaceWith('FL')"/></div>
+    <div><div class="name">Flight</div><div class="desc">Flight-day checklist — pre-flight, airborne, post-flight</div></div>
+  </a>
+  <a class="app" href="ifr.html" style="--c:var(--sky)">
+    <div class="ico"><img src="ifr-icon-192.png" alt="" onerror="this.replaceWith('IFR')"/></div>
+    <div><div class="name">IFR Planning</div><div class="desc">IFR planning checklist with Part-NCO / SERA links</div></div>
+  </a>
+  <a class="app" href="plan.html" style="--c:var(--em)">
+    <div class="ico">PL</div>
+    <div><div class="name">Day Planner</div><div class="desc">Plan the flying day</div></div>
+  </a>
+</div>
+
+<h2>Reference</h2>
+<div class="grid">
+  <a class="app" href="ref.html" style="--c:var(--slate)">
+    <div class="ico">SYL</div>
+    <div><div class="name">Syllabus</div><div class="desc">PPL(A) air &amp; ground syllabus, CAA LO refs</div></div>
+  </a>
+  <a class="app" href="nco.html" style="--c:var(--sky)">
+    <div class="ico">NCO</div>
+    <div><div class="name">UK Part-NCO</div><div class="desc">Part-NCO regulation reader</div></div>
+  </a>
+  <a class="app" href="sera.html" style="--c:var(--sky)">
+    <div class="ico">SERA</div>
+    <div><div class="name">UK SERA</div><div class="desc">Standardised European Rules of the Air reader</div></div>
+  </a>
+</div>
+
+<h2>Forms</h2>
+<div class="grid">
+  <a class="app" href="SRG2128.html" style="--c:var(--violet)">
+    <div class="ico">ST</div>
+    <div><div class="name">PPL(A) Skill Test Items</div><div class="desc">SRG2128 test items — tick to add to flight tasks</div></div>
+  </a>
+  <a class="app" href="ppl.html" style="--c:var(--sky)">
+    <div class="ico">PPL</div>
+    <div><div class="name">PPL(A) Exercises</div><div class="desc">Syllabus exercises — tick to add to flight tasks</div></div>
+  </a>
+  <a class="app" href="emergencies.html" style="--c:var(--rose)">
+    <div class="ico">EM</div>
+    <div><div class="name">GA Emergencies</div><div class="desc">Common GA emergencies — tick to add to flight tasks</div></div>
+  </a>
+</div>
+
+<footer>teboo1234 / Flight<br><span id="offlineStatus" style="font-size:12px"></span></footer>
+<script>
+// Offline: register the shared service worker. If every app is already saved,
+// say so straight away and only quietly check for updates (at most every 6 hours);
+// otherwise save what's missing first, showing progress.
+(function(){
+  var el = document.getElementById('offlineStatus');
+  var LAST = 'cd_offline_refreshed';
+  function show(t, ok){ if(el){ el.textContent = t; el.style.color = ok ? '#047857' : '#64748b'; } }
+  if (!('serviceWorker' in navigator)) { show('Offline use not supported in this browser', false); return; }
+  navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+    var sw = reg.active || navigator.serviceWorker.controller;
+    if (!sw) return;
+    navigator.serviceWorker.addEventListener('message', function(e){
+      var d = e.data || {};
+      if (d.type === 'offline-status') {
+        if (d.missing === 0) {
+          show('\u2713 All apps saved for offline use', true);
+          var last = 0; try { last = +localStorage.getItem(LAST) || 0; } catch(x){}
+          if (navigator.onLine && Date.now() - last > 6*3600*1000) sw.postMessage({ type: 'precache-all', quiet: true });
+        } else if (!navigator.onLine) {
+          show('Offline \u2014 ' + (d.total - d.missing) + ' of ' + d.total + ' files saved', false);
+        } else {
+          show('Saving apps for offline use\u2026', false);
+          sw.postMessage({ type: 'precache-all', missingOnly: true });
+        }
+      }
+      if (d.type === 'precache-progress' && el && !/^\u2713/.test(el.textContent)) show('Saving apps for offline use\u2026 ' + d.done + '/' + d.total, false);
+      if (d.type === 'precache-done') {
+        try { localStorage.setItem(LAST, String(Date.now())); } catch(x){}
+        show('\u2713 All apps saved for offline use', true);
+      }
+    });
+    sw.postMessage({ type: 'offline-status' });
+  }).catch(function(){ show('Offline saving unavailable', false); });
+})();
+</script>
+<style id="cdTapStyle">
+/* Taps: no double-tap-zoom delay, no text selection or callout from a pen/finger press on controls */
+html{ touch-action:manipulation; }
+button, a, label, select, summary, [role="button"], [data-tank], .homeTile, .tick, input[type="checkbox"], input[type="radio"]{
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+button:active, [role="button"]:active, .homeTile:active{ filter:brightness(.93); }
+</style>
+<script id="cdTapFix">
+// Forgiving taps for finger and Apple Pencil.
+// iPadOS treats a tap that wobbles a few pixels as the start of a scroll and
+// silently drops the click — common with a pen or a gloved/quick finger. Here,
+// a press that moved less than 18 px and lasted under 0.8 s always counts as a
+// tap, even if the browser cancelled it. Real scrolls move further and still scroll.
+(function(){
+  if (window.__cdTapFix) return; window.__cdTapFix = true;
+  var SEL = 'button, a[href], label, summary, [role="button"], .homeTile, input[type="checkbox"], input[type="radio"], [data-tank]';
+  var SLOP = 18, MAX_MS = 800;
+  var cur = null, synthAt = 0, synthTarget = null;
+  function tapTarget(el){
+    var t = el && el.closest ? el.closest(SEL) : null;
+    if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return null;
+    return t;
+  }
+  function fire(t){
+    synthAt = Date.now(); synthTarget = t;
+    if (t.tagName === 'LABEL' && t.control) { t.control.click(); return; }
+    t.click();
+  }
+  document.addEventListener('pointerdown', function(e){
+    if (e.button > 0) { cur = null; return; }
+    var t = tapTarget(e.target);
+    cur = t ? { t:t, x:e.clientX, y:e.clientY, mx:0, time:Date.now(), id:e.pointerId, clicked:false } : null;
+  }, { capture:true, passive:true });
+  document.addEventListener('pointermove', function(e){
+    if (!cur || e.pointerId !== cur.id) return;
+    var d = Math.hypot(e.clientX - cur.x, e.clientY - cur.y);
+    if (d > cur.mx) cur.mx = d;
+  }, { capture:true, passive:true });
+  // Browser gave up on the tap (it thought a scroll was starting): if it was really a tap, do the click now.
+  document.addEventListener('pointercancel', function(e){
+    var c = cur; cur = null;
+    if (!c || e.pointerId !== c.id) return;
+    if (c.mx <= SLOP && Date.now() - c.time <= MAX_MS && document.contains(c.t)) fire(c.t);
+  }, { capture:true, passive:true });
+  // Pointer lifted on the control but no click arrived (finger slid a little): click it.
+  document.addEventListener('pointerup', function(e){
+    var c = cur; cur = null;
+    if (!c || e.pointerId !== c.id) return;
+    if (c.mx > SLOP || Date.now() - c.time > MAX_MS) return;
+    var under = document.elementFromPoint(e.clientX, e.clientY);
+    var sameish = under && (c.t === under || c.t.contains(under) || Math.hypot(e.clientX - c.x, e.clientY - c.y) <= SLOP);
+    if (!sameish) return;
+    c.waiting = true; window.__cdTapPending = c;
+    setTimeout(function(){ if (window.__cdTapPending === c) { window.__cdTapPending = null; if (!c.clicked && document.contains(c.t)) fire(c.t); } }, 300);
+  }, { capture:true, passive:true });
+  document.addEventListener('click', function(e){
+    var p = window.__cdTapPending;
+    if (p && (p.t === e.target || p.t.contains(e.target) || (e.target.contains && e.target.contains(p.t)))) { p.clicked = true; window.__cdTapPending = null; }
+    // swallow a late native click that would double up a click we already made
+    if (e.isTrusted && synthTarget && Date.now() - synthAt < 600 && (synthTarget === e.target || synthTarget.contains(e.target))) {
+      e.preventDefault(); e.stopImmediatePropagation(); synthTarget = null;
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

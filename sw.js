@@ -15,7 +15,7 @@
 //    background when online.
 //
 // Bump CACHE_NAME when the file list changes.
-const CACHE_NAME = 'checkdeck-cache-v3';
+const CACHE_NAME = 'checkdeck-cache-v4';
 // Smallest first, so most tiles are ready within a second or two; the big
 // regulation readers (Part-NCO, SERA) come last.
 const PAGES = [
@@ -32,7 +32,7 @@ const PAGES = [
   './sera.html'
 ];
 const ASSETS = [
-  './manifest.json', './ifr-manifest.json', './briefing-manifest.json',
+  './app.webmanifest', './manifest.json', './ifr-manifest.json', './briefing-manifest.json',
   './icon-180.png', './icon-192.png', './icon-512.png',
   './ifr-icon-180.png', './ifr-icon-192.png', './ifr-icon-512.png',
   './briefing-icon-180.png', './briefing-icon-192.png', './briefing-icon-512.png'

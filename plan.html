@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- One shared app: every page belongs to the CheckDeck home-screen app, so iOS
+     opens them full screen instead of in its browser bar. -->
+<link rel="manifest" href="app.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CheckDeck"/>
+<link rel="apple-touch-icon" href="icon-180.png"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Day Planner">
 <meta name="theme-color" content="#ffffff">
 <title>Day Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1009,7 +1014,10 @@
     ul.tasks li.free { color: #1f7a3a !important; }
   }
 /* Home link: same look and place (top-left) in every app */
-.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;height:40px;min-width:44px;margin:4px 8px 4px 4px;padding:0 13px 0 10px !important;border-radius:20px;background:#0369a1 !important;color:#fff !important;font:800 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;letter-spacing:.01em;text-decoration:none !important;border:none !important;box-sizing:border-box;box-shadow:0 2px 6px rgba(3,105,161,.35),inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;align-self:center;white-space:nowrap;touch-action:manipulation}
+.cdHome .cdHomeI{font-size:21px;line-height:1;margin-top:-2px}
+.cdHome:active{background:#075985 !important}
+@media (max-width:379px){.cdHome{padding:0 !important;width:44px;min-width:44px;margin-right:6px !important}.cdHome .cdHomeT{display:none}}
 </style>
 </head>
 <body>
@@ -1030,7 +1038,7 @@
 
     <header>
       <div class="head-left">
-        <a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>
+        <a class="cdHome" href="home.html" title="Home — all apps" aria-label="Home"><span class="cdHomeI">&#8962;</span><span class="cdHomeT">Home</span></a>
         <button class="menu-btn" id="btnMenu" aria-label="Plans">☰</button>
         <h1>Day Planner <span class="plan-name" id="planName">—</span></h1>
       </div>

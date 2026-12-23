@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
-<title>CheckDeck Flight v179 — Flight-Day Checklist</title>
-<link rel="manifest" href="manifest.json"/>
+<!-- One shared app: every page belongs to the CheckDeck home-screen app, so iOS
+     opens them full screen instead of in its browser bar. -->
+<link rel="manifest" href="app.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="CheckDeck"/>
+<title>CheckDeck Flight v185 — Flight-Day Checklist</title>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
      web manifest above has historically been incomplete, so this is the
      reliable way to get a full-screen (no Safari chrome), correctly
      icon'd, offline-capable "app" when added to the Home Screen. -->
-<meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="CheckDeck Flight"/>
 <link rel="apple-touch-icon" href="icon-180.png"/>
 <style>
 
@@ -236,6 +239,13 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 .groupRow.expiryRed{ background:rgba(225,29,72,.08); border-color:var(--rose); }
 .groupRow.expiryRed .grLabel, .groupRow.expiryRed .grExpiryMsg{ color:var(--rose); }
 .groupRow.expiryRed .grExpiry{ border-color:var(--rose); color:var(--rose); }
+.groupRow.expiryOk{ background:rgba(4,120,87,.08); border-color:#047857; }
+.groupRow.expiryOk .grLabel, .groupRow.expiryOk .grExpiryMsg{ color:#047857; }
+.groupRow.expiryOk .grExpiry{ border-color:#047857; }
+.grReq{ display:inline-flex; align-items:center; gap:0; border:1.5px solid var(--border); border-radius:8px; overflow:hidden; background:var(--surface); }
+.grReq span{ padding:0 8px; font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.grReq button{ min-width:48px; height:38px; border:none; border-left:1px solid var(--border); background:transparent; font:700 15px/1 inherit; color:var(--muted); cursor:pointer; touch-action:manipulation; }
+.grReq button.on{ background:#0369a1; color:#fff; }
 .tankSplit{ display:flex; gap:10px; align-items:stretch; flex-wrap:wrap; }
 .tankMain{ flex:1 1 260px; min-width:0; display:flex; flex-direction:column; gap:3px; }
 .tankTasks{ flex:1 1 170px; min-width:0; display:flex; flex-direction:column; border-left:1px solid var(--border); padding-left:10px; }
@@ -543,6 +553,10 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 /* ---- home bands ---- */
 #homeView{ display:none; flex-direction:column; gap:8px; grid-template-columns:none; }
 #homeView[style*="grid"]{ display:flex !important; }
+.ftSwitch{ flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:3px; border-radius:12px; background:#e2e8f0; box-shadow:inset 0 1px 2px rgba(15,23,42,.08); }
+.ftOpt{ height:38px; border:none; border-radius:9px; background:transparent; color:#475569; font:800 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; letter-spacing:.03em; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.ftOpt.on{ background:#fff; color:#0f172a; box-shadow:0 1px 4px rgba(15,23,42,.18); }
+.ftOpt[data-ft="local"].on{ color:#047857; } .ftOpt[data-ft="nav"].on{ color:#b45309; } .ftOpt[data-ft="ifr"].on{ color:#0369a1; }
 .homeBand{ display:flex; flex-direction:column; min-height:0; gap:5px; }
 .homeBandHead{ flex:0 0 auto; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:900; font-size:14px; letter-spacing:.12em; text-transform:uppercase; padding:3px 10px; border-radius:7px; color:#fff; align-self:flex-start; }
 .homeBand.b0 .homeBandHead{ background:#0369a1; } .homeBand.b1 .homeBandHead{ background:#7c3aed; } .homeBand.b2 .homeBandHead{ background:#0f172a; }
@@ -736,7 +750,9 @@ body{ font-weight:500; }
 #calcMode{ -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
 #calcBody.colsOn{ padding-bottom:24px; }
 /* Home link: same look and place (top-left) in every app */
-.cdHome{display:inline-flex !important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;margin:4px 6px 4px 4px;padding:0 !important;border-radius:9px;background:#0369a1 !important;color:#fff !important;font:700 22px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;text-decoration:none !important;border:none !important;box-sizing:border-box;-webkit-tap-highlight-color:transparent;align-self:center}
+.cdHome{display:inline-flex !important;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;height:40px;min-width:44px;margin:4px 8px 4px 4px;padding:0 13px 0 10px !important;border-radius:20px;background:#0369a1 !important;color:#fff !important;font:800 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;letter-spacing:.01em;text-decoration:none !important;border:none !important;box-sizing:border-box;box-shadow:0 2px 6px rgba(3,105,161,.35),inset 0 0 0 1px rgba(255,255,255,.18);-webkit-tap-highlight-color:transparent;align-self:center;white-space:nowrap;touch-action:manipulation}
+.cdHome .cdHomeI{font-size:21px;line-height:1;margin-top:-2px}
+.cdHome:active{background:#075985 !important}
 
 /* Hidden completed rows keep their space so the list never moves or resizes */
 .groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
@@ -747,7 +763,7 @@ body{ font-weight:500; }
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v179</div>
+  <div id="versionBadge">v185</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -1360,12 +1376,13 @@ var LAW = {
 var CHECKLIST_DATA = [
   { phase:'PreFlight', id:'personal', title:'Personal', items: [
     { id:'1pc', text:'Personal Currency', type:'group', children:[
-      'Pilot licence and IR rating current','Logbook up to date','Medical certificate valid','Glasses/sunglasses',
+      // First three retired (modes:[] = never shown); kept so stored ticks never shift.
+      {text:'Pilot licence and IR rating current', modes:[]},{text:'Logbook up to date', modes:[]},{text:'Medical certificate valid', modes:[]},'Photo ID carried','Glasses/sunglasses',
       {text:'Expiry dates', type:'divider'},
       {text:'SEP', expiry:'sep'},
       {text:'IR', expiry:'ir'},
       {text:'FI', expiry:'fi'},
-      {text:'Class 1 medical', expiry:'class1'},
+      {text:'Class 1 medical', expiry:'class1', reqToggle:true},
       {text:'Class 2 medical', expiry:'class2'},
       {text:'Airside pass', expiry:'airside'},
       {text:'Equipment', type:'divider'},
@@ -1373,15 +1390,16 @@ var CHECKLIST_DATA = [
     ] }
   ]},
   { phase:'PreFlight', id:'notams', title:'NOTAMs', items: [
-    { id:'2b', text:'NOTAMs checked', type:'group', hasLaw:true, children:[{text:'Departure', notes:true},{text:'Destination', notes:true},{text:'Alternate', notes:true},{text:'En-route', notes:true}] }
+    { id:'2b', text:'NOTAMs checked', type:'group', hasLaw:true, children:[{text:'Departure', notes:true},{text:'Destination', notes:true, modes:['nav','ifr']},{text:'Alternate', notes:true, modes:['nav','ifr']},{text:'En-route', notes:true, modes:['nav','ifr']},{text:'Local area', notes:true, modes:['local']}] }
   ]},
   { phase:'PreFlight', id:'tem', title:'Threat & Error Management', items: [
-    { id:'1s', text:'Threat & Error Management', type:'group', allowAddItems:true, children:['Terrain','CFIT','MSA','Emergency options'] }
+    { id:'1s', text:'Threat & Error Management', type:'group', allowAddItems:true, children:['Terrain','CFIT','MSA','Emergency options',{text:'Destination — sun position: low sun / glare on approach, runway direction at ETA', modes:['nav','ifr']}] }
   ]},
-  { phase:'PreFlight', id:'dapa', title:'DA / PA + ETOB / CTOT', items: [
+  { phase:'PreFlight', id:'dapa', title:'DA / PA + ETOB / CTOT', modeTitle:{ local:'DA / PA + ETOB / Slot', nav:'DA / PA' }, items: [
     { id:'dapagrp', text:'DA / PA', type:'group', children:[
       'DA / PA checked',
-      {text:'ETOB / CTOT (UTC)', type:'etobctot'}
+      {text:'ETOB / CTOT (UTC)', type:'etobctot', modes:['ifr']},
+      {text:'ETOB / Circuit slot (UTC)', type:'etobslot', modes:['local']}
     ] }
   ]},
   { phase:'Fuel', id:'fuelplan', title:'Fuel Plan', items: [
@@ -1400,18 +1418,20 @@ var CHECKLIST_DATA = [
       'Aircraft radio licence, if applicable',
       'Third-party liability insurance certificate',
       'Journey log, or equivalent',
-      'Details of the filed ATS flight plan, if applicable',
+      {text:'Details of the filed ATS flight plan, if applicable', modes:['nav','ifr']},
       'Current and suitable aeronautical charts',
       'Procedures and visual signals for intercepting/intercepted aircraft',
       'Search and rescue service information',
       'Each crew member\'s licence, ratings, personal logbook and medical certificate',
-      {text:'International flights — passport, visas, GAR notification, customs/immigration', hasLaw:true, lawKey:'1g'}
+      'MEL or CDL (if applicable)',
+      'Any other documentation pertinent / required by States',
+      {text:'International flights — passport, visas, GAR notification, customs/immigration', hasLaw:true, lawKey:'1g', modes:['nav','ifr']}
     ] }
   ]},
   { phase:'PreFlight', id:'acheck', title:'A-Check', items: [
     { id:'acheckgrp', text:'A-Check', type:'group', children:[
-      'IFR Planning complete',
-      'VFR Planning complete',
+      {text:'IFR Planning complete', modes:['ifr']},
+      {text:'VFR Planning complete', modes:['nav']},
       {text:'Defects \u2014 Flying Order Book', type:'text'},
       'Tech log',
       {text:'Hours remaining', type:'text', numeric:true},
@@ -1420,12 +1440,13 @@ var CHECKLIST_DATA = [
       {text:'Safety equipment', type:'divider'},
       {text:'PLB', note:'NCO.IDE.A.170'},
       {text:'Dinghy', note:'NCO.IDE.A.175 \u00b7 A.180'},
-      {text:'GNSS specific (AFM supplements)', type:'divider'},
-      'RNAV LOI contingency',
-      {text:'PBN approvals in AFM match planned procedures (RNAV 5 / RNP APCH)', note:'NCO.OP.116 \u00b7 NCO.IDE.A.195 +'},
+      {text:'GNSS specific (AFM supplements)', type:'divider', modes:['ifr']},
+      {text:'RNAV LOI contingency', modes:['ifr']},
+      {text:'PBN approvals in AFM match planned procedures (RNAV 5 / RNP APCH)', note:'NCO.OP.116 \u00b7 NCO.IDE.A.195 +', modes:['ifr']},
       {text:'Oxygen', note:'NCO.OP.190 \u00b7 NCO.IDE.A.155'},
       {text:'De-ice / Anti-ice (not cleared for known icing?)', note:'NCO.OP.165 \u00b7 NCO.OP.170'},
       {text:'Mass & Balance', note:'NCO.GEN.105'},
+      {text:'Underload', type:'weight', hasLaw:true, lawKey:'2t'},
       {text:'Performance', note:'NCO.POL.110'}
     ] }
   ]},
@@ -1468,7 +1489,7 @@ var CHECKLIST_DATA = [
   { phase:'Ground', id:'atis', title:'ATIS', items: [
     { id:'atisgrp', text:'ATIS', type:'atis' }
   ]},
-  { phase:'Ground', id:'therest', title:'IFR', items: [
+  { phase:'Ground', id:'therest', title:'IFR', modes:['ifr'], items: [
     { id:'restgrp', text:'IFR', type:'group', children:[
       'ADF','VOR/ILS','DME','Stopwatch','Audio Panel check','Annunciator Check',
       'COM/NAV radios set',
@@ -1503,7 +1524,7 @@ var CHECKLIST_DATA = [
         'Problem on the ground or after departure',
         'Initial Altitude/Height restriction and Heading',
         'Wind | CAS | Noise Abatement | Wake | Threats',
-        {text:'IFR Departure Brief', note:'Review clearance, initial routing/altitude, and lost-comms procedure before taxi.'},
+        {text:'IFR Departure Brief', note:'Review clearance, initial routing/altitude, and lost-comms procedure before taxi.', modes:['ifr']},
         // Appended (index 17) so existing keys never shift; displayOrder puts it
         // right after Cockpit Scan. Linked to the IFR card's Obtain Clearance.
         {text:'Obtain Clearance', hasLaw:true, lawKey:'4b', prompt:true}
@@ -1515,7 +1536,7 @@ var CHECKLIST_DATA = [
       {text:'Landing', type:'timeNow'},
       {text:'On Blocks', type:'timeNow'},
       {text:'Stop SkyDemon'},
-      {text:'Flight plan closed if not automatically closed by tower', hasLaw:true, lawKey:'7a'},
+      {text:'Flight plan closed if not automatically closed by tower', hasLaw:true, lawKey:'7a', modes:['nav','ifr']},
       {text:'Logbook/tech log entries made if required', hasLaw:true, lawKey:'7d'},
       {text:'Tacho & Hobbs — End', type:'hobbsTacho'},
       {text:'Defects', prompt:true, note:'Review and record any defects in Post Flight.'},
@@ -1567,7 +1588,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
   PHASES.forEach(function(p){ SECTIONS[p] = []; });
   CHECKLIST_DATA.forEach(function(section){
     if(PHASES.indexOf(section.phase) === -1) return;
-    var sec = { id:section.id, title:section.title.replace(/&amp;/g,'&'), cards:[] };
+    var sec = { id:section.id, title:section.title.replace(/&amp;/g,'&'), cards:[], modes: section.modes || null, baseTitle: section.title.replace(/&amp;/g,'&'), modeTitle: section.modeTitle || null };
     section.items.forEach(function(item){
       var baseId = section.id+'.'+item.id;
       if(item.type === 'group' && item.children){
@@ -1581,12 +1602,13 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
           if(isObj && childDef.note){ child.note = childDef.note; }
           if(isObj && childDef.type === 'text'){ child.textEntry = true; }
           if(isObj && childDef.notes){ child.bulletNotes = true; }
-          if(isObj && childDef.expiry){ child.expiryKey = childDef.expiry; }
+          if(isObj && childDef.expiry){ child.expiryKey = childDef.expiry; if(childDef.reqToggle) child.reqToggle = true; }
           if(isObj && childDef.numeric){ child.numeric = true; }
           if(isObj && childDef.type === 'daVis'){ child.davis = true; }
           if(isObj && childDef.type === 'timeNow'){ child.timenow = true; }
           if(isObj && childDef.type === 'hobbsTacho'){ child.hobbstacho = true; }
           if(isObj && childDef.type === 'etobctot'){ child.etobctot = true; }
+          if(isObj && childDef.type === 'etobslot'){ child.etobslot = true; }
           if(isObj && childDef.type === 'code'){ child.codeEntry = true; }
           if(isObj && childDef.type === 'fuelQty'){ child.fuelQty = true; }
           if(isObj && childDef.uplift){ child.uplift = true; }
@@ -1595,6 +1617,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
           if(isObj && childDef.flashRed){ child.flashRed = true; }
           if(isObj && childDef.later){ child.later = true; }
           if(isObj && childDef.type === 'divider'){ child.divider = true; }
+          if(isObj && childDef.modes){ child.modes = childDef.modes; }
           return child;
         });
         var card = {
@@ -1605,6 +1628,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
           children: children
         };
         if(item.displayOrder) card.displayOrder = item.displayOrder;
+        card.baseOrder = item.displayOrder || null;
         if(item.hasLaw){ card.hasLaw = true; card.lawKey = item.id; }
         sec.cards.push(card);
         ALLCARDS[card.id] = card;
@@ -1625,6 +1649,60 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
     if(sec.cards.length) SECTIONS[section.phase].push(sec);
   });
 })();
+/* ============================================================
+   FLIGHT TYPE — Local / Navigation / IFR
+   Sections and items tagged with modes:[...] only show for those flight
+   types. Hidden items keep their place in storage (indices never shift)
+   and simply don't count towards progress while hidden.
+   ============================================================ */
+var FLIGHT_TYPES = [ {k:'local', label:'Local'}, {k:'nav', label:'Navigation'}, {k:'ifr', label:'IFR'} ];
+var ALL_SECTIONS = {};
+PHASES.forEach(function(p){ ALL_SECTIONS[p] = SECTIONS[p].slice(); });
+var __appliedType = null;
+function flightType(){
+  var t = (typeof STATE !== 'undefined' && STATE.flightDetails && STATE.flightDetails.type) || '';
+  if(!t){ try{ t = localStorage.getItem('cd_flight_type') || ''; }catch(e){} }
+  return (t === 'local' || t === 'nav' || t === 'ifr') ? t : 'nav';
+}
+function setFlightType(t){
+  if(!STATE.flightDetails) STATE.flightDetails = {};
+  STATE.flightDetails.type = t;
+  try{ localStorage.setItem('cd_flight_type', t); }catch(e){}
+  applyFlightType();
+  if(typeof flushSave === 'function') flushSave(); else if(typeof saveState === 'function') saveState();
+}
+function modeOk(o, t){ return !o.modes || o.modes.indexOf(t) !== -1; }
+function applyFlightType(){
+  var t = flightType();
+  if(t === __appliedType) return false;
+  var curId = (SECTIONS[curPhase] && SECTIONS[curPhase][curSectionIdx]) ? SECTIONS[curPhase][curSectionIdx].id : null;
+  PHASES.forEach(function(p){
+    ALL_SECTIONS[p].forEach(function(sec){ sec.title = (sec.modeTitle && sec.modeTitle[t]) || sec.baseTitle; });
+    SECTIONS[p] = ALL_SECTIONS[p].filter(function(sec){ return modeOk(sec, t); });
+  });
+  Object.keys(ALLCARDS).forEach(function(id){
+    var card = ALLCARDS[id];
+    if(card.type !== 'grouplist') return;
+    var any = false;
+    card.children.forEach(function(ch){ ch.off = !modeOk(ch, t); if(ch.modes) any = true; });
+    if(!any) return;
+    var base = card.baseOrder || card.children.map(function(_, k){ return k; });
+    card.displayOrder = base.filter(function(i){ return typeof i !== 'number' || !card.children[i].off; });
+  });
+  __appliedType = t;
+  if(typeof curPhase !== 'undefined' && SECTIONS[curPhase]){
+    var ni = SECTIONS[curPhase].findIndex(function(sec){ return sec.id === curId; });
+    curSectionIdx = ni >= 0 ? ni : 0;
+    if(typeof curCardIdx !== 'undefined' && ni < 0) curCardIdx = 0;
+  }
+  return true;
+}
+function flightTypeSwitchHtml(){
+  var t = flightType();
+  return '<div class="ftSwitch" role="radiogroup" aria-label="Flight type">'+
+    FLIGHT_TYPES.map(function(o){ return '<button type="button" role="radio" aria-checked="'+(o.k===t)+'" class="ftOpt'+(o.k===t?' on':'')+'" data-ft="'+o.k+'">'+o.label+'</button>'; }).join('')+
+  '</div>';
+}
 
 /* ============================================================
    STATE
@@ -1902,17 +1980,19 @@ var MIRROR_PAIRS = { 'therest.restgrp.12':'offblockspretakeoff.otpgrp.17', 'offb
 function groupChildResolved(card, i){
   var key = card.id+'.'+i;
   var child = card.children[i];
-  if(child.divider) return true;
+  if(child.divider || child.off) return true;
+  if(child.expiryKey) return expiryStatus(child.expiryKey).ok;
   if(child.timenow) return !!STATE.values[key];
   if(child.hobbstacho){ var v = STATE.values[key] || {}; return !!(v.tacho && v.hobbs); }
   if(child.etobctot) return !!(STATE.global.etob || STATE.global.ctot) || !!STATE.checked[key];
+  if(child.etobslot){ var fdS = STATE.flightDetails || {}; return !!(STATE.global.etob || fdS.slotFrom || fdS.slotTo) || !!STATE.checked[key]; }
   return !!STATE.checked[key];
 }
 function customItemResolved(card, idx){
   return !!STATE.checked[card.id+'.custom.'+idx];
 }
 function groupTotalCount(card){
-  var dividerCount = card.children.filter(function(c){ return c.divider; }).length;
+  var dividerCount = card.children.filter(function(c){ return c.divider || c.off; }).length;
   return (card.children.length - dividerCount) + (STATE.customItems[card.id]||[]).length;
 }
 function cardResolved(card){
@@ -1932,7 +2012,7 @@ function cardResolved(card){
   return false;
 }
 function groupChildDone(card){
-  var n = card.children.filter(function(c, i){ return !c.divider && groupChildResolved(card, i); }).length;
+  var n = card.children.filter(function(c, i){ return !c.divider && !c.off && groupChildResolved(card, i); }).length;
   var custom = STATE.customItems[card.id] || [];
   n += custom.filter(function(_, i){ return customItemResolved(card, i); }).length;
   return n;
@@ -1976,7 +2056,7 @@ var elPhaseRow = document.getElementById('phaseRow');
 function renderHeadingRow(){
   var elHeadingRow = document.getElementById('headingRow');
   elHeadingRow.innerHTML = '';
-  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="All apps" aria-label="All apps">&#8962;</a>');
+  elHeadingRow.insertAdjacentHTML('beforeend', '<a class="cdHome" href="home.html" title="Home — all apps" aria-label="Home"><span class="cdHomeI">&#8962;</span><span class="cdHomeT">Home</span></a>');
   // One large bar instead of tabs: it shows where you are and opens the
   // all-sections menu (the home screen of big tiles).
   var title = 'Menu', cnt = '';
@@ -2024,7 +2104,7 @@ function tickableIdx(card){
   var out = [];
   card.children.forEach(function(ch, i){
     if(card.displayOrder && card.displayOrder.indexOf(i) === -1) return;   // hidden item
-    if(!(ch.divider || ch.timenow || ch.hobbstacho)) out.push(i);
+    if(!(ch.divider || ch.timenow || ch.hobbstacho || ch.expiryKey)) out.push(i);
   });
   return out;
 }
@@ -2088,11 +2168,11 @@ function homeInfoHtml(){
     row('SLOT (UTC)', slot) +
     row('FUEL ON BOARD', fob!=null && !isNaN(fob) ? fmtFuel(fob) : '') +
     row('ENDURANCE', enduranceTxt) +
-    row('DA / PA', dapaTxt) +
     '<div class="hiRow hiWide">'+'<span class="hiK">TIMES (UTC)</span><span class="hiV">'+escapeHtml(timesTxt||'\u2014')+(blk!=null||air!=null ? escapeHtml(' \u00b7 Blk '+(blk!=null?decToHM(blk):'\u2014')+' Air '+(air!=null?decToHM(air):'\u2014')) : '')+'</span></div>'+
   '</div>';
 }
 function renderHome(){
+  applyFlightType();
   var el = document.getElementById('homeView');
   var cols = window.innerWidth >= 700 ? 3 : 2;
   var html = '';
@@ -2122,7 +2202,10 @@ function renderHome(){
     var rows = Math.max(1, Math.ceil(count / cols * 10) / 10);
     html += '<div class="homeBand '+band.cls+'" style="flex:'+rows+' 1 0"><div class="homeBandHead">'+band.label+'</div><div class="homeGrid">'+tiles+'</div></div>';
   });
-  el.innerHTML = html;
+  el.innerHTML = flightTypeSwitchHtml() + html;
+  Array.prototype.forEach.call(el.querySelectorAll('.ftOpt'), function(b){
+    b.addEventListener('click', function(){ setFlightType(b.getAttribute('data-ft')); renderHome(); });
+  });
   fitHomeTiles(el);
   Array.prototype.forEach.call(el.querySelectorAll('.homeTile'), function(b){
     var ph = b.getAttribute('data-phase'), si = parseInt(b.getAttribute('data-sec'),10);
@@ -2167,7 +2250,7 @@ function tickAllSection(sec){
   sec.cards.forEach(function(card){
     if(card.type === 'grouplist'){
       card.children.forEach(function(ch, i){
-        if(ch.divider || ch.timenow || ch.hobbstacho) return;
+        if(ch.divider || ch.off || ch.timenow || ch.hobbstacho || ch.expiryKey) return;
         var key = card.id+'.'+i;
         if(STATE.checked[key] === 'go' || STATE.checked[key] === 'na') return;
         STATE.checked[key] = 'go';
@@ -2273,6 +2356,7 @@ var elPhaseDoneSub = document.getElementById('phaseDoneSub');
 var elSwitchBank = document.getElementById('switchBank');
 
 function render(){
+  applyFlightType();
   renderHeadingRow();
   renderPhaseRow();
   renderSectionRow();
@@ -2454,11 +2538,11 @@ function renderCard(card){
         return;
       }
       // Hidden completed rows keep their place (invisible), so nothing ever moves.
-      var ghost = STATE.hideCompleted && groupChildResolved(card, i) && !__visitKeep[i];
+      var ghost = STATE.hideCompleted && !child.expiryKey && groupChildResolved(card, i) && !__visitKeep[i];
       if(!ghost){ __visitKeep[i] = true; shownCount++; }
       var s = STATE.checked[card.id+'.'+i];
       var lawId = 'grLaw'+i;
-      var noTick = child.timenow || child.hobbstacho;
+      var noTick = child.timenow || child.hobbstacho || child.expiryKey;
       var rightControl;
       if(child.timenow){
         var tv = STATE.values[card.id+'.'+i];
@@ -2480,7 +2564,7 @@ function renderCard(card){
       var isNext = !nextMarked && !groupChildResolved(card, i);
       if(isNext) nextMarked = true;
       var expSt = child.expiryKey ? expiryStatus(child.expiryKey) : null;
-      html += '<div class="groupRow'+(ghost?' ghostRow':'')+(child.prompt?' promptRow':'')+(flashNow?' flashRed':'')+(isNext && !ghost?' nextUp':'')+(expSt && expSt.red ? ' expiryRed' : '')+'">'+
+      html += '<div class="groupRow'+(ghost?' ghostRow':'')+(child.prompt?' promptRow':'')+(flashNow?' flashRed':'')+(isNext && !ghost?' nextUp':'')+(expSt && expSt.red ? ' expiryRed' : '')+(expSt && expSt.ok && !expSt.red ? ' expiryOk' : '')+'">'+
         '<div class="grTop">'+
           '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
           rightControl+
@@ -2498,7 +2582,9 @@ function renderCard(card){
         })() : '')+
         (child.keypad && !child.unitToggle ? '<button type="button" class="grKeypadBtn" data-i="'+i+'" style="width:100%;margin-top:8px;padding:9px 10px;font-size:16px;border-radius:8px;text-align:right;font-family:-apple-system,BlinkMacSystemFont,\'SF Pro Text\',\'SF Pro Display\',\'Helvetica Neue\',Arial,sans-serif;font-weight:700;background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer">'+(((STATE.values[card.id+'.'+i]||{}).val) ? escapeHtml((STATE.values[card.id+'.'+i]||{}).val)+' '+child.unit : 'value ('+child.unit+')')+'</button>' : '')+
         (child.textEntry ? '<input type="text" class="grKeypad" data-i="'+i+'" placeholder="value" value="'+escapeHtml((STATE.values[card.id+'.'+i]||{}).val||'')+'"/>' : '')+
-        (child.expiryKey ? '<div class="grExpiryRow"><input type="date" class="grExpiry" data-k="'+child.expiryKey+'" value="'+escapeHtml(expSt.date)+'"/><span class="grExpiryMsg">'+escapeHtml(expSt.msg)+'</span></div>' : '')+
+        (child.expiryKey ? '<div class="grExpiryRow">'+
+          (child.reqToggle ? '<div class="grReq" data-k="'+child.expiryKey+'"><span>Required</span><button type="button" data-v="yes" class="'+(expSt.notReq?'':'on')+'">Yes</button><button type="button" data-v="no" class="'+(expSt.notReq?'on':'')+'">No</button></div>' : '')+
+          '<input type="date" class="grExpiry" data-k="'+child.expiryKey+'" value="'+escapeHtml(expSt.date)+'"'+(expSt.notReq?' style="display:none"':'')+'/><span class="grExpiryMsg">'+escapeHtml(expSt.msg)+'</span></div>' : '')+
         (child.bulletNotes ? '<textarea class="grNotes" data-i="'+i+'" rows="2" placeholder="Notes\u2026" autocomplete="off" autocorrect="off" spellcheck="false">'+escapeHtml((STATE.values[card.id+'.'+i+'.notes']||{}).val||'')+'</textarea>' : '')+
         (child.davis ? '<div class="grDaVisRow">'+
           '<button type="button" class="grDa grDaVisBtn" data-i="'+i+'" data-kind="da">'+((STATE.values[card.id+'.'+i]||{}).da||'DA (ft)')+'</button>'+
@@ -2512,6 +2598,11 @@ function renderCard(card){
           '<button type="button" class="grEtob grEtobCtotBtn" data-kind="etob">'+(STATE.global.etob?escapeHtml(STATE.global.etob):'ETOB')+'</button>'+
           '<button type="button" class="grCtot grEtobCtotBtn" data-kind="ctot">'+(STATE.global.ctot?escapeHtml(STATE.global.ctot):'CTOT')+'</button>'+
         '</div>' : '')+
+        (child.etobslot ? (function(){ var fdS = STATE.flightDetails || {}; var sl = (fdS.slotFrom || fdS.slotTo) ? (fdS.slotFrom||'?')+'\u2013'+(fdS.slotTo||'?') : 'Circuit slot';
+          return '<div class="grDaVisRow">'+
+          '<button type="button" class="grEtob grEtobCtotBtn" data-kind="etob">'+(STATE.global.etob?escapeHtml(STATE.global.etob):'ETOB')+'</button>'+
+          '<button type="button" class="grCtot grEtobCtotBtn" data-kind="slot">'+escapeHtml(sl)+'</button>'+
+        '</div>'; })() : '')+
         (child.codeEntry ? '<div class="grCodeRow">'+
           '<select class="grCodeSelect" data-i="'+i+'">'+
             '<option value="">Select code&hellip;</option>'+
@@ -2655,8 +2746,18 @@ function renderCard(card){
       inp.addEventListener('change', function(){
         var all = loadExpiries(); all[inp.getAttribute('data-k')] = inp.value; saveExpiries(all);
         var st = expiryStatus(inp.getAttribute('data-k'));
-        var row = inp.closest('.groupRow'); if(row) row.classList.toggle('expiryRed', st.red);
+        var row = inp.closest('.groupRow'); if(row){ row.classList.toggle('expiryRed', st.red); row.classList.toggle('expiryOk', st.ok && !st.red); }
         var msg = row && row.querySelector('.grExpiryMsg'); if(msg) msg.textContent = st.msg;
+        updateGroupProgress();
+        try{ if(homeOpen) renderHome(); }catch(e){}
+      });
+    });
+    // Class 1 medical: Required Yes / No. "No" makes the row green with no date needed.
+    elCard.querySelectorAll('.grReq button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.parentNode.getAttribute('data-k');
+        var all = loadExpiries(); all[k+'Req'] = b.getAttribute('data-v'); saveExpiries(all);
+        renderCard(card); updateGroupProgress();
         try{ if(homeOpen) renderHome(); }catch(e){}
       });
     });
@@ -2749,6 +2850,21 @@ function renderCard(card){
     elCard.querySelectorAll('.grEtobCtotBtn').forEach(function(btn){
       btn.addEventListener('click', function(){
         var kind = btn.getAttribute('data-kind');
+        if(kind === 'slot'){
+          // Circuit slot = the flight's Slot From / To (same as Flight Details and the home screen).
+          if(!STATE.flightDetails) STATE.flightDetails = {};
+          var fdS = STATE.flightDetails;
+          openTimeKeypad(fdS.slotFrom||'', function(a){
+            fdS.slotFrom = a;
+            openTimeKeypad(fdS.slotTo||'', function(b){
+              fdS.slotTo = b;
+              saveState(); renderCard(card); buildAnnunFor(curSection()); updateGroupProgress(); updateCountdown();
+              var st2 = sectionTotals(curSection()); elDoneCount.textContent = st2.done;
+              renderResults(); renderCalculations();
+            }, 'Circuit slot \u2014 to (UTC)');
+          }, 'Circuit slot \u2014 from (UTC)');
+          return;
+        }
         var current = kind==='etob' ? (STATE.global.etob||'') : (STATE.global.ctot||'');
         openTimeKeypad(current, function(v){
           STATE.global[kind] = v;
@@ -3324,25 +3440,11 @@ function dapaSentence(d){
 }
 function dapaFmt(n){ return n === null ? '\u2014' : n.toLocaleString()+' ft'; }
 function renderDapaHtml(){
-  var c = STATE.values[DAPA_KEY];
-  if(c === undefined){
-    c = { qnh: latestAtisQnh() || '', oat: atisOatSeed(), height: '', fzl: '' };
-    STATE.values[DAPA_KEY] = c; saveState();
-  }
-  var d = dapaCalc(c);
+  // Only the max drift box is kept here (the PA/DA calculator was removed).
   return '<div class="dapaBox">'+
     '<div class="dapaGrid">'+
-      '<div><label>QNH (hPa)</label><input type="text" inputmode="decimal" id="dapaQnh" value="'+escapeHtml(c.qnh||'')+'" placeholder="1013"/></div>'+
-      '<div><label>OAT (\u00b0C)</label><input type="text" inputmode="decimal" id="dapaOat" value="'+escapeHtml(c.oat||'')+'" placeholder="15"/></div>'+
-      '<div><label>Height AMSL (ft)</label><input type="text" inputmode="decimal" id="dapaHt" value="'+escapeHtml(c.height||'')+'" placeholder="elev / alt"/></div>'+
-      '<div><label>Min alt AMSL (ft)</label><input type="text" inputmode="numeric" id="dapaMin" value="'+escapeHtml(STATE.minAlt||'')+'" placeholder="tap to set"/></div>'+
-      '<div><label>Wind (dir/speed)</label><input type="text" inputmode="text" id="dapaWind" value="'+escapeHtml(STATE.wind||'')+'" placeholder="270/15"/></div>'+
       '<div><label>Max drift (\u00b0)</label><input type="text" inputmode="numeric" id="dapaDrift" value="'+escapeHtml(STATE.maxDrift||'')+'" placeholder="tap to set"/></div>'+
-      '<div><label>Lowest freezing lvl AMSL (ft)</label><input type="text" inputmode="numeric" id="dapaFzl" value="'+escapeHtml(c.fzl||'')+'" placeholder="shown as FZ in top bar"/></div>'+
     '</div>'+
-    '<div class="dapaSentence" id="dapaSentence">'+dapaSentence(d)+'</div>'+
-    '<div class="dapaOut"><span>PA <span id="dapaPa">'+dapaFmt(d.pa)+'</span></span><span>DA <span id="dapaDa">'+dapaFmt(d.da)+'</span></span></div>'+
-    '<div class="dapaNote">PA = height + (1013 \u2212 QNH) \u00d7 27 ft. DA = PA + 120 \u00d7 (OAT \u2212 ISA). Planning estimate only.</div>'+
   '</div>';
 }
 // Tap-to-enter "calculator" fields: the box becomes read-only (no iOS keyboard) and opens the
@@ -3377,31 +3479,14 @@ function padWind(inp){
   });
 }
 function wireDapa(card){
-  var q = document.getElementById('dapaQnh'), o = document.getElementById('dapaOat'), h = document.getElementById('dapaHt'), mn = document.getElementById('dapaMin'), fz = document.getElementById('dapaFzl'), wd = document.getElementById('dapaWind'), dr = document.getElementById('dapaDrift');
-  if(!q || !o || !h || !mn || !fz || !wd || !dr) return;
-  function refresh(){
-    STATE.minAlt = mn.value.trim();
-    var nw = normWind(wd.value);
-    if(nw || !wd.value.trim()) STATE.wind = nw;
-    wd.style.borderColor = (!nw && wd.value.trim()) ? '#dc2626' : '';
+  var dr = document.getElementById('dapaDrift');
+  if(!dr) return;
+  dr.addEventListener('input', function(){
     STATE.maxDrift = dr.value.trim();
-    var c = STATE.values[DAPA_KEY] = { qnh:q.value.trim(), oat:o.value.trim(), height:h.value.trim(), fzl:fz.value.trim() };
-    saveState();
-    updateCountdown();
-    var d = dapaCalc(c);
-    document.getElementById('dapaSentence').textContent = dapaSentence(d);
-    document.getElementById('dapaPa').textContent = dapaFmt(d.pa);
-    document.getElementById('dapaDa').textContent = dapaFmt(d.da);
-  }
-  [q,o,h,mn,fz,wd,dr].forEach(function(el){ el.addEventListener('input', refresh); });
-  padField(q,  { title:'QNH', digits:4, suffix:'hPa', min:900, max:1100, allowEmpty:true });
-  padField(o,  { title:'OAT', digits:2, decimalPlaces:1, allowNeg:true, suffix:'\u00b0C', min:-60, max:60, allowEmpty:true });
-  padField(h,  { title:'Height AMSL', digits:5, suffix:'ft', allowEmpty:true });
-  padField(mn, { title:'Min alt AMSL', digits:5, suffix:'ft', allowEmpty:true });
+    saveState(); updateCountdown();
+    try{ renderMinAltBar(); }catch(e){}
+  });
   padField(dr, { title:'Max drift', digits:2, suffix:'\u00b0', allowEmpty:true });
-  padField(fz, { title:'Freezing level AMSL', digits:5, suffix:'ft', allowEmpty:true });
-  padWind(wd);
-  wd.addEventListener('change', function(){ var n = normWind(wd.value); if(n){ wd.value = n; wd.style.borderColor=''; } });
 }
 function renderClearancesHtml(){
   var v = STATE.values[CLR_KEY];
@@ -3863,8 +3948,10 @@ var EXPIRY_KEY = 'checkdeck_expiry_v1';
 function loadExpiries(){ try{ return JSON.parse(localStorage.getItem(EXPIRY_KEY) || '{}') || {}; }catch(e){ return {}; } }
 function saveExpiries(o){ try{ localStorage.setItem(EXPIRY_KEY, JSON.stringify(o)); }catch(e){} }
 function expiryStatus(k){
-  var d = loadExpiries()[k] || '';
-  if(!d) return { date:'', red:false, msg:'Set expiry date' };
+  var all = loadExpiries();
+  if(all[k+'Req'] === 'no') return { date:all[k]||'', red:false, ok:true, notReq:true, msg:'Not required' };
+  var d = all[k] || '';
+  if(!d) return { date:'', red:false, ok:false, msg:'Set expiry date' };
   var p = d.split('-'); var exp = new Date(+p[0], +p[1]-1, +p[2]);
   var today = new Date(); today.setHours(0,0,0,0);
   var limit = new Date(today); limit.setMonth(limit.getMonth() + 3);
@@ -3872,7 +3959,7 @@ function expiryStatus(k){
   var msg = days < 0 ? 'EXPIRED ' + (-days) + ' day' + (days === -1 ? '' : 's') + ' ago'
           : days === 0 ? 'Expires today'
           : days + ' day' + (days === 1 ? '' : 's') + ' left';
-  return { date:d, red: exp <= limit, msg: msg };
+  return { date:d, red: exp <= limit, ok: days >= 0, msg: msg };
 }
 function anyExpiryRed(){ return ['sep','ir','fi','class1','class2','airside'].some(function(k){ return expiryStatus(k).red; }); }
 
@@ -4087,7 +4174,7 @@ function renderAtisHtml(){
 // you type (e.g. typing "1230" displays "12:30" live), matching the
 // digit-slot style of every other picker instead of two separate
 // dropdowns.
-function openTimeKeypad(currentValue, onDone){
+function openTimeKeypad(currentValue, onDone, title){
   var ov = document.createElement('div');
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px';
   var box = document.createElement('div');
@@ -4123,7 +4210,7 @@ function openTimeKeypad(currentValue, onDone){
     document.body.removeChild(ov);
   }
   box.innerHTML =
-    '<div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-family:-apple-system,BlinkMacSystemFont,\'SF Pro Text\',\'SF Pro Display\',\'Helvetica Neue\',Arial,sans-serif">Time (UTC)</div>'+
+    '<div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-family:-apple-system,BlinkMacSystemFont,\'SF Pro Text\',\'SF Pro Display\',\'Helvetica Neue\',Arial,sans-serif">'+escapeHtml(title || 'Time (UTC)')+'</div>'+
     '<div style="text-align:center;padding:18px 12px;background:rgba(30,58,138,.05);border-radius:9px;margin-bottom:14px;font-family:-apple-system,BlinkMacSystemFont,\'SF Pro Text\',\'SF Pro Display\',\'Helvetica Neue\',Arial,sans-serif;font-size:32px;font-weight:700"><span id="tk-display">'+fmt()+'</span></div>'+
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">'+
       '<button class="tk-k" data-k="1">1</button><button class="tk-k" data-k="2">2</button><button class="tk-k" data-k="3">3</button>'+
@@ -4996,7 +5083,7 @@ function markAllGroup(card, m){
   // shouldn't silently overwrite something already marked N/A (and vice
   // versa for "ALL N/A"); those decisions stand until changed by hand.
   card.children.forEach(function(child, i){
-    if(child.divider) return;
+    if(child.divider || child.off || child.expiryKey) return;
     var key = card.id+'.'+i;
     if(!STATE.checked[key]) STATE.checked[key] = m;
   });
@@ -5201,7 +5288,7 @@ function renderFlightHistoryContent(doc, scale){
       var tE = (h.full.values['airborne.airbornegrp.6']||{}).tacho;
       var hS = (h.full.values['start.startgrp.1']||{}).hobbs;
       var hE = (h.full.values['airborne.airbornegrp.6']||{}).hobbs;
-      tachoDur = (tS && tE) ? Math.round((parseFloat(tE)-parseFloat(tS))*10)/10 : null;
+      tachoDur = meterDiff(tS, tE);
       hobbsDur = (hS && hE) ? Math.round((parseFloat(hE)-parseFloat(hS))*10)/10 : null;
     }
     var vals = {
@@ -5210,7 +5297,7 @@ function renderFlightHistoryContent(doc, scale){
       blockTime: h.blockTime!=null?(decToHM(h.blockTime)+' '+h.blockTime.toFixed(1)):'--',
       takeoff: h.takeoff||'--', landing: h.landing||'--',
       airTime: h.airTime!=null?(decToHM(h.airTime)+' '+h.airTime.toFixed(1)):'--',
-      tachoTime: tachoDur!=null?(decToHM(tachoDur)+' '+tachoDur.toFixed(1)):'--',
+      tachoTime: meterTxt(tachoDur),
       hobbsTime: hobbsDur!=null?(decToHM(hobbsDur)+' '+hobbsDur.toFixed(1)):'--'
     };
     cols.forEach(function(c){
@@ -5449,6 +5536,7 @@ function importAllDataFromJson(text){
     var ex = loadExpiries();
     Object.keys(data.expiries).forEach(function(k){
       var v = data.expiries[k];
+      if(/Req$/.test(k) && (v === 'yes' || v === 'no')){ if(ex[k] !== v){ ex[k] = v; expUpdated++; } return; }
       if(typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
       if(!ex[k] || v > ex[k]){ ex[k] = v; expUpdated++; }
     });
@@ -5576,7 +5664,7 @@ function renderPostFlightContent(doc, scale){
   var tachoEndV = STATE.values['airborne.airbornegrp.6'] || {};
   var blockTime = timeDiffCalc(chocksOff, chocksOn);
   var airTime = timeDiffCalc(takeoff, landing);
-  var tachoTime = (tachoStartV.tacho && tachoEndV.tacho) ? Math.round((parseFloat(tachoEndV.tacho)-parseFloat(tachoStartV.tacho))*10)/10 : null;
+  var tachoTime = meterDiff(tachoStartV.tacho, tachoEndV.tacho);
   var hobbsTime = (tachoStartV.hobbs && tachoEndV.hobbs) ? Math.round((parseFloat(tachoEndV.hobbs)-parseFloat(tachoStartV.hobbs))*10)/10 : null;
 
   heading('Times');
@@ -6426,6 +6514,13 @@ function collectDataEntries(cards, seenGlobal){
         if(parts2.length) entries.push({label:child.text, value:parts2.join(', ')});
       } else if(child.timenow){
         if(vObj) entries.push({label:child.text, value:vObj+' UTC'});
+      } else if(child.etobslot){
+        var fdS = STATE.flightDetails || {};
+        if(!child.off && (STATE.global.etob || fdS.slotFrom || fdS.slotTo) && !seenGlobal.etobslot){
+          seenGlobal.etobslot = true;
+          var ps=[]; if(STATE.global.etob) ps.push('ETOB '+STATE.global.etob+' UTC'); if(fdS.slotFrom || fdS.slotTo) ps.push('Circuit slot '+(fdS.slotFrom||'?')+'\u2013'+(fdS.slotTo||'?')+' UTC');
+          entries.push({label:child.text, value:ps.join(', ')});
+        }
       } else if(child.etobctot){
         if((STATE.global.etob || STATE.global.ctot) && !seenGlobal.etobctot){
           seenGlobal.etobctot = true;
@@ -6703,9 +6798,22 @@ function enduranceRemainingCalc(){
 function hmHrs(d){ return decToHM(d)+' hrs ('+d.toFixed(1)+')'; }
 // "1:36 (1.6)" — H:MM plus decimal hours.
 function hmDec(d){
+  if(d && typeof d === 'object') return decToHM(d.v)+' ('+d.v.toFixed(d.dp)+')';
   if(d===null||d===undefined||isNaN(d)) return '--';
   return decToHM(d)+' ('+d.toFixed(1)+')';
 }
+// Tacho difference: not rounded — kept to the same number of decimals as
+// the readings typed in (at least one), e.g. 1234.56 -> 1235.83 = 1.27.
+// Returns {v, dp} or null when either reading is missing.
+function meterDiff(a, b){
+  if(!a || !b) return null;
+  var x = parseFloat(a), y = parseFloat(b);
+  if(isNaN(x) || isNaN(y)) return null;
+  function dp(t){ t = String(t).trim(); var i = t.indexOf('.'); return i < 0 ? 0 : t.length - i - 1; }
+  var n = Math.max(1, dp(a), dp(b)), f = Math.pow(10, n);
+  return { v: Math.round((y - x) * f) / f, dp: n };
+}
+function meterTxt(m, sep){ return m ? decToHM(m.v)+(sep||' ')+m.v.toFixed(m.dp) : '--'; }
 function decToHM(d){
   if(d===null||d===undefined||isNaN(d)) return '--';
   var h=Math.floor(d), m=Math.round((d-h)*60);
@@ -7035,7 +7143,7 @@ function updateCountdown(){
   }
   // Lowest expected freezing level (from the DA / PA card), shown as an
   // altitude AMSL, e.g. FZ 4,500 ft.
-  var fzl = parseFloat(String((STATE.values['dapa.dapagrp.calc']||{}).fzl||'').replace(/,/g,''));
+  var fzl = NaN; // freezing level entry was removed with the DA / PA calculator
   if(!isNaN(fzl) && fzl >= 0){
     parts.push('<span class="cdT fz">FZ '+Math.round(fzl).toLocaleString()+' ft</span>');
   }
@@ -7100,7 +7208,7 @@ function renderCalculations(){
 
   var blockTime = timeDiffCalc(chocksOff, chocksOn);
   var airTime = timeDiffCalc(takeoff, landing);
-  var tachoTime = (tachoStartV.tacho && tachoEndV.tacho) ? Math.round((parseFloat(tachoEndV.tacho)-parseFloat(tachoStartV.tacho))*10)/10 : null;
+  var tachoTime = meterDiff(tachoStartV.tacho, tachoEndV.tacho);
   var hobbsTime = (tachoStartV.hobbs && tachoEndV.hobbs) ? Math.round((parseFloat(tachoEndV.hobbs)-parseFloat(tachoStartV.hobbs))*10)/10 : null;
 
   function timeRow(label, fromV, toV, val){
@@ -7277,10 +7385,10 @@ function renderCalculations(){
         var tE = (h.full.values['airborne.airbornegrp.6']||{}).tacho;
         var hS = (h.full.values['start.startgrp.1']||{}).hobbs;
         var hE = (h.full.values['airborne.airbornegrp.6']||{}).hobbs;
-        var tachoDur = (tS && tE) ? Math.round((parseFloat(tE)-parseFloat(tS))*10)/10 : null;
+        var tachoDur = meterDiff(tS, tE);
         var hobbsDur = (hS && hE) ? Math.round((parseFloat(hE)-parseFloat(hS))*10)/10 : null;
         var bits = [];
-        if(tS || tE) bits.push('Tacho '+(tS||'\u2014')+'\u2192'+(tE||'\u2014')+(tachoDur!=null?' = '+decToHM(tachoDur)+' hrs ('+tachoDur.toFixed(1)+')':''));
+        if(tS || tE) bits.push('Tacho '+(tS||'\u2014')+'\u2192'+(tE||'\u2014')+(tachoDur?' = '+decToHM(tachoDur.v)+' hrs ('+tachoDur.v.toFixed(tachoDur.dp)+')':''));
         if(hS || hE) bits.push('Hobbs '+(hS||'\u2014')+'\u2192'+(hE||'\u2014')+(hobbsDur!=null?' = '+decToHM(hobbsDur)+' hrs ('+hobbsDur.toFixed(1)+')':''));
         if(bits.length) tachoHobbsLine = '<div class="savedFlightSub" style="margin-top:-4px">'+bits.join(' \u00b7 ')+'</div>';
       }
