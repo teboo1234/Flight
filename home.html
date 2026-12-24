@@ -52,6 +52,16 @@
   .ico img{width:100%;height:100%;object-fit:cover;display:block}
   .name{font-weight:700;font-size:17px}
   .desc{color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.3}
+  .ftBox{margin:4px 0 14px}
+  .ftHead{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 2px 6px}
+  .ftHead small{font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px}
+  .ftSwitch{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:14px;background:#e2e8f0;box-shadow:inset 0 1px 2px rgba(15,23,42,.08)}
+  .ftOpt{height:48px;border:none;border-radius:11px;background:transparent;color:#475569;font:800 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .ftOpt.on{background:#fff;color:#0f172a;box-shadow:0 1px 4px rgba(15,23,42,.2)}
+  .ftOpt[data-ft="local"].on{color:#047857} .ftOpt[data-ft="nav"].on{color:#b45309} .ftOpt[data-ft="ifr"].on{color:#0369a1}
+  a.app.ftDim{opacity:.5}
+  a.app .ftNote{display:none;margin-top:3px;font-size:12px;font-weight:800;color:#b45309}
+  a.app.ftDim .ftNote{display:block}
   footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
 
   /* touch responsiveness + system font (as index.html v134) */
@@ -67,6 +77,15 @@
   <div class="sub">Flight instruction apps &amp; references</div>
 </header>
 
+<div class="ftBox">
+  <div class="ftHead">Flight type <small>applies to every page</small></div>
+  <div class="ftSwitch" role="radiogroup" aria-label="Flight type">
+    <button type="button" role="radio" class="ftOpt" data-ft="local">Local</button>
+    <button type="button" role="radio" class="ftOpt" data-ft="nav">Navigation</button>
+    <button type="button" role="radio" class="ftOpt" data-ft="ifr">IFR</button>
+  </div>
+</div>
+
 <h2>Flight day</h2>
 <div class="grid">
   <a class="app" href="brief.html" style="--c:var(--violet)">
@@ -77,9 +96,9 @@
     <div class="ico"><img src="icon-192.png" alt="" onerror="this.replaceWith('FL')"/></div>
     <div><div class="name">Flight</div><div class="desc">Flight-day checklist — pre-flight, airborne, post-flight</div></div>
   </a>
-  <a class="app" href="ifr.html" style="--c:var(--sky)">
+  <a class="app" id="ifrTile" href="ifr.html" style="--c:var(--sky)">
     <div class="ico"><img src="ifr-icon-192.png" alt="" onerror="this.replaceWith('IFR')"/></div>
-    <div><div class="name">IFR Planning</div><div class="desc">IFR planning checklist with Part-NCO / SERA links</div></div>
+    <div><div class="name">IFR Planning</div><div class="desc">IFR planning checklist with Part-NCO / SERA links</div><div class="ftNote">IFR flights only</div></div>
   </a>
   <a class="app" href="plan.html" style="--c:var(--em)">
     <div class="ico">PL</div>
@@ -220,6 +239,27 @@ button:active, [role="button"]:active, .homeTile:active{ filter:brightness(.93);
       e.preventDefault(); e.stopImmediatePropagation(); synthTarget = null;
     }
   }, true);
+})();
+</script>
+<script>
+// Flight type: Local / Navigation / IFR. Stored once here and read by
+// Flight, Briefing and IFR Planning, which show only what that type needs.
+(function(){
+  var KEY = 'cd_flight_type';
+  function get(){ var t = ''; try{ t = localStorage.getItem(KEY) || ''; }catch(e){} return /^(local|nav|ifr)$/.test(t) ? t : 'nav'; }
+  function show(){
+    var t = get();
+    Array.prototype.forEach.call(document.querySelectorAll('.ftOpt'), function(b){
+      var on = b.getAttribute('data-ft') === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+    });
+    var it = document.getElementById('ifrTile'); if(it) it.classList.toggle('ftDim', t !== 'ifr');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.ftOpt'), function(b){
+    b.addEventListener('click', function(){ try{ localStorage.setItem(KEY, b.getAttribute('data-ft')); }catch(e){} show(); });
+  });
+  window.addEventListener('storage', function(e){ if(e.key === KEY) show(); });
+  window.addEventListener('pageshow', show);
+  show();
 })();
 </script>
 </body>

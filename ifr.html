@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="CheckDeck"/>
-<title>CheckDeck IFR v12 — IFR Flight Planning</title>
+<title>CheckDeck IFR v14 — IFR Flight Planning</title>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
      web manifest above has historically been incomplete, so this is the
@@ -649,12 +649,22 @@ body{ font-weight:500; }
 .groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
 .groupList{ position:relative; }
 .allHiddenNote.allHiddenOver{ position:absolute; top:0; left:0; right:0; z-index:2; }
+.srcB{ display:inline-block; vertical-align:2px; margin-left:5px; padding:1px 4px 0; border-radius:4px; font:800 9.5px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; letter-spacing:.04em; color:#fff; opacity:.85; }
+.srcB.sd{ background:#1e3a8a; } .srcB.aw{ background:#0284c7; }
+.ftChip{ flex:0 0 auto; display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin:0 0 8px; padding:6px 12px; border-radius:10px; background:#f1f5f9; border:1.5px solid #cbd5e1; text-decoration:none; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; }
+.ftChip span{ font-size:10.5px; font-weight:800; letter-spacing:.08em; color:#64748b; }
+.ftChip b{ font-size:15px; font-weight:800; }
+.ftChip i{ font-style:normal; font-size:12.5px; font-weight:800; color:#b45309; }
+.ftChip em{ margin-left:auto; font-style:normal; font-size:12px; font-weight:700; color:#0369a1; }
+.ftChip.ft-local{ border-color:#047857; background:#fffbeb; } .ftChip.ft-local b{ color:#047857; }
+.ftChip.ft-nav{ border-color:#b45309; background:#fffbeb; } .ftChip.ft-nav b{ color:#b45309; }
+.ftChip.ft-ifr{ border-color:#0369a1; } .ftChip.ft-ifr b{ color:#0369a1; }
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v12</div>
+  <div id="versionBadge">v14</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -3068,6 +3078,22 @@ function fitHomeTiles(root){
   run();
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(homeOpen) run(); });
 }
+// Flight type is set on the Home screen. This whole app is for IFR flights,
+// so for Local / Navigation it just says so (nothing is hidden).
+var FLIGHT_TYPES = { local:'Local', nav:'Navigation', ifr:'IFR' };
+function flightType(){ var t = ''; try{ t = localStorage.getItem('cd_flight_type') || ''; }catch(e){} return FLIGHT_TYPES[t] ? t : 'nav'; }
+function flightTypeChipHtml(){
+  var t = flightType();
+  return '<a class="ftChip ft-'+t+'" href="home.html" title="Change the flight type on the Home screen"><span>FLIGHT TYPE</span><b>'+FLIGHT_TYPES[t]+'</b>'+
+    (t === 'ifr' ? '' : '<i>IFR planning not needed</i>')+'<em>change on Home \u203a</em></a>';
+}
+(function(){
+  var last = null;
+  function recheck(){ var t = flightType(); if(last !== null && t !== last){ try{ if(homeOpen) renderHome(); }catch(e){} } last = t; }
+  window.addEventListener('storage', function(e){ if(!e || e.key === 'cd_flight_type') recheck(); });
+  window.addEventListener('pageshow', recheck); window.addEventListener('focus', recheck);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) recheck(); });
+})();
 function renderHome(){
   var el = document.getElementById('homeView');
   var cols = window.innerWidth >= 700 ? 3 : 2;
@@ -3097,7 +3123,7 @@ function renderHome(){
     var rows = Math.max(1, Math.ceil(count / cols));
     html += '<div class="homeBand '+band.cls+'" style="flex:'+rows+' 1 0"><div class="homeBandHead">'+band.label+'</div><div class="homeGrid">'+tiles+'</div></div>';
   });
-  el.innerHTML = html;
+  el.innerHTML = flightTypeChipHtml() + html;
   fitHomeTiles(el);
   Array.prototype.forEach.call(el.querySelectorAll('.homeTile'), function(b){
     var ph = b.getAttribute('data-phase'), si = parseInt(b.getAttribute('data-sec'),10);
@@ -3456,7 +3482,7 @@ function renderCard(card){
       if(isNext) nextMarked = true;
       html += '<div class="groupRow'+(ghost?' ghostRow':'')+(child.prompt?' promptRow':'')+(flashNow?' flashRed':'')+(isNext && !ghost?' nextUp':'')+'">'+
         '<div class="grTop">'+
-          '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
+          '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+srcBadges(card, child)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
           rightControl+
         '</div>'+
         (child.note ? '<div class="grNote">'+escapeHtml(child.note)+'</div>' : '')+
@@ -5691,6 +5717,13 @@ function renderFuelPlanHtml(cardId){
 function fmtVal(vFt, unit){
   if(unit==='FL') return 'FL'+('00'+Math.round(vFt/100)).slice(-3);
   return Math.round(vFt)+' '+unit;
+}
+// Items whose information can also be taken from SkyDemon (SD) or AeroWeather (AW).
+var SRC_APPS = { sd:'SkyDemon', aw:'AeroWeather' };
+var SRC_MAP = {"wxwinds|Winds and temperatures by level": ["sd"], "wxwinds|› FL100 — wind / temp / max drift": ["sd"], "wxwinds|› FL050 — wind / temp / max drift": ["sd"], "wxwinds|› FL020 — wind / temp / max drift": ["sd"], "wxwinds|› FL010 — wind / temp / max drift": ["sd"], "wxwinds|› SFC — wind / temp / max drift": ["sd"], "wxtaf|TAFs & METARs": ["sd", "aw"], "wxtaf|› Departure": ["sd", "aw"], "wxtaf|› Destination": ["sd", "aw"], "wxtaf|› Alternate(s) — ETA −1 h to +1 h (or ATD to ETA +1 h if shorter)": ["sd", "aw"], "general|› Crosswind within aircraft demonstrated / personal limit": ["aw"], "general|IFR NOTAM": ["sd", "aw"], "general|› Navaid outages (VOR / DME / ILS u/s) and GNSS interference NOTAMs": ["sd"], "general|Operational flight plan (PLOG)": ["sd"], "general|Sunrise / sunset vs ETD and latest ETA (incl. diversion)": ["aw"], "general|Final weather & NOTAM re-check before departure": ["sd", "aw"], "route|Route built — Autorouter / SkyDemon": ["sd"], "route|MEA / Grid MORA / MSA for each leg": ["sd"], "route|Danger areas / TRAs / active restricted airspace along route": ["sd"], "route|Navaids — frequencies and idents set up and checked": ["sd"], "route|Total distance / time": ["sd"], "departure|SID or omnidirectional departure · plate": ["sd"], "departure|Departure alternate (if departure is below landing minima) · plate": ["sd"], "enroute|Radio frequencies": ["sd"], "destination|Opening times / Customs / fuel availability / PPR / slots / fees": ["sd"], "destination|› Expected approach · plate": ["sd"], "alternate|Alternate planning minima met, ETA ±1 h": ["aw"], "alternate|Expected approach · plate": ["sd"], "alternate|Opening times / PPR / fuel at alternate": ["sd"], "fuelchecks|Fuel to destination, then alternate (if required), plus final reserve": ["sd"]};
+function srcBadges(card, child){
+  var k = String(card.id).split('.')[0]+'|'+child.text, a = SRC_MAP[k];
+  return a ? a.map(function(x){ return '<span class="srcB '+x+'" title="Also in '+SRC_APPS[x]+'">'+x.toUpperCase()+'</span>'; }).join('') : '';
 }
 function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 

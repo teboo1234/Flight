@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="CheckDeck"/>
-<title>CheckDeck Briefing v29 — Pre-Flight Planning</title>
+<title>CheckDeck Briefing v32 — Pre-Flight Planning</title>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
      web manifest above has historically been incomplete, so this is the
@@ -521,12 +521,21 @@ input,select{ font-family:'JetBrains Mono',monospace; }
 .groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
 .groupList{ position:relative; }
 .allHiddenNote.allHiddenOver{ position:absolute; top:0; left:0; right:0; z-index:2; }
+.srcB{ display:inline-block; vertical-align:2px; margin-left:5px; padding:1px 4px 0; border-radius:4px; font:800 9.5px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; letter-spacing:.04em; color:#fff; opacity:.85; }
+.srcB.sd{ background:#1e3a8a; } .srcB.aw{ background:#0284c7; }
+.ftChip{ display:flex; align-items:center; gap:8px; margin:0 0 10px; padding:7px 12px; border-radius:10px; background:#f1f5f9; border:1.5px solid #cbd5e1; text-decoration:none; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; }
+.ftChip span{ font-size:10.5px; font-weight:800; letter-spacing:.08em; color:#64748b; }
+.ftChip b{ font-size:15px; font-weight:800; }
+.ftChip em{ margin-left:auto; font-style:normal; font-size:12px; font-weight:700; color:#0369a1; }
+.ftChip.ft-local{ border-color:#047857; } .ftChip.ft-local b{ color:#047857; }
+.ftChip.ft-nav{ border-color:#b45309; } .ftChip.ft-nav b{ color:#b45309; }
+.ftChip.ft-ifr{ border-color:#0369a1; } .ftChip.ft-ifr b{ color:#0369a1; }
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v29</div>
+  <div id="versionBadge">v32</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="headingRow" id="headingRow2"></div>
@@ -749,24 +758,24 @@ var LAW = {
 };
 
 var CHECKLIST_DATA = [
-  { phase:'Navigation', id:'navRoute', title:'Route & Airspace', items: [
+  { phase:'Navigation', id:'navRoute', title:'Route & Airspace', modes:['nav','ifr'], items: [
     { id:'navRoutegrp', text:'Route & Airspace', type:'group', children:[
-      'Chart — correct chart, VFR amendments current',
-      'Route: Anchor points / satellite imagery reviewed',
-      'Route: Controlled airspace + VFR holding points — clearance required?',
-      'Route: Obstacles / Terrain / IAP OCAS / MATZ checked',
-      'Route: NOTAMs marked on chart'
+      {text:'Chart — correct chart, VFR amendments current', modes:['nav','ifr']},
+      {text:'Route: Anchor points / satellite imagery reviewed', modes:['nav']},
+      {text:'Route: Controlled airspace + VFR holding points — clearance required?', modes:['nav','ifr']},
+      {text:'Route: Obstacles / Terrain / IAP OCAS / MATZ checked', modes:['nav','ifr']},
+      {text:'Route: NOTAMs marked on chart', modes:['nav','ifr']}
     ] }
   ]},
   { phase:'Navigation', id:'navAlt', title:'MSA & Safety Altitudes', items: [
     { id:'navAltgrp', text:'MSA & Safety Altitudes', type:'group', children:[
-      'MSA: MEF + 1000\u2019',
-      'MSA: Spot height +1300\u2019 or obstacle +1000\u2019 within 5nm of track',
-      'VFR Safety Altitude: Terrain +500\u2019 (LFR) within sensible distance',
-      'VFR Safety Altitude: Spot height +500\u2019 (LFR) / +300\u2019 (uncharted) within sensible distance'
+      {text:'MSA: MEF + 1000\u2019', modes:['ifr']},
+      {text:'MSA: Spot height +1300\u2019 or obstacle +1000\u2019 within 5nm of track', modes:['ifr']},
+      {text:'VFR Safety Altitude: Terrain +500\u2019 (LFR) within sensible distance', modes:['local','nav']},
+      {text:'VFR Safety Altitude: Spot height +500\u2019 (LFR) / +300\u2019 (uncharted) within sensible distance', modes:['nav']}
     ] }
   ]},
-  { phase:'Navigation', id:'navATC', title:'RT & ATC Services', items: [
+  { phase:'Navigation', id:'navATC', title:'RT & ATC Services', modes:['nav'], items: [
     { id:'navATCgrp', text:'RT & ATC Services', type:'group', children:[
       'ATSU: Radar service available?',
       'ATSU: Service level — Basic / Traffic / Procedural / LARS',
@@ -775,14 +784,14 @@ var CHECKLIST_DATA = [
       'ATSU: Hours of operation checked (NOTAM)'
     ] }
   ]},
-  { phase:'Navigation', id:'navPrep', title:'Departure Prep', items: [
+  { phase:'Navigation', id:'navPrep', title:'Departure Prep', modes:['nav'], items: [
     { id:'navPrepgrp2', text:'Departure Prep', type:'group', children:[
       'Equipment — diversion ruler, full batteries, phone charger etc.',
       'Useful phone numbers noted',
       'Departure brief — set heading point, initial heading and altitude'
     ] }
   ]},
-  { phase:'Navigation', id:'navAir', title:'Airborne Technique', items: [
+  { phase:'Navigation', id:'navAir', title:'Airborne Technique', modes:['nav'], items: [
     { id:'navAirgrp', text:'Airborne Technique', type:'group', children:[
       'Airborne: Fly accurate speed & heading',
       'Airborne: Gross error checking',
@@ -793,7 +802,7 @@ var CHECKLIST_DATA = [
       'Airborne: Arrival briefed'
     ] }
   ]},
-  { phase:'Navigation', id:'navLost', title:'Regaining Track & Lost Procedures', items: [
+  { phase:'Navigation', id:'navLost', title:'Regaining Track & Lost Procedures', modes:['nav'], items: [
     { id:'navLostgrp', text:'Regaining Track & Lost Procedures', type:'group', children:[
       'Regaining track: Standard closing angle — 60 / GS or TAS, turn toward track',
       'Regaining track: Drift lines — mark 10\u00b0 either side of track',
@@ -803,7 +812,7 @@ var CHECKLIST_DATA = [
       'Lost / unsure of position: Check DI, headings, times, big features'
     ] }
   ]},
-  { phase:'Navigation', id:'navTime', title:'Time Management', items: [
+  { phase:'Navigation', id:'navTime', title:'Time Management', modes:['nav'], items: [
     { id:'navTimegrp', text:'Time Management', type:'group', children:[
       'Time management: Lunch taken',
       'Time management: Weather en route checked',
@@ -1457,7 +1466,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
   PHASES.forEach(function(p){ SECTIONS[p] = []; });
   CHECKLIST_DATA.forEach(function(section){
     if(PHASES.indexOf(section.phase) === -1) return;
-    var sec = { id:section.id, title:section.title.replace(/&amp;/g,'&'), cards:[] };
+    var sec = { id:section.id, title:section.title.replace(/&amp;/g,'&'), cards:[], modes: section.modes || null };
     section.items.forEach(function(item){
       var baseId = section.id+'.'+item.id;
       if(item.type === 'group' && item.children){
@@ -1479,6 +1488,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
           if(isObj && childDef.type === 'fuelQty'){ child.fuelQty = true; }
           if(isObj && childDef.type === 'weight'){ child.weightToggle = true; }
           if(isObj && childDef.prompt){ child.prompt = true; }
+          if(isObj && childDef.modes){ child.modes = childDef.modes; }
           return child;
         });
         var card = {
@@ -1513,6 +1523,46 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
     });
     if(sec.cards.length) SECTIONS[section.phase].push(sec);
   });
+})();
+/* Flight type (Local / Navigation / IFR) — set on the Home screen, shared by every page.
+   Sections and items tagged modes:[...] show only for those types. */
+var FLIGHT_TYPES = { local:'Local', nav:'Navigation', ifr:'IFR' };
+var ALL_SECTIONS = {};
+PHASES.forEach(function(p){ ALL_SECTIONS[p] = SECTIONS[p].slice(); });
+var __appliedType = null;
+function flightType(){ var t = ''; try{ t = localStorage.getItem('cd_flight_type') || ''; }catch(e){} return FLIGHT_TYPES[t] ? t : 'nav'; }
+function modeOk(o, t){ return !o.modes || o.modes.indexOf(t) !== -1; }
+function applyFlightType(){
+  var t = flightType();
+  if(t === __appliedType) return false;
+  var curId = (typeof curPhase !== 'undefined' && SECTIONS[curPhase] && SECTIONS[curPhase][curSectionIdx]) ? SECTIONS[curPhase][curSectionIdx].id : null;
+  PHASES.forEach(function(p){ SECTIONS[p] = ALL_SECTIONS[p].filter(function(sec){ return modeOk(sec, t); }); });
+  Object.keys(ALLCARDS).forEach(function(id){
+    var card = ALLCARDS[id];
+    if(card.type === 'grouplist') card.children.forEach(function(ch){ ch.off = !modeOk(ch, t); });
+  });
+  __appliedType = t;
+  if(typeof curPhase !== 'undefined'){
+    // If the open section is no longer shown, go to the first phase that has sections.
+    if(!SECTIONS[curPhase] || !SECTIONS[curPhase].length){
+      for(var k = 0; k < PHASES.length; k++){ if(SECTIONS[PHASES[k]].length){ curPhase = PHASES[k]; break; } }
+    }
+    var ni = SECTIONS[curPhase].findIndex(function(sec){ return sec.id === curId; });
+    curSectionIdx = ni >= 0 ? ni : 0;
+    if(ni < 0) curCardIdx = 0;
+  }
+  return true;
+}
+function flightTypeChipHtml(){
+  var t = flightType();
+  return '<a class="ftChip ft-'+t+'" href="home.html" title="Change the flight type on the Home screen"><span>FLIGHT TYPE</span><b>'+FLIGHT_TYPES[t]+'</b><em>change on Home \u203a</em></a>';
+}
+(function(){
+  function recheck(){ try{ if(applyFlightType()){ if(homeOpen) renderHome(); else render(); } }catch(e){} }
+  window.addEventListener('storage', function(e){ if(!e || e.key === 'cd_flight_type') recheck(); });
+  window.addEventListener('pageshow', recheck);
+  window.addEventListener('focus', recheck);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) recheck(); });
 })();
 
 /* ============================================================
@@ -1775,13 +1825,14 @@ function groupChildResolved(card, i){
   if(child.timenow) return !!STATE.values[key];
   if(child.hobbstacho){ var v = STATE.values[key] || {}; return !!(v.tacho && v.hobbs); }
   if(child.etobctot) return !!(STATE.global.etob || STATE.global.ctot) || !!STATE.checked[key];
+  if(child.off) return true;
   return !!STATE.checked[key];
 }
 function customItemResolved(card, idx){
   return !!STATE.checked[card.id+'.custom.'+idx];
 }
 function groupTotalCount(card){
-  return card.children.length + (STATE.customItems[card.id]||[]).length;
+  return card.children.filter(function(c){ return !c.off; }).length + (STATE.customItems[card.id]||[]).length;
 }
 function cardResolved(card){
   if(card.type === 'reftext') return true;
@@ -1801,7 +1852,7 @@ function cardResolved(card){
   return false;
 }
 function groupChildDone(card){
-  var n = card.children.filter(function(_, i){ return groupChildResolved(card, i); }).length;
+  var n = card.children.filter(function(c, i){ return !c.off && groupChildResolved(card, i); }).length;
   var custom = STATE.customItems[card.id] || [];
   n += custom.filter(function(_, i){ return customItemResolved(card, i); }).length;
   return n;
@@ -1895,7 +1946,7 @@ HOME_BANDS.sort(function(a, b){
 });
 function tickableIdx(card){
   var out = [];
-  card.children.forEach(function(ch, i){ if(!(ch.timenow || ch.hobbstacho)) out.push(i); });
+  card.children.forEach(function(ch, i){ if(!(ch.timenow || ch.hobbstacho || ch.off)) out.push(i); });
   return out;
 }
 // Ticks done / ticks available in a section (reference-only sections have none).
@@ -1924,6 +1975,7 @@ function fitHomeTiles(root){
   });
 }
 function renderHome(){
+  applyFlightType();
   var el = document.getElementById('homeView');
   var keep = el.scrollTop;
   var html = '';
@@ -1944,9 +1996,10 @@ function renderHome(){
           '</div>'+btn+'</div>';
       });
     });
+    if(!tiles) return; // nothing in this band for the current flight type
     html += '<div class="homeBand '+band.cls+'"><div class="homeBandHead">'+escapeHtml(band.label)+(band.sub ? '<small>'+escapeHtml(band.sub)+'</small>' : '')+'</div><div class="homeGrid">'+tiles+'</div></div>';
   });
-  el.innerHTML = html;
+  el.innerHTML = flightTypeChipHtml() + html;
   el.scrollTop = keep;
   fitHomeTiles(el);
   Array.prototype.forEach.call(el.querySelectorAll('.homeTile'), function(b){
@@ -2084,6 +2137,7 @@ var elPhaseDoneSub = document.getElementById('phaseDoneSub');
 var elSwitchBank = document.getElementById('switchBank');
 
 function render(){
+  applyFlightType();
   renderHeadingRow();
   renderPhaseRow();
   renderSectionRow();
@@ -2777,6 +2831,7 @@ function renderCard(card){
     html += '<div class="groupList">';
     var shownCount = 0;
     card.children.forEach(function(child, i){
+      if(child.off) return;
       // Hidden completed rows keep their place (invisible), so nothing ever moves.
       var ghost = STATE.hideCompleted && groupChildResolved(card, i) && !__visitKeep[i];
       if(!ghost){ __visitKeep[i] = true; shownCount++; }
@@ -2799,7 +2854,7 @@ function renderCard(card){
       }
       html += '<div class="groupRow'+(child.prompt?' promptRow':'')+(ghost?' ghostRow':'')+'" id="gr-'+card.id+'.'+i+'">'+
         '<div class="grTop">'+
-          '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
+          '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+srcBadges(card, child)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
           rightControl+
         '</div>'+
         (child.note ? '<div class="grNote">'+escapeHtml(child.note)+'</div>' : '')+
@@ -4618,6 +4673,13 @@ function fmtVal(vFt, unit){
   if(unit==='FL') return 'FL'+('00'+Math.round(vFt/100)).slice(-3);
   return Math.round(vFt)+' '+unit;
 }
+// Items whose information can also be taken from SkyDemon (SD) or AeroWeather (AW).
+var SRC_APPS = { sd:'SkyDemon', aw:'AeroWeather' };
+var SRC_MAP = {"navRoute|Route: Controlled airspace + VFR holding points — clearance required?": ["sd"], "navRoute|Route: Obstacles / Terrain / IAP OCAS / MATZ checked": ["sd"], "navRoute|Route: NOTAMs marked on chart": ["sd"], "navAlt|MSA: MEF + 1000’": ["sd"], "navAlt|MSA: Spot height +1300’ or obstacle +1000’ within 5nm of track": ["sd"]};
+function srcBadges(card, child){
+  var k = String(card.id).split('.')[0]+'|'+child.text, a = SRC_MAP[k];
+  return a ? a.map(function(x){ return '<span class="srcB '+x+'" title="Also in '+SRC_APPS[x]+'">'+x.toUpperCase()+'</span>'; }).join('') : '';
+}
 function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
 function renderSwitchBank(card){
@@ -4651,7 +4713,8 @@ function markAllGroup(card, m){
   // Only fill in items that aren't already decided — a bulk "ALL DONE"
   // shouldn't silently overwrite something already marked N/A (and vice
   // versa for "ALL N/A"); those decisions stand until changed by hand.
-  card.children.forEach(function(_, i){
+  card.children.forEach(function(ch, i){
+    if(ch.off) return;
     var key = card.id+'.'+i;
     if(!STATE.checked[key]) STATE.checked[key] = m;
   });

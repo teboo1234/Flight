@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="CheckDeck"/>
-<title>CheckDeck Flight v185 — Flight-Day Checklist</title>
+<title>CheckDeck Flight v190 — Flight-Day Checklist</title>
 <meta name="theme-color" content="#0369a1"/>
 <!-- iOS specifically needs its own tags — Safari's support for the plain
      web manifest above has historically been incomplete, so this is the
@@ -553,6 +553,13 @@ input,select{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro
 /* ---- home bands ---- */
 #homeView{ display:none; flex-direction:column; gap:8px; grid-template-columns:none; }
 #homeView[style*="grid"]{ display:flex !important; }
+.ftChip{ flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:6px 12px; border-radius:10px; background:#f1f5f9; border:1.5px solid #cbd5e1; text-decoration:none; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; }
+.ftChip span{ font-size:10.5px; font-weight:800; letter-spacing:.08em; color:#64748b; }
+.ftChip b{ font-size:15px; font-weight:800; }
+.ftChip em{ margin-left:auto; font-style:normal; font-size:12px; font-weight:700; color:#0369a1; }
+.ftChip.ft-local{ border-color:#047857; } .ftChip.ft-local b{ color:#047857; }
+.ftChip.ft-nav{ border-color:#b45309; } .ftChip.ft-nav b{ color:#b45309; }
+.ftChip.ft-ifr{ border-color:#0369a1; } .ftChip.ft-ifr b{ color:#0369a1; }
 .ftSwitch{ flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:3px; border-radius:12px; background:#e2e8f0; box-shadow:inset 0 1px 2px rgba(15,23,42,.08); }
 .ftOpt{ height:38px; border:none; border-radius:9px; background:transparent; color:#475569; font:800 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; letter-spacing:.03em; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .ftOpt.on{ background:#fff; color:#0f172a; box-shadow:0 1px 4px rgba(15,23,42,.18); }
@@ -758,12 +765,14 @@ body{ font-weight:500; }
 .groupRow.ghostRow{ visibility:hidden !important; pointer-events:none !important; }
 .groupList{ position:relative; }
 .allHiddenNote.allHiddenOver{ position:absolute; top:0; left:0; right:0; z-index:2; }
+.srcB{ display:inline-block; vertical-align:2px; margin-left:5px; padding:1px 4px 0; border-radius:4px; font:800 9.5px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif; letter-spacing:.04em; color:#fff; opacity:.85; }
+.srcB.sd{ background:#1e3a8a; } .srcB.aw{ background:#0284c7; }
 </style>
 </head>
 <body>
 
 <div class="topStrip">
-  <div id="versionBadge">v185</div>
+  <div id="versionBadge">v190</div>
   <div class="countdownRow" id="countdownRow" style="display:none"></div>
   <div class="headingRow" id="headingRow"></div>
   <div class="minAltBar" id="minAltBar"></div>
@@ -1386,20 +1395,20 @@ var CHECKLIST_DATA = [
       {text:'Class 2 medical', expiry:'class2'},
       {text:'Airside pass', expiry:'airside'},
       {text:'Equipment', type:'divider'},
-      'Batteries','Cables','Devices/updates','Night flight equipment/torches','Life jacket'
+      'Batteries','Cables','Devices/updates',{text:'Night flight equipment/torches', defaultNa:true, modes:['nav','ifr']},{text:'Life jacket', defaultNa:true, modes:['nav','ifr']}
     ] }
   ]},
   { phase:'PreFlight', id:'notams', title:'NOTAMs', items: [
     { id:'2b', text:'NOTAMs checked', type:'group', hasLaw:true, children:[{text:'Departure', notes:true},{text:'Destination', notes:true, modes:['nav','ifr']},{text:'Alternate', notes:true, modes:['nav','ifr']},{text:'En-route', notes:true, modes:['nav','ifr']},{text:'Local area', notes:true, modes:['local']}] }
   ]},
   { phase:'PreFlight', id:'tem', title:'Threat & Error Management', items: [
-    { id:'1s', text:'Threat & Error Management', type:'group', allowAddItems:true, children:['Terrain','CFIT','MSA','Emergency options',{text:'Destination — sun position: low sun / glare on approach, runway direction at ETA', modes:['nav','ifr']}] }
+    { id:'1s', text:'Threat & Error Management', type:'group', allowAddItems:true, displayOrder:[0,1,2,5,3,4], children:['Terrain','CFIT',{text:'MSA', modes:['ifr']},'Emergency options',{text:'Destination — sun position: low sun / glare on approach, runway direction at ETA', modes:['nav','ifr']},{text:'Safety altitude', modes:['local','nav']}] }
   ]},
-  { phase:'PreFlight', id:'dapa', title:'DA / PA + ETOB / CTOT', modeTitle:{ local:'DA / PA + ETOB / Slot', nav:'DA / PA' }, items: [
-    { id:'dapagrp', text:'DA / PA', type:'group', children:[
+  { phase:'PreFlight', id:'dapa', title:'Calculations', items: [
+    { id:'dapagrp', text:'Calculations', type:'group', children:[
       'DA / PA checked',
       {text:'ETOB / CTOT (UTC)', type:'etobctot', modes:['ifr']},
-      {text:'ETOB / Circuit slot (UTC)', type:'etobslot', modes:['local']}
+      {text:'ETOB / Circuit slot (UTC)', type:'etobslot', modes:['local','nav']}
     ] }
   ]},
   { phase:'Fuel', id:'fuelplan', title:'Fuel Plan', items: [
@@ -1418,7 +1427,7 @@ var CHECKLIST_DATA = [
       'Aircraft radio licence, if applicable',
       'Third-party liability insurance certificate',
       'Journey log, or equivalent',
-      {text:'Details of the filed ATS flight plan, if applicable', modes:['nav','ifr']},
+      {text:'Details of the filed ATS flight plan, if applicable', modes:['ifr']},
       'Current and suitable aeronautical charts',
       'Procedures and visual signals for intercepting/intercepted aircraft',
       'Search and rescue service information',
@@ -1436,18 +1445,18 @@ var CHECKLIST_DATA = [
       'Tech log',
       {text:'Hours remaining', type:'text', numeric:true},
       {text:'Equipment required and checks: Day / Night / Nav / IFR', note:'NCO.IDE.A.115 \u00b7 A.125'},
-      {text:'Pitot heat, alternate static, standby instruments, Mode S / 8.33 radios', note:'NCO.IDE.A.125 \u00b7 A.190 \u00b7 A.200 +'},
+      {text:'Pitot heat, alternate static, standby instruments, Mode S / 8.33 radios', note:'NCO.IDE.A.125 \u00b7 A.190 \u00b7 A.200 +', modes:['nav','ifr']},
       {text:'Safety equipment', type:'divider'},
       {text:'PLB', note:'NCO.IDE.A.170'},
-      {text:'Dinghy', note:'NCO.IDE.A.175 \u00b7 A.180'},
+      {text:'Dinghy', note:'NCO.IDE.A.175 \u00b7 A.180', modes:['nav','ifr']},
       {text:'GNSS specific (AFM supplements)', type:'divider', modes:['ifr']},
       {text:'RNAV LOI contingency', modes:['ifr']},
       {text:'PBN approvals in AFM match planned procedures (RNAV 5 / RNP APCH)', note:'NCO.OP.116 \u00b7 NCO.IDE.A.195 +', modes:['ifr']},
-      {text:'Oxygen', note:'NCO.OP.190 \u00b7 NCO.IDE.A.155'},
+      {text:'Oxygen', note:'NCO.OP.190 \u00b7 NCO.IDE.A.155', modes:['ifr']},
       {text:'De-ice / Anti-ice (not cleared for known icing?)', note:'NCO.OP.165 \u00b7 NCO.OP.170'},
       {text:'Mass & Balance', note:'NCO.GEN.105'},
       {text:'Underload', type:'weight', hasLaw:true, lawKey:'2t'},
-      {text:'Performance', note:'NCO.POL.110'}
+      {text:'Performance', note:'NCO.POL.110', modes:['nav','ifr']}
     ] }
   ]},
   { phase:'PreFlight', id:'paxbrief', title:'Pax Brief', items: [
@@ -1478,8 +1487,8 @@ var CHECKLIST_DATA = [
       'Lookout',
       'Starter warning light out',
       'Oil pressure rising',
-      'Autopilot/Trim check','Compass fluid/smell checked',
-      {text:'SPS, Xponder, Baro \u00b160\'', hasLaw:true, lawKey:'3c', keypad:'alt', unit:'ft'},
+      {text:'Autopilot/Trim check', modes:['ifr']},'Compass fluid/smell checked',
+      {text:'SPS, Xponder, Baro \u00b160\'', hasLaw:true, lawKey:'3c', keypad:'alt', unit:'ft', modes:['nav','ifr']},
       {text:'Transponder code set', type:'code'},
       // Appended (indices 11-12) so existing keys never shift; displayOrder puts them before engine start.
       {text:'Start SkyDemon'},
@@ -1618,6 +1627,7 @@ var ALLCARDS = {}; // cardId -> card spec (for lookups)
           if(isObj && childDef.later){ child.later = true; }
           if(isObj && childDef.type === 'divider'){ child.divider = true; }
           if(isObj && childDef.modes){ child.modes = childDef.modes; }
+          if(isObj && childDef.defaultNa){ child.defaultNa = true; }
           return child;
         });
         var card = {
@@ -1659,9 +1669,11 @@ var FLIGHT_TYPES = [ {k:'local', label:'Local'}, {k:'nav', label:'Navigation'}, 
 var ALL_SECTIONS = {};
 PHASES.forEach(function(p){ ALL_SECTIONS[p] = SECTIONS[p].slice(); });
 var __appliedType = null;
+// The flight type is set on the Home screen and shared by every page.
 function flightType(){
-  var t = (typeof STATE !== 'undefined' && STATE.flightDetails && STATE.flightDetails.type) || '';
-  if(!t){ try{ t = localStorage.getItem('cd_flight_type') || ''; }catch(e){} }
+  var t = '';
+  try{ t = localStorage.getItem('cd_flight_type') || ''; }catch(e){}
+  if(!t && typeof STATE !== 'undefined' && STATE.flightDetails) t = STATE.flightDetails.type || '';
   return (t === 'local' || t === 'nav' || t === 'ifr') ? t : 'nav';
 }
 function setFlightType(t){
@@ -1690,6 +1702,8 @@ function applyFlightType(){
     card.displayOrder = base.filter(function(i){ return typeof i !== 'number' || !card.children[i].off; });
   });
   __appliedType = t;
+  // Record it on the flight so saved flights show what type they were.
+  try{ if(STATE && STATE.flightDetails) STATE.flightDetails.type = t; }catch(e){}
   if(typeof curPhase !== 'undefined' && SECTIONS[curPhase]){
     var ni = SECTIONS[curPhase].findIndex(function(sec){ return sec.id === curId; });
     curSectionIdx = ni >= 0 ? ni : 0;
@@ -1698,11 +1712,18 @@ function applyFlightType(){
   return true;
 }
 function flightTypeSwitchHtml(){
-  var t = flightType();
-  return '<div class="ftSwitch" role="radiogroup" aria-label="Flight type">'+
-    FLIGHT_TYPES.map(function(o){ return '<button type="button" role="radio" aria-checked="'+(o.k===t)+'" class="ftOpt'+(o.k===t?' on':'')+'" data-ft="'+o.k+'">'+o.label+'</button>'; }).join('')+
-  '</div>';
+  var t = flightType(), o = FLIGHT_TYPES.filter(function(x){ return x.k === t; })[0];
+  return '<a class="ftChip ft-'+t+'" href="home.html" title="Change the flight type on the Home screen">'+
+    '<span>FLIGHT TYPE</span><b>'+o.label+'</b><em>change on Home \u203a</em></a>';
 }
+// Re-filter when the type is changed on the Home screen (or in another tab).
+(function(){
+  function recheck(){ try{ if(applyFlightType()){ if(homeOpen) renderHome(); else render(); } }catch(e){} }
+  window.addEventListener('storage', function(e){ if(!e || e.key === 'cd_flight_type') recheck(); });
+  window.addEventListener('pageshow', recheck);
+  window.addEventListener('focus', recheck);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) recheck(); });
+})();
 
 /* ============================================================
    STATE
@@ -2172,6 +2193,7 @@ function homeInfoHtml(){
   '</div>';
 }
 function renderHome(){
+  applyDefaultNa();
   applyFlightType();
   var el = document.getElementById('homeView');
   var cols = window.innerWidth >= 700 ? 3 : 2;
@@ -2179,7 +2201,7 @@ function renderHome(){
   function tile(title, gi, n, total, cls, attrs, allBtn){
     var st = total ? (n >= total ? 'done' : (n > 0 ? 'part' : '')) : '';
     return '<div class="homeTile '+st+' '+(cls||'')+'" role="button" tabindex="0" '+attrs+'>'+
-      '<div class="hMain"><span class="hT">'+(st==='done'?'✓ ':'')+escapeHtml(title).replace(/-/g,'\u2011')+'</span>'+(total?'<span class="hN">'+n+' / '+total+'</span><span class="hBar"><i style="width:'+Math.round(n/total*100)+'%"></i></span>':'')+'</div>'+
+      '<div class="hMain"><span class="hT">'+(st==='done'?'✓ ':'')+escapeHtml(title).replace(/-/g,'\u2011')+(/data-sec/.test(attrs) && /Fuel Plan/.test(title) ? '<span class="srcB sd" title="Also in SkyDemon">SD</span>' : '')+'</span>'+(total?'<span class="hN">'+n+' / '+total+'</span><span class="hBar"><i style="width:'+Math.round(n/total*100)+'%"></i></span>':'')+'</div>'+
       (allBtn || '')+'</div>';
   }
   HOME_BANDS.forEach(function(band){
@@ -2203,9 +2225,6 @@ function renderHome(){
     html += '<div class="homeBand '+band.cls+'" style="flex:'+rows+' 1 0"><div class="homeBandHead">'+band.label+'</div><div class="homeGrid">'+tiles+'</div></div>';
   });
   el.innerHTML = flightTypeSwitchHtml() + html;
-  Array.prototype.forEach.call(el.querySelectorAll('.ftOpt'), function(b){
-    b.addEventListener('click', function(){ setFlightType(b.getAttribute('data-ft')); renderHome(); });
-  });
   fitHomeTiles(el);
   Array.prototype.forEach.call(el.querySelectorAll('.homeTile'), function(b){
     var ph = b.getAttribute('data-phase'), si = parseInt(b.getAttribute('data-sec'),10);
@@ -2355,7 +2374,24 @@ var elPhaseDone = document.getElementById('phaseDone');
 var elPhaseDoneSub = document.getElementById('phaseDoneSub');
 var elSwitchBank = document.getElementById('switchBank');
 
+// Items that start each flight as N/A (e.g. Night flight equipment, Life jacket).
+// Applied once per flight, so un-ticking or ticking afterwards sticks.
+function applyDefaultNa(){
+  if(!STATE || !STATE.checked || !STATE.values) return;
+  Object.keys(ALLCARDS).forEach(function(id){
+    var card = ALLCARDS[id];
+    if(card.type !== 'grouplist') return;
+    card.children.forEach(function(ch, i){
+      if(!ch.defaultNa) return;
+      var key = card.id+'.'+i;
+      if(STATE.values[key+'.dflt']) return;
+      STATE.values[key+'.dflt'] = 1;
+      if(!STATE.checked[key]) STATE.checked[key] = 'na';
+    });
+  });
+}
 function render(){
+  applyDefaultNa();
   applyFlightType();
   renderHeadingRow();
   renderPhaseRow();
@@ -2566,7 +2602,7 @@ function renderCard(card){
       var expSt = child.expiryKey ? expiryStatus(child.expiryKey) : null;
       html += '<div class="groupRow'+(ghost?' ghostRow':'')+(child.prompt?' promptRow':'')+(flashNow?' flashRed':'')+(isNext && !ghost?' nextUp':'')+(expSt && expSt.red ? ' expiryRed' : '')+(expSt && expSt.ok && !expSt.red ? ' expiryOk' : '')+'">'+
         '<div class="grTop">'+
-          '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
+          '<span class="grLabel'+(child.prompt?' prompt':'')+'">'+(child.prompt?'&#128203; ':'')+escapeHtml(child.text)+srcBadges(card, child)+(child.hasLaw ? ' <span class="grLaw" data-i="'+i+'">LAW</span>' : '')+'</span>'+
           rightControl+
         '</div>'+
         (child.note ? '<div class="grNote">'+escapeHtml(child.note)+'</div>' : '')+
@@ -3443,7 +3479,7 @@ function renderDapaHtml(){
   // Only the max drift box is kept here (the PA/DA calculator was removed).
   return '<div class="dapaBox">'+
     '<div class="dapaGrid">'+
-      '<div><label>Max drift (\u00b0)</label><input type="text" inputmode="numeric" id="dapaDrift" value="'+escapeHtml(STATE.maxDrift||'')+'" placeholder="tap to set"/></div>'+
+      '<div><label>Max drift (\u00b0)<span class="srcB sd" title="Also in SkyDemon">SD</span></label><input type="text" inputmode="numeric" id="dapaDrift" value="'+escapeHtml(STATE.maxDrift||'')+'" placeholder="tap to set"/></div>'+
     '</div>'+
   '</div>';
 }
@@ -5048,6 +5084,13 @@ function renderFuelPlanHtml(cardId){
 function fmtVal(vFt, unit){
   if(unit==='FL') return 'FL'+('00'+Math.round(vFt/100)).slice(-3);
   return Math.round(vFt)+' '+unit;
+}
+// Items whose information can also be taken from SkyDemon (SD) or AeroWeather (AW).
+var SRC_APPS = { sd:'SkyDemon', aw:'AeroWeather' };
+var SRC_MAP = {"notams|Departure": ["sd", "aw"], "notams|Destination": ["sd", "aw"], "notams|Alternate": ["sd", "aw"], "notams|En-route": ["sd"], "notams|Local area": ["sd"], "tem|Destination — sun position: low sun / glare on approach, runway direction at ETA": ["aw"], "acheck|Mass & Balance": ["sd"], "acheck|Underload": ["sd"]};
+function srcBadges(card, child){
+  var k = String(card.id).split('.')[0]+'|'+child.text, a = SRC_MAP[k];
+  return a ? a.map(function(x){ return '<span class="srcB '+x+'" title="Also in '+SRC_APPS[x]+'">'+x.toUpperCase()+'</span>'; }).join('') : '';
 }
 function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
